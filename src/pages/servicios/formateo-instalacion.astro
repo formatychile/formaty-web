@@ -1,5 +1,6 @@
 ---
 import ProductPage from '../../layouts/ProductPage.astro';
+const image = '/images/servicios/formateo-instalacion.webp';
 const faq = [
 {q:'¿Se pueden respaldar mis archivos?',a:'Sí, se puede coordinar un respaldo previo. Es importante informar qué carpetas y archivos son prioritarios y verificar la disponibilidad de almacenamiento.'},
 {q:'¿Puedo elegir Windows o macOS?',a:'La posibilidad depende del modelo y compatibilidad del equipo. Se revisa antes de confirmar la instalación.'},
@@ -7,6 +8,8 @@ const faq = [
 ];
 ---
 <ProductPage
+ image={image}
+ imageAlt="Formateo e instalación de sistema operativo"
  title="Formateo e instalación de sistema operativo"
  eyebrow="Un comienzo limpio para tu computador"
  description="Reinstalación y configuración del sistema operativo, con respaldo de archivos y preparación del equipo para volver a trabajar o estudiar."
