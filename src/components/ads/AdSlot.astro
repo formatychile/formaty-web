@@ -1,0 +1,69 @@
+---
+interface Props {
+  id: string;
+  placement: 'sidebar-left' | 'sidebar-right' | 'article-end';
+  format?: 'rectangle' | 'skyscraper' | 'leaderboard' | 'responsive';
+  enabled?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const {
+  id,
+  placement,
+  format = 'responsive',
+  enabled = false,
+  label = 'Publicidad',
+  class: className = '',
+} = Astro.props;
+---
+{enabled && (
+  <aside
+    class:list={['ad-slot', `ad-slot--${placement}`, `ad-slot--${format}`, className]}
+    data-ad-slot={id}
+    data-ad-placement={placement}
+    aria-label={label}
+  >
+    <span class="ad-slot__label">{label}</span>
+    <div class="ad-slot__creative">
+      <slot />
+    </div>
+  </aside>
+)}
+
+<style>
+  .ad-slot {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #68736c;
+    font-size: 11px;
+    text-align: center;
+  }
+  .ad-slot__label {
+    font-size: 10px;
+    letter-spacing: .08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .ad-slot__creative {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .ad-slot--rectangle .ad-slot__creative { min-height: 250px; }
+  .ad-slot--skyscraper .ad-slot__creative { min-height: 600px; }
+  .ad-slot--leaderboard .ad-slot__creative { min-height: 90px; }
+  .ad-slot--responsive .ad-slot__creative { min-height: 90px; }
+  .ad-slot--article-end { width: 100%; margin: 40px auto 0; }
+  .ad-slot--article-end .ad-slot__creative { max-width: 970px; min-height: 90px; }
+  @media (max-width: 720px) {
+    .ad-slot--sidebar-left,
+    .ad-slot--sidebar-right { display: none; }
+    .ad-slot--article-end { margin-top: 28px; }
+  }
+</style>
