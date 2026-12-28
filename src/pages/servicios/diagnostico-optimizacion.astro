@@ -1,5 +1,6 @@
 ---
 import ProductPage from '../../layouts/ProductPage.astro';
+const image = '/images/servicios/diagnostico-optimizacion.webp';
 const faq = [
 {q:'¿Se puede realizar online?',a:'Sí. La modalidad remota permite revisar y optimizar el sistema cuando el problema puede resolverse por software y existe conexión adecuada.'},
 {q:'¿Cuánto demora?',a:'La ficha original estima entre una y dos horas para la atención remota. El tiempo puede variar según el estado y las características del equipo.'},
@@ -7,6 +8,8 @@ const faq = [
 ];
 ---
 <ProductPage
+ image={image}
+ imageAlt="Diagnóstico y optimización de PC y Notebook"
  title="Diagnóstico y optimización de PC y Notebook"
  eyebrow="Rendimiento y estabilidad"
  description="Evaluación del estado del sistema para detectar errores, identificar problemas de rendimiento y aplicar ajustes de software que ayuden a recuperar estabilidad y fluidez."
