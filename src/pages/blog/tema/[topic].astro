@@ -1,0 +1,11 @@
+---
+import TaxonomyListing from '../../../components/blog/TaxonomyListing.astro';
+import { getBlogEntries } from '../../../lib/blog';
+import { topics } from '../../../data/blog/taxonomy';
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  return topics.map((item) => ({ params: { topic: item.id }, props: { item, entries: entries.filter((entry) => entry.data.topics.includes(item.id)) } }));
+}
+const { item, entries } = Astro.props;
+---
+<TaxonomyListing title={item.name} description={item.description} eyebrow="Ruta temática" entries={entries} emptyMessage="Esta ruta de aprendizaje todavía está creciendo. Pronto sumaremos contenidos relacionados." />
