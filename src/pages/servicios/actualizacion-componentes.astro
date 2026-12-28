@@ -1,0 +1,19 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+const faq = [
+{q:'¿Tengo que comprar yo los componentes?',a:'No necesariamente. Formaty puede buscar alternativas, comparar opciones y coordinar la compra e instalación contigo. Los componentes se cotizan por separado.'},
+{q:'¿Cualquier SSD o memoria RAM sirve?',a:'No. Hay que verificar formato, interfaz, capacidad admitida y compatibilidad con el modelo de equipo.'},
+{q:'¿Puedo actualizar un notebook?',a:'Depende del modelo. Algunos permiten ampliar RAM o almacenamiento y otros tienen componentes soldados o limitaciones de fábrica.'}
+];
+---
+<ProductPage
+ title="Actualización de componentes para PC y Notebook"
+ eyebrow="Más velocidad · Más capacidad"
+ description="Evaluamos las posibilidades de actualización de tu computador y buscamos componentes compatibles para mejorar rendimiento, almacenamiento o capacidad de trabajo."
+ intro="Una unidad SSD o una ampliación de memoria RAM puede transformar la experiencia de uso, siempre que el equipo sea compatible."
+ includes={['Evaluación de compatibilidad del equipo.','Alternativas de ampliación de memoria RAM.','Actualización de almacenamiento mediante SSD.','Revisión de otras mejoras posibles según el modelo.','Cotización de componentes e instalación.','Verificación básica de funcionamiento posterior.']}
+ benefits={['Evitar compras de piezas incompatibles.','Comparar alternativas según presupuesto y uso.','Mejorar tiempos de inicio y carga con un SSD compatible.','Mejorar la multitarea con memoria RAM suficiente.']}
+ details="Formaty no mantiene necesariamente stock propio ni vende componentes de forma independiente. Buscamos alternativas nuevas o de segunda mano según disponibilidad, informamos sus características y costos, y solicitamos tu aprobación antes de comprar o instalar."
+ faq={faq}
+ whatsapp="Hola Formaty, quiero evaluar una actualización de componentes para mi PC o Notebook."
+/>
