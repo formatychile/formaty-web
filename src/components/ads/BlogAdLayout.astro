@@ -1,0 +1,58 @@
+---
+import AdSlot from './AdSlot.astro';
+
+interface Props {
+  leftEnabled?: boolean;
+  rightEnabled?: boolean;
+  endEnabled?: boolean;
+}
+const {
+  leftEnabled = false,
+  rightEnabled = false,
+  endEnabled = false,
+} = Astro.props;
+---
+<div class="ad-layout">
+  <aside class="ad-layout__side ad-layout__side--left">
+    <AdSlot id="blog-sidebar-left" placement="sidebar-left" format="skyscraper" enabled={leftEnabled} />
+  </aside>
+
+  <main class="ad-layout__content">
+    <slot />
+    <AdSlot id="blog-article-end" placement="article-end" format="responsive" enabled={endEnabled} />
+  </main>
+
+  <aside class="ad-layout__side ad-layout__side--right">
+    <AdSlot id="blog-sidebar-right" placement="sidebar-right" format="skyscraper" enabled={rightEnabled} />
+  </aside>
+</div>
+
+<style>
+  .ad-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 160px) minmax(0, 760px) minmax(0, 160px);
+    justify-content: center;
+    align-items: start;
+    gap: clamp(16px, 2vw, 32px);
+    width: 100%;
+    margin-inline: auto;
+  }
+  .ad-layout__side {
+    position: relative;
+    min-width: 0;
+    min-height: 1px;
+    padding-top: 24px;
+  }
+  .ad-layout__side :global(.ad-slot) {
+    position: sticky;
+    top: 24px;
+  }
+  .ad-layout__content { min-width: 0; width: 100%; }
+  @media (max-width: 1180px) {
+    .ad-layout { grid-template-columns: minmax(0, 760px); }
+    .ad-layout__side { display: none; }
+  }
+  @media (max-width: 720px) {
+    .ad-layout { display: block; }
+  }
+</style>
