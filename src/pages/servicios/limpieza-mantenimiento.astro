@@ -1,5 +1,6 @@
 ---
 import ProductPage from '../../layouts/ProductPage.astro';
+const image = '/images/servicios/limpieza-mantenimiento.webp';
 const faq = [
 {q:'¿Sirve para notebook y MacBook?',a:'Sí. Se evalúa el modelo y su diseño interno para determinar el procedimiento adecuado.'},
 {q:'¿La pasta térmica se cambia siempre?',a:'Se realiza cuando corresponde según el tipo de equipo y el estado de sus materiales térmicos. Se confirma durante la evaluación.'},
@@ -7,6 +8,8 @@ const faq = [
 ];
 ---
 <ProductPage
+ image={image}
+ imageAlt="Limpieza y mantenimiento de computador"
  title="Limpieza interna y mantenimiento de computador"
  eyebrow="Temperatura · Ruido · Refrigeración"
  description="Mantenimiento físico para PC de escritorio, notebooks y MacBook. Retiramos polvo acumulado y revisamos el sistema de refrigeración para favorecer un funcionamiento más fresco y estable."
