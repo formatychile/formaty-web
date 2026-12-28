@@ -23,7 +23,7 @@ const articleTopics = entry.data.topics
   .map((id) => topics.find((item) => item.id === id)?.name)
   .filter(Boolean);
 const readingTime = entry.data.readingTime
-  ?? Math.max(1, Math.ceil((entry.body?.trim().split(/\\s+/).length ?? 0) / 220));
+  ?? Math.max(1, Math.ceil((entry.body?.trim().split(/\s+/).length ?? 0) / 220));
 const publishedDate = new Intl.DateTimeFormat('es-CL', {
   day: 'numeric',
   month: 'long',
