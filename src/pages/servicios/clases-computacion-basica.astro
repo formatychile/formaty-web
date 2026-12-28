@@ -1,5 +1,6 @@
 ---
 import ProductPage from '../../layouts/ProductPage.astro';
+const image = '/images/servicios/clases-computacion-basica.webp';
 const faq = [
 {q:'¿Necesito conocimientos previos?',a:'No. El programa está pensado para comenzar desde cero y avanzar a tu ritmo.'},
 {q:'¿Cómo son las clases?',a:'Son personalizadas, individuales y prácticas. Cada sesión dura aproximadamente una hora y media.'},
@@ -7,6 +8,8 @@ const faq = [
 ];
 ---
 <ProductPage
+ image={image}
+ imageAlt="Clases de computación básica"
  title="Clases de computación básica"
  eyebrow="Aprende desde cero"
  description="Clases individuales y personalizadas para aprender a usar tu computador con confianza. Un programa práctico, adaptado a tu ritmo y a las tareas que necesitas realizar."
