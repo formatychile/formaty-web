@@ -13,7 +13,7 @@ const visibleReviews = reviews.filter((review) => review.text);
           <article class:list={['review-slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0 ? 'true' : 'false'}>
             <div class="review-author">
               {review.profileImage && <img src={review.profileImage} alt="" width="44" height="44" loading="lazy" />}
-              <div>{review.author && <strong>{review.author}</strong>}{review.date && <small>{review.date}</small>}</div>
+              <div>{review.author && <strong>{review.author}</strong>}{review.authorMeta && <small>{review.authorMeta}</small>}{review.date && <small>{review.date}</small>}</div>
             </div>
             <div class="review-stars" aria-label={`${review.rating} de 5 estrellas`}>{'★'.repeat(review.rating)}</div>
             <blockquote>«{review.text}»</blockquote>
