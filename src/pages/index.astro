@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Formaty | Soporte y mantenimiento de computadores"
+  description="Diagnóstico, formateo, limpieza y actualización de computadores en Viña del Mar, Valparaíso y Santiago."
+>
+  <main>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Formaty, inicio">Formaty<span>.</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Soporte técnico · Quinta Región y Santiago</p>
+      <h1>Tu computador, <em>en buenas manos.</em></h1>
+      <p class="intro">Diagnóstico, mantenimiento y optimización de computadores y notebooks. Atención coordinada a domicilio.</p>
+      <div class="actions">
+        <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+        <a class="button secondary" href="#servicios">Conocer servicios</a>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Soluciones para que tu equipo vuelva a rendir.</h2>
+      <p class="section-intro">Estamos preparando el catálogo completo de servicios de Formaty.</p>
+      <div class="service-grid">
+        <article><span>01</span><h3>Diagnóstico y optimización</h3><p>Identificación de problemas de rendimiento y recomendaciones para mejorar tu equipo.</p></article>
+        <article><span>02</span><h3>Limpieza y mantenimiento</h3><p>Mantenimiento preventivo, limpieza interna y cuidado de componentes.</p></article>
+        <article><span>03</span><h3>Actualización de componentes</h3><p>Asesoría e instalación de SSD, memoria RAM y otros componentes compatibles.</p></article>
+        <article><span>04</span><h3>Formateo de computador</h3><p>Instalación y configuración de sistema operativo y programas esenciales.</p></article>
+      </div>
+    </section>
+
+    <section class="about" id="nosotros">
+      <div><p class="eyebrow">Formaty</p><h2>Tecnología clara, servicio cercano.</h2></div>
+      <p>Una solución técnica transparente y orientada a extender la vida útil de tus equipos. Estamos reconstruyendo esta sección con el contenido original de Formaty.</p>
+    </section>
+
+    <section class="contact" id="contacto">
+      <p class="eyebrow">Hablemos</p>
+      <h2>Cuéntanos qué necesita tu computador.</h2>
+      <p>Coordinamos diagnóstico y atención según tu ubicación.</p>
+      <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
+    </section>
+
+    <footer><a class="brand" href="/">Formaty<span>.</span></a><small>© {new Date().getFullYear()} Formaty. Todos los derechos reservados.</small></footer>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(body) { background: #f4f5f0; }
+  main { max-width: 1200px; margin: auto; padding: 0 34px; }
+  .site-header { height: 88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #dfe4dc; }
+  .brand { font-size: 1.65rem; font-weight: 800; letter-spacing:-.06em; text-decoration:none; }
+  .brand span { color:#65a875; }
+  nav { display:flex; gap:28px; } nav a { text-decoration:none; font-size:.92rem; color:#526157; }
+  .hero { padding:110px 0 120px; max-width:820px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:700; color:#5b8a68; }
+  h1 { font-size:clamp(3.3rem,8vw,6.8rem); line-height:.98; letter-spacing:-.075em; margin:22px 0; }
+  h1 em { color:#6b9c76; font-style:normal; }
+  .intro { max-width:610px; font-size:1.2rem; line-height:1.7; color:#667269; }
+  .actions { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .button { display:inline-flex; align-items:center; justify-content:center; padding:14px 21px; border-radius:999px; font-weight:700; text-decoration:none; }
+  .primary { background:#193b2a; color:white; } .secondary { border:1px solid #cbd5cb; }
+  .section { padding:75px 0 100px; border-top:1px solid #dfe4dc; }
+  h2 { font-size:clamp(2rem,4vw,3.6rem); line-height:1.08; letter-spacing:-.055em; max-width:760px; margin:16px 0; }
+  .section-intro { color:#667269; }
+  .service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:38px; }
+  .service-grid article { background:#fff; padding:30px; border:1px solid #e5e9e2; border-radius:18px; }
+  .service-grid article span { color:#6b9c76; font-size:.8rem; font-weight:800; }
+  h3 { font-size:1.35rem; margin:22px 0 10px; } .service-grid p,.about p,.contact p { color:#667269; line-height:1.7; }
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:50px; padding:75px 0; border-top:1px solid #dfe4dc; }
+  .contact { background:#e7ede5; padding:65px; border-radius:24px; margin:30px 0 70px; }
+  footer { display:flex; justify-content:space-between; align-items:center; padding:25px 0 35px; border-top:1px solid #dfe4dc; }
+  footer small { color:#748077; }
+  @media(max-width:700px) { main{padding:0 20px} .site-header{height:72px} nav{gap:12px} nav a{font-size:.8rem} .hero{padding:75px 0 85px} .service-grid,.about{grid-template-columns:1fr} .about{gap:10px} .contact{padding:32px 24px} footer{gap:16px;align-items:flex-start;flex-direction:column} }
+</style>

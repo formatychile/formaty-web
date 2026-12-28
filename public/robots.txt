@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://formaty.cl/sitemap-index.xml
