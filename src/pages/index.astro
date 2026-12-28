@@ -104,6 +104,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 
     <footer>
       <a class="brand footer-brand" href="/"><img class="brand-logo" src="/formaty-logo.png" alt="Formaty" /><small>Tecnología, servicios y formateos de PC</small></a>
+      <div class="footer-provider"><strong>Formaty · Benjamín Prado Ahumada</strong><span>RUT 18.412.138-7 · Péndola 30, Valparaíso, Chile</span></div>
       <div class="footer-legal"><a href="/policies/privacy-policy">Privacidad</a><a href="/policies/terms-of-service">Términos del servicio</a><a href="/policies/refund-policy">Cambios y reembolsos</a></div>
       <small>© {new Date().getFullYear()} Formaty. Todos los derechos reservados.</small>
       <a href="#inicio" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Volver arriba ↑</a>
@@ -180,7 +181,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:var(--lime);color:#102116;box-shadow:0 8px 26px #102b1b38;text-decoration:none;font-size:.9rem;transition:transform .2s}
   .whatsapp-float:hover{transform:translateY(-3px)}
   footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0 35px;border-top:1px solid var(--line)}
-  footer>small{color:#748077;font-size:.75rem}.footer-legal{display:flex;gap:15px;flex-wrap:wrap}.footer-legal a{font-size:.73rem;color:#647168;text-decoration:none}.footer-legal a:hover{color:#247a31;text-decoration:underline;text-underline-offset:3px}footer>a:last-child{font-size:.78rem;color:#47714c;text-decoration:none;font-weight:700}
+  footer>small{color:#748077;font-size:.75rem}.footer-provider{display:grid;gap:4px;color:#647168;font-size:.72rem}.footer-provider strong{color:#35483b;font-size:.75rem}.footer-legal{display:flex;gap:15px;flex-wrap:wrap}.footer-legal a{font-size:.73rem;color:#647168;text-decoration:none}.footer-legal a:hover{color:#247a31;text-decoration:underline;text-underline-offset:3px}footer>a:last-child{font-size:.78rem;color:#47714c;text-decoration:none;font-weight:700}
   .footer-brand{min-width:0}.footer-brand .brand-logo{width:150px;max-height:38px}.footer-brand small{color:#748077}
   .instagram-section :global(a[href*="sociablekit.com"]),.instagram-section :global(a[href*="SociableKIT"]),.instagram-section :global([class*="branding"]),.instagram-section :global([class*="attribution"]),.instagram-section :global([class*="credit"]){display:none!important}
   @media(max-width:1050px){main{padding:0 4%}.hero{padding-left:5vw;padding-right:5vw}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr 1fr}.about-points{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:28px 0 0;grid-template-columns:repeat(3,1fr)}.hero-visual{min-height:360px}}
