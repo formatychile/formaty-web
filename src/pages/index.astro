@@ -49,11 +49,31 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
         <p>Servicio técnico claro y cercano para extender la vida útil de tus equipos.</p>
       </div>
       <div class="service-grid">
-        <article class="service-card"><div class="service-icon">▣</div><span class="service-number">05</span><h3>Clases de computación básica</h3><p>Aprende desde cero con clases individuales, prácticas y personalizadas.</p><a href="/servicios/clases-computacion-basica">Ver detalles ↗</a></article>
-        <article class="service-card"><div class="service-icon">▱</div><span class="service-number">01</span><h3>Formateo e instalación</h3><p>Sistemas operativos, drivers y software esencial para comenzar desde cero.</p><a href="/servicios/formateo-instalacion">Ver detalles ↗</a></article>
-        <article class="service-card"><div class="service-icon">✳</div><span class="service-number">02</span><h3>Limpieza y mantenimiento</h3><p>Limpieza interna, cambio de pasta térmica y mejor refrigeración.</p><a href="/servicios/limpieza-mantenimiento">Ver detalles ↗</a></article>
-        <article class="service-card"><div class="service-icon">◴</div><span class="service-number">03</span><h3>Diagnóstico y optimización</h3><p>Evaluación del sistema, detección de fallas y mejora del rendimiento.</p><a href="/servicios/diagnostico-optimizacion">Ver detalles ↗</a></article>
-        <article class="service-card"><div class="service-icon">⌁</div><span class="service-number">04</span><h3>Actualización de componentes</h3><p>Mejoras de memoria RAM, almacenamiento SSD y otros componentes compatibles.</p><a href="/servicios/actualizacion-componentes">Ver detalles ↗</a></article>
+        <a class="service-card" href="/servicios/formateo-instalacion">
+          <div class="service-card-top"><span class="service-icon">▱</span><span class="service-number">01</span></div>
+          <div class="service-card-content"><h3>Formateo e instalación</h3><p>Instalación del sistema operativo, controladores y programas esenciales para empezar de nuevo.</p></div>
+          <span class="service-card-link">Conocer el servicio <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="service-card" href="/servicios/limpieza-mantenimiento">
+          <div class="service-card-top"><span class="service-icon">✳</span><span class="service-number">02</span></div>
+          <div class="service-card-content"><h3>Limpieza y mantenimiento</h3><p>Limpieza interna, revisión de ventilación y cambio de pasta térmica cuando corresponde.</p></div>
+          <span class="service-card-link">Conocer el servicio <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="service-card" href="/servicios/diagnostico-optimizacion">
+          <div class="service-card-top"><span class="service-icon">◴</span><span class="service-number">03</span></div>
+          <div class="service-card-content"><h3>Diagnóstico y optimización</h3><p>Detectamos problemas, evaluamos el estado del sistema y buscamos mejorar su rendimiento.</p></div>
+          <span class="service-card-link">Conocer el servicio <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="service-card" href="/servicios/actualizacion-componentes">
+          <div class="service-card-top"><span class="service-icon">⌁</span><span class="service-number">04</span></div>
+          <div class="service-card-content"><h3>Actualización de componentes</h3><p>Ampliación de memoria RAM y almacenamiento SSD con componentes compatibles.</p></div>
+          <span class="service-card-link">Conocer el servicio <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="service-card" href="/servicios/clases-computacion-basica">
+          <div class="service-card-top"><span class="service-icon">▣</span><span class="service-number">05</span></div>
+          <div class="service-card-content"><h3>Clases de computación básica</h3><p>Aprende desde cero con clases individuales, prácticas y adaptadas a tu ritmo.</p></div>
+          <span class="service-card-link">Conocer el servicio <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
 
@@ -149,14 +169,24 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:35px}
   h2{font-size:clamp(2.15rem,4.2vw,3.6rem);line-height:1.04;letter-spacing:-.065em;margin:0;color:var(--ink)}
   .section-heading>p{max-width:330px;color:var(--muted);line-height:1.65;margin:0 0 5px}
-  .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  .service-card{position:relative;min-height:260px;background:#fff;border:1px solid #dce6d8;border-radius:23px;padding:27px 25px;box-shadow:0 8px 22px #173a1b08;transition:transform .25s,box-shadow .25s}
-  .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 35px #173a1b12}
-  .service-icon{font-size:2.2rem;color:#237b32;line-height:1.1;margin-bottom:20px}
-  .service-number{position:absolute;right:24px;top:30px;color:#a2b19f;font-size:.7rem;font-weight:800}
-  h3{font-size:1.22rem;line-height:1.2;letter-spacing:-.035em;margin:0 0 10px;color:var(--ink)}
-  .service-card p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:0 0 20px}
-  .service-card a,.text-link{font-size:.79rem;color:#247a31;font-weight:800;text-decoration:none}
+  .service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+  .service-card{position:relative;grid-column:span 2;min-height:285px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:28px 27px 25px;background:linear-gradient(145deg,#fff 0%,#fbfcf9 100%);border:1px solid #dce4d8;border-radius:22px;box-shadow:0 5px 18px #173a1b08;text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .service-card:nth-child(4){grid-column:2/span 2}
+  .service-card:nth-child(5){grid-column:4/span 2}
+  .service-card::after{content:"";position:absolute;width:145px;height:145px;border-radius:50%;right:-76px;bottom:-83px;background:#e8f3e3;transition:transform .3s}
+  .service-card:hover{transform:translateY(-5px);border-color:#b6d5ad;box-shadow:0 18px 38px #173a1b12}
+  .service-card:hover::after{transform:scale(1.35)}
+  .service-card-top{display:flex;align-items:center;justify-content:space-between}
+  .service-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#edf5e9;color:#247a31;font-size:1.9rem;line-height:1}
+  .service-number{color:#9aa99a;font-size:.72rem;font-weight:850;letter-spacing:.12em}
+  .service-card-content{flex:1}
+  h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.04em;margin:0 0 12px;color:var(--ink)}
+  .service-card p{font-size:.9rem;line-height:1.6;color:var(--muted);margin:0;max-width:34ch}
+  .service-card-link{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#247a31;font-size:.82rem;font-weight:800}
+  .service-card-link span{display:grid;place-items:center;width:31px;height:31px;border:1px solid #cfe1c9;border-radius:50%;font-size:1rem;transition:background .2s,color .2s,transform .2s}
+  .service-card:hover .service-card-link span{background:#247a31;color:#fff;transform:translate(2px,-2px)}
+  .service-card:focus-visible{outline:3px solid #62d735;outline-offset:4px}
+  .text-link{font-size:.79rem;color:#247a31;font-weight:800;text-decoration:none}
   .about{display:grid;grid-template-columns:.95fr 1fr 1fr;gap:38px;align-items:center;padding:75px 0 105px;border-top:1px solid var(--line)}
   .about-image{min-height:300px;border-radius:24px;background:url('https://cdn.shopify.com/s/files/1/0682/7104/6846/files/3laptop-hard-drive-replacement-service-product-image-1-b2c.webp?v=1731709438') center/cover;box-shadow:0 15px 35px #132c1a18}
   .about-copy h2{margin-bottom:18px}.about-copy>p:not(.eyebrow){color:var(--muted);line-height:1.7;font-size:.94rem;margin:0 0 22px}
@@ -185,7 +215,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   footer>small{color:#748077;font-size:.75rem}.footer-provider{display:grid;gap:4px;color:#647168;font-size:.72rem}.footer-provider strong{color:#35483b;font-size:.75rem}.footer-legal{display:flex;gap:15px;flex-wrap:wrap}.footer-legal a{font-size:.73rem;color:#647168;text-decoration:none}.footer-legal a:hover{color:#247a31;text-decoration:underline;text-underline-offset:3px}footer>a:last-child{font-size:.78rem;color:#47714c;text-decoration:none;font-weight:700}
   .footer-brand{min-width:0}.footer-brand .brand-logo{width:150px;max-height:38px}.footer-brand small{color:#748077}
   .instagram-section :global(a[href*="sociablekit.com"]),.instagram-section :global(a[href*="SociableKIT"]),.instagram-section :global([class*="branding"]),.instagram-section :global([class*="attribution"]),.instagram-section :global([class*="credit"]){display:none!important}
-  @media(max-width:1050px){main{padding:0 4%}.hero{padding-left:5vw;padding-right:5vw}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr 1fr}.about-points{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:28px 0 0;grid-template-columns:repeat(3,1fr)}.hero-visual{min-height:360px}}
-  @media(max-width:720px){main{padding:0 19px}.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;height:auto;min-height:0;padding:12px 0 9px;gap:9px 8px}.brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;gap:2px}.brand-logo{width:125px;max-height:34px}.brand small{font-size:.49rem;white-space:nowrap;letter-spacing:-.025em}.header-cta{grid-column:2;grid-row:1;justify-self:end;padding:9px 10px;font-size:.66rem;gap:6px}.header-cta .wa-icon{width:15px;height:15px;flex-basis:15px}nav{grid-column:1/-1;grid-row:2;order:initial;width:100%;justify-content:space-between;gap:8px;padding:5px 0 1px}nav a{font-size:.78rem}.hero{grid-template-columns:1fr;width:100vw;left:50%;transform:translateX(-50%);margin:0;padding:65px 23px 38px;border-radius:0 0 25px 25px;gap:32px}.hero-copy{padding:0}.hero h1{font-size:clamp(3.1rem,12vw,4.6rem)}.intro{font-size:1rem}.trust-row{gap:17px 22px;margin-top:30px}.trust-row div{font-size:.68rem}.hero-visual{min-height:250px;border-radius:100px 16px 16px 100px}.services-wrap{padding:70px 0 60px}.section-heading{display:block}.section-heading>p{margin-top:16px}.service-grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:0;padding:24px}.about{grid-template-columns:1fr;gap:25px;padding:60px 0}.about-image{min-height:240px}.about-points{grid-template-columns:1fr;gap:18px;padding-top:24px}.instagram-section{padding:60px 0}.contact{padding:28px 22px;margin:15px 0 45px}.contact-top{display:block;padding-bottom:25px}.contact-top h2{font-size:2rem}.contact-top .button{margin-top:22px}.location{grid-template-columns:1fr;gap:22px;padding-top:28px}.map-frame,.map-frame iframe{height:300px;min-height:300px}footer{align-items:flex-start;flex-direction:column;gap:15px}.whatsapp-float{right:15px;bottom:15px;padding:14px}.whatsapp-float b{display:none}}
+  @media(max-width:1050px){main{padding:0 4%}.hero{padding-left:5vw;padding-right:5vw}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card,.service-card:nth-child(4),.service-card:nth-child(5){grid-column:auto}.about{grid-template-columns:1fr 1fr}.about-points{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:28px 0 0;grid-template-columns:repeat(3,1fr)}.hero-visual{min-height:360px}}
+  @media(max-width:720px){main{padding:0 19px}.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;height:auto;min-height:0;padding:12px 0 9px;gap:9px 8px}.brand{grid-column:1;grid-row:1;min-width:0;max-width:100%;gap:2px}.brand-logo{width:125px;max-height:34px}.brand small{font-size:.49rem;white-space:nowrap;letter-spacing:-.025em}.header-cta{grid-column:2;grid-row:1;justify-self:end;padding:9px 10px;font-size:.66rem;gap:6px}.header-cta .wa-icon{width:15px;height:15px;flex-basis:15px}nav{grid-column:1/-1;grid-row:2;order:initial;width:100%;justify-content:space-between;gap:8px;padding:5px 0 1px}nav a{font-size:.78rem}.hero{grid-template-columns:1fr;width:100vw;left:50%;transform:translateX(-50%);margin:0;padding:65px 23px 38px;border-radius:0 0 25px 25px;gap:32px}.hero-copy{padding:0}.hero h1{font-size:clamp(3.1rem,12vw,4.6rem)}.intro{font-size:1rem}.trust-row{gap:17px 22px;margin-top:30px}.trust-row div{font-size:.68rem}.hero-visual{min-height:250px;border-radius:100px 16px 16px 100px}.services-wrap{padding:70px 0 60px}.section-heading{display:block}.section-heading>p{margin-top:16px}.service-grid{grid-template-columns:1fr;gap:13px}.service-card,.service-card:nth-child(4),.service-card:nth-child(5){grid-column:auto;min-height:220px;padding:23px}.about{grid-template-columns:1fr;gap:25px;padding:60px 0}.about-image{min-height:240px}.about-points{grid-template-columns:1fr;gap:18px;padding-top:24px}.instagram-section{padding:60px 0}.contact{padding:28px 22px;margin:15px 0 45px}.contact-top{display:block;padding-bottom:25px}.contact-top h2{font-size:2rem}.contact-top .button{margin-top:22px}.location{grid-template-columns:1fr;gap:22px;padding-top:28px}.map-frame,.map-frame iframe{height:300px;min-height:300px}footer{align-items:flex-start;flex-direction:column;gap:15px}.whatsapp-float{right:15px;bottom:15px;padding:14px}.whatsapp-float b{display:none}}
 @media(max-width:700px){.hero h1{font-size:clamp(2.45rem,9.5vw,3.35rem);line-height:1.02;margin-bottom:20px}.hero-tagline{font-size:.58em;margin-top:9px}}
 </style>
