@@ -111,6 +111,9 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 </BaseLayout>
 
 <style>
+  :global(html){scroll-behavior:smooth;scroll-padding-top:22px}
+  :global(section[id]){scroll-margin-top:22px}
+  @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
   :global(:root){--forest:#09291d;--forest-2:#123b29;--lime:#62d735;--lime-soft:#dff2d5;--paper:#f4f5f0;--ink:#17231d;--muted:#647168;--line:#dce4d8}
   :global(body){background:var(--paper)}
   main{max-width:1440px;margin:auto;padding:0 5.5%}
