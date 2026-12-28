@@ -3,51 +3,79 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 ---
 <BaseLayout
-  title="Formaty | Soporte y mantenimiento de computadores"
-  description="Diagnóstico, formateo, limpieza y actualización de computadores en Viña del Mar, Valparaíso y Santiago."
+  title="Formaty | Soporte técnico y mantenimiento de computadores"
+  description="Soporte técnico, diagnóstico, formateo, limpieza y actualización de computadores en Valparaíso, Viña del Mar y Santiago."
 >
   <main>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Formaty, inicio">Formaty<span>.</span></a>
+      <a class="brand" href="/" aria-label="Formaty, inicio">
+        <span class="brand-mark">Format<span>Y</span></span>
+        <small>Tecnología, servicios y formateos de PC</small>
+      </a>
       <nav aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#trabajos">Trabajos</a>
         <a href="#contacto">Contacto</a>
       </nav>
+      <a class="header-cta" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">◉ <span>Cotizar por WhatsApp</span></a>
     </header>
 
     <section class="hero">
-      <p class="eyebrow">Soporte técnico · Quinta Región y Santiago</p>
-      <h1>Tu computador, <em>en buenas manos.</em></h1>
-      <p class="intro">Diagnóstico, mantenimiento y optimización de computadores y notebooks. Atención coordinada a domicilio.</p>
-      <div class="actions">
-        <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
-        <a class="button secondary" href="#servicios">Conocer servicios</a>
+      <div class="hero-copy">
+        <p class="eyebrow">Soporte técnico · Quinta Región <span>y Santiago</span></p>
+        <h1>Tu computador,<br><em>en buenas manos.</em></h1>
+        <p class="intro">Diagnóstico, mantenimiento y optimización de computadores y notebooks. Atención coordinada a domicilio.</p>
+        <div class="actions">
+          <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer"><span class="whatsapp-symbol">◉</span> Cotizar por WhatsApp</a>
+          <a class="button outline-light" href="#servicios">Conocer servicios <span>→</span></a>
+        </div>
+        <div class="trust-row">
+          <div><b>✓</b><span>Servicio<br>confiable</span></div>
+          <div><b>↯</b><span>Atención<br>personalizada</span></div>
+          <div><b>⌂</b><span>Atención a<br>domicilio</span></div>
+          <div><b>⌁</b><span>Quinta Región<br>y Santiago</span></div>
+        </div>
       </div>
+      <div class="hero-visual" role="img" aria-label="Detalle de componentes electrónicos y placa de un computador">
+        <div class="visual-label"><span></span> CUIDAMOS TU TECNOLOGÍA</div>
+      </div>
+      <div class="hero-glow"></div>
     </section>
 
-    <section class="section" id="servicios">
-      <p class="eyebrow">Qué hacemos</p>
-      <h2>Soluciones para que tu equipo vuelva a rendir.</h2>
-      <p class="section-intro">Estamos preparando el catálogo completo de servicios de Formaty.</p>
+    <section class="services-wrap" id="servicios">
+      <div class="section-heading">
+        <div><p class="eyebrow">Qué hacemos</p><h2>Soluciones para que tu equipo<br>vuelva a rendir.</h2></div>
+        <p>Servicio técnico claro y cercano para extender la vida útil de tus equipos.</p>
+      </div>
       <div class="service-grid">
-        <article><span>01</span><h3>Diagnóstico y optimización</h3><p>Identificación de problemas de rendimiento y recomendaciones para mejorar tu equipo.</p></article>
-        <article><span>02</span><h3>Limpieza y mantenimiento</h3><p>Mantenimiento preventivo, limpieza interna y cuidado de componentes.</p></article>
-        <article><span>03</span><h3>Actualización de componentes</h3><p>Asesoría e instalación de SSD, memoria RAM y otros componentes compatibles.</p></article>
-        <article><span>04</span><h3>Formateo de computador</h3><p>Instalación y configuración de sistema operativo y programas esenciales.</p></article>
+        <article class="service-card"><div class="service-icon">▱</div><span class="service-number">01</span><h3>Formateo e instalación</h3><p>Sistemas operativos, drivers y software esencial para comenzar desde cero.</p><a href="https://wa.me/56937133370?text=Hola%20Formaty%2C%20quiero%20consultar%20por%20formateo%20e%20instalaci%C3%B3n." target="_blank" rel="noopener noreferrer">Consultar servicio ↗</a></article>
+        <article class="service-card"><div class="service-icon">✳</div><span class="service-number">02</span><h3>Limpieza y mantenimiento</h3><p>Limpieza interna, cambio de pasta térmica y mejor refrigeración.</p><a href="https://wa.me/56937133370?text=Hola%20Formaty%2C%20quiero%20consultar%20por%20limpieza%20y%20mantenimiento." target="_blank" rel="noopener noreferrer">Consultar servicio ↗</a></article>
+        <article class="service-card"><div class="service-icon">◴</div><span class="service-number">03</span><h3>Optimización</h3><p>Mejor rendimiento, estabilidad y respuesta para tu equipo.</p><a href="https://wa.me/56937133370?text=Hola%20Formaty%2C%20quiero%20optimizar%20mi%20computador." target="_blank" rel="noopener noreferrer">Consultar servicio ↗</a></article>
+        <article class="service-card"><div class="service-icon">⚒</div><span class="service-number">04</span><h3>Diagnóstico y reparación</h3><p>Revisión, detección de fallas y soluciones personalizadas.</p><a href="https://wa.me/56937133370?text=Hola%20Formaty%2C%20necesito%20un%20diagn%C3%B3stico%20para%20mi%20equipo." target="_blank" rel="noopener noreferrer">Consultar servicio ↗</a></article>
       </div>
     </section>
 
     <section class="about" id="nosotros">
-      <div><p class="eyebrow">Formaty</p><h2>Tecnología clara, servicio cercano.</h2></div>
-      <p>Una solución técnica transparente y orientada a extender la vida útil de tus equipos. Estamos reconstruyendo esta sección con el contenido original de Formaty.</p>
+      <div class="about-image" role="img" aria-label="Espacio de trabajo tecnológico con computador portátil"></div>
+      <div class="about-copy">
+        <p class="eyebrow">Sobre Formaty</p>
+        <h2>Servicio técnico<br>cercano y transparente.</h2>
+        <p>Más que reparar equipos, buscamos que tu tecnología sea una herramienta confiable para tu estudio, trabajo y proyectos personales.</p>
+        <a class="text-link" href="https://wa.me/56937133370?text=Hola%20Formaty%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer">Conversemos <span>→</span></a>
+      </div>
+      <div class="about-points">
+        <div><b>✧</b><p><strong>Experiencia y dedicación</strong><span>Atención personalizada y soluciones reales.</span></p></div>
+        <div><b>⚙</b><p><strong>Repuestos de calidad</strong><span>Componentes confiables y recomendados.</span></p></div>
+        <div><b>⌁</b><p><strong>Comunicación clara</strong><span>Explicamos el diagnóstico y cada paso del servicio.</span></p></div>
+      </div>
     </section>
 
-    <section class="section instagram-section" id="trabajos">
-      <p class="eyebrow">Formaty en Instagram</p>
-      <h2>Así trabajamos.</h2>
-      <p class="section-intro">Revisa algunos de nuestros trabajos y novedades.</p>
+    <section class="instagram-section" id="trabajos">
+      <div class="section-heading">
+        <div><p class="eyebrow">Formaty en Instagram</p><h2>Así trabajamos.</h2></div>
+        <p>Una mirada a nuestros trabajos, procesos y novedades.</p>
+      </div>
       <div class="sk-instagram-feed" data-embed-id="25738019"></div>
       <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
     </section>
@@ -55,106 +83,99 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
     <ReviewsCarousel />
 
     <section class="contact" id="contacto">
-      <p class="eyebrow">Hablemos</p>
-      <h2>Cuéntanos qué necesita tu computador.</h2>
-      <p>Coordinamos diagnóstico y atención según tu ubicación.</p>
-      <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
-
+      <div class="contact-top">
+        <div><p class="eyebrow">Hablemos</p><h2>Tu próximo paso<br>es escribirnos.</h2><p>Cuéntanos qué necesita tu computador. Te orientamos para encontrar la mejor solución.</p></div>
+        <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp <span>→</span></a>
+      </div>
       <div class="location">
         <div class="location-heading">
           <p class="eyebrow">Dónde estamos</p>
-          <h3>Encuéntranos en Valparaíso.</h3>
+          <h3>Estamos en Valparaíso.</h3>
           <p>Péndola 30, Valparaíso, Chile.</p>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Formaty%20Valpara%C3%ADso&query_place_id=ChIJR4XLbdrhiZYRhw7SQl-pqsU" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
         </div>
         <div class="map-frame">
-          <iframe
-            src="https://www.google.com/maps?q=Formaty%2C%20P%C3%A9ndola%2030%2C%20Valpara%C3%ADso%2C%20Chile&output=embed"
-            title="Ubicación de Formaty en Péndola 30, Valparaíso"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+          <iframe src="https://www.google.com/maps?q=Formaty%2C%20P%C3%A9ndola%2030%2C%20Valpara%C3%ADso%2C%20Chile&output=embed" title="Ubicación de Formaty en Péndola 30, Valparaíso" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-    <a class="whatsapp-float" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Formaty por WhatsApp">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.8l6.7-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.9c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 .1 1.1-3.9-.3-.4A10.3 10.3 0 1 1 16 26.1Zm5.7-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/>
-      </svg>
-      <span>¿Hablamos?</span>
-    </a>
+    <a class="whatsapp-float" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Formaty por WhatsApp"><span>◉</span><b>¿Hablamos?</b></a>
 
-    <footer><a class="brand" href="/">Formaty<span>.</span></a><small>© {new Date().getFullYear()} Formaty. Todos los derechos reservados.</small></footer>
+    <footer>
+      <a class="brand footer-brand" href="/"><span class="brand-mark">Format<span>Y</span></span><small>Tecnología, servicios y formateos de PC</small></a>
+      <small>© {new Date().getFullYear()} Formaty. Todos los derechos reservados.</small>
+      <a href="#inicio" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Volver arriba ↑</a>
+    </footer>
   </main>
 </BaseLayout>
 
 <style>
-  :global(body) { background: #f4f5f0; }
-  main { max-width: 1200px; margin: auto; padding: 0 34px; }
-  .site-header { height: 88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #dfe4dc; }
-  .brand { font-size: 1.65rem; font-weight: 800; letter-spacing:-.06em; text-decoration:none; }
-  .brand span { color:#65a875; }
-  nav { display:flex; gap:28px; } nav a { text-decoration:none; font-size:.92rem; color:#526157; }
-  .hero { padding:110px 0 120px; max-width:820px; }
-  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:700; color:#5b8a68; }
-  h1 { font-size:clamp(3.3rem,8vw,6.8rem); line-height:.98; letter-spacing:-.075em; margin:22px 0; }
-  h1 em { color:#6b9c76; font-style:normal; }
-  .intro { max-width:610px; font-size:1.2rem; line-height:1.7; color:#667269; }
-  .actions { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
-  .button { display:inline-flex; align-items:center; justify-content:center; padding:14px 21px; border-radius:999px; font-weight:700; text-decoration:none; }
-  .primary { background:#193b2a; color:white; } .secondary { border:1px solid #cbd5cb; }
-  .section { padding:75px 0 100px; border-top:1px solid #dfe4dc; }
-  h2 { font-size:clamp(2rem,4vw,3.6rem); line-height:1.08; letter-spacing:-.055em; max-width:760px; margin:16px 0; }
-  .section-intro { color:#667269; }
-  .service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:38px; }
-  .service-grid article { background:#fff; padding:30px; border:1px solid #e5e9e2; border-radius:18px; }
-  .service-grid article span { color:#6b9c76; font-size:.8rem; font-weight:800; }
-  h3 { font-size:1.35rem; margin:22px 0 10px; } .service-grid p,.about p,.contact p { color:#667269; line-height:1.7; }
-  .instagram-section { overflow:hidden; }
-  .instagram-section .sk-instagram-feed { width:100%; min-height:220px; }
-  .about { display:grid; grid-template-columns:1fr 1fr; gap:50px; padding:75px 0; border-top:1px solid #dfe4dc; }
-  .contact { background:#e7ede5; padding:65px; border-radius:24px; margin:30px 0 70px; }
-  .location { display:grid; grid-template-columns:.8fr 1.2fr; gap:34px; align-items:center; margin-top:55px; padding-top:38px; border-top:1px solid #cbd5cb; }
-  .location-heading h3 { font-size:1.65rem; margin:12px 0 8px; }
-  .location-heading .eyebrow { margin:0; }
-  .location-heading p:not(.eyebrow) { margin:0 0 14px; }
-  .map-link { display:inline-block; color:#193b2a; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-  .map-frame { min-height:320px; overflow:hidden; border-radius:16px; border:1px solid #d5ddd3; background:#fff; }
-  .map-frame iframe { display:block; width:100%; height:320px; border:0; }
-  footer { display:flex; justify-content:space-between; align-items:center; padding:25px 0 35px; border-top:1px solid #dfe4dc; }
-  footer small { color:#748077; }
-  @media(max-width:700px) {
-    main{padding:0 20px} .site-header{height:72px} nav{gap:12px} nav a{font-size:.8rem}
-    .hero{padding:75px 0 85px} .service-grid,.about,.location{grid-template-columns:1fr}
-    .about{gap:10px} .contact{padding:32px 24px} .location{gap:22px;margin-top:38px;padding-top:28px}
-    .map-frame,.map-frame iframe{height:280px;min-height:280px}
-    footer{gap:16px;align-items:flex-start;flex-direction:column}
-  }
-
-  /* Intento de ocultar la atribución de SociableKIT si está en el DOM accesible. */
-  .instagram-section :global(a[href*="sociablekit.com"]),
-  .instagram-section :global(a[href*="SociableKIT"]),
-  .instagram-section :global([class*="branding"]),
-  .instagram-section :global([class*="attribution"]),
-  .instagram-section :global([class*="credit"]) {
-    display: none !important;
-  }
-
-  .whatsapp-float {
-    position: fixed; right: 24px; bottom: 24px; z-index: 9999;
-    display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px;
-    border-radius: 999px; background: #193b2a; color: #fff;
-    box-shadow: 0 8px 24px rgba(25,59,42,.22); text-decoration: none;
-    font-size: .92rem; font-weight: 700;
-    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-  }
-  .whatsapp-float:hover { background: #24563b; transform: translateY(-3px); box-shadow: 0 11px 28px rgba(25,59,42,.28); }
-  .whatsapp-float svg { width: 23px; height: 23px; fill: currentColor; flex: 0 0 auto; }
-  @media(max-width:700px) {
-    .whatsapp-float { right: 16px; bottom: 16px; padding: 14px; }
-    .whatsapp-float span { display: none; }
-    .whatsapp-float svg { width: 25px; height: 25px; }
-  }
+  :global(:root){--forest:#09291d;--forest-2:#123b29;--lime:#62d735;--lime-soft:#dff2d5;--paper:#f4f5f0;--ink:#17231d;--muted:#647168;--line:#dce4d8}
+  :global(body){background:var(--paper)}
+  main{max-width:1440px;margin:auto;padding:0 5.5%}
+  .site-header{height:96px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+  .brand{text-decoration:none;display:flex;flex-direction:column;gap:4px;min-width:230px}
+  .brand-mark{display:inline-flex;align-items:center;width:max-content;border:5px solid var(--lime);padding:1px 9px 3px;color:#f7f8f4;font-size:1.65rem;font-weight:950;font-style:italic;letter-spacing:-.08em;line-height:1}
+  .brand-mark span{background:#f5f6f2;color:#101b15;font-style:normal;margin-left:3px;padding:0 5px}
+  .brand small{font-size:.66rem;color:var(--muted);letter-spacing:.01em}
+  nav{display:flex;gap:30px}nav a{text-decoration:none;color:#4d5d52;font-size:.91rem;font-weight:650;transition:color .2s}nav a:hover{color:#3a9b29}
+  .header-cta{display:inline-flex;align-items:center;gap:9px;border:1px solid #8fcf78;border-radius:999px;padding:12px 18px;color:var(--forest);font-weight:750;text-decoration:none;font-size:.85rem;white-space:nowrap}
+  .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;min-height:570px;margin:0 calc(-5.5%);padding:60px 5.5% 58px;background:radial-gradient(ellipse at 16% 110%,#245d31 0,transparent 43%),linear-gradient(115deg,#061c14 0%,#0b2c1f 62%,#102e20 100%);color:#fff;border-radius:0 0 34px 34px}
+  .hero-copy{position:relative;z-index:2;max-width:650px;padding:12px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:#478c4b;margin:0 0 17px}
+  .hero .eyebrow{color:#b9dfb4}.hero .eyebrow span{color:var(--lime)}
+  h1{font-size:clamp(3.2rem,6vw,6.1rem);line-height:.99;letter-spacing:-.075em;margin:0 0 25px;font-weight:850}
+  h1 em{font-style:normal;color:var(--lime)}
+  .intro{max-width:540px;color:#d4dfd7;font-size:1.13rem;line-height:1.65;margin:0}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s,background .2s}
+  .button:hover{transform:translateY(-2px)}
+  .primary{background:var(--lime);color:#102116}.primary:hover{background:#79e64e}
+  .outline-light{border:1px solid #a4b8aa;color:#fff}.outline-light span{font-size:1.2rem}
+  .whatsapp-symbol{font-size:1.2rem}
+  .trust-row{display:flex;gap:25px;flex-wrap:wrap;margin-top:37px}
+  .trust-row div{display:flex;align-items:center;gap:9px;color:#e7eee8;font-size:.73rem;line-height:1.25}
+  .trust-row b{color:var(--lime);font-size:1.8rem;font-weight:500}
+  .hero-visual{position:relative;z-index:1;min-height:420px;border-radius:150px 18px 18px 150px;border:2px solid #5bca32;background:linear-gradient(90deg,rgba(7,31,21,.04),rgba(7,31,21,.05)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 28px 65px #020e0980}
+  .visual-label{position:absolute;right:20px;bottom:20px;padding:11px 15px;border:1px solid #ffffff55;border-radius:999px;background:#061c14cc;color:#fff;font-size:.64rem;font-weight:800;letter-spacing:.12em}
+  .visual-label span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:8px}
+  .services-wrap{padding:100px 0 85px}
+  .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:35px}
+  h2{font-size:clamp(2.15rem,4.2vw,3.6rem);line-height:1.04;letter-spacing:-.065em;margin:0;color:var(--ink)}
+  .section-heading>p{max-width:330px;color:var(--muted);line-height:1.65;margin:0 0 5px}
+  .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .service-card{position:relative;min-height:260px;background:#fff;border:1px solid #dce6d8;border-radius:23px;padding:27px 25px;box-shadow:0 8px 22px #173a1b08;transition:transform .25s,box-shadow .25s}
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 35px #173a1b12}
+  .service-icon{font-size:2.2rem;color:#237b32;line-height:1.1;margin-bottom:20px}
+  .service-number{position:absolute;right:24px;top:30px;color:#a2b19f;font-size:.7rem;font-weight:800}
+  h3{font-size:1.22rem;line-height:1.2;letter-spacing:-.035em;margin:0 0 10px;color:var(--ink)}
+  .service-card p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:0 0 20px}
+  .service-card a,.text-link{font-size:.79rem;color:#247a31;font-weight:800;text-decoration:none}
+  .about{display:grid;grid-template-columns:.95fr 1fr 1fr;gap:38px;align-items:center;padding:75px 0 105px;border-top:1px solid var(--line)}
+  .about-image{min-height:300px;border-radius:24px;background:url('https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=900&q=85') center/cover;box-shadow:0 15px 35px #132c1a18}
+  .about-copy h2{margin-bottom:18px}.about-copy>p:not(.eyebrow){color:var(--muted);line-height:1.7;font-size:.94rem;margin:0 0 22px}
+  .text-link span{font-size:1.1rem;margin-left:5px}
+  .about-points{border-left:1px solid var(--line);padding-left:34px;display:grid;gap:25px}
+  .about-points>div{display:flex;gap:15px;align-items:flex-start}
+  .about-points b{font-size:1.7rem;color:#287c36;font-weight:500}
+  .about-points p{display:grid;gap:5px;margin:0}.about-points strong{font-size:.9rem}.about-points span{font-size:.8rem;color:var(--muted);line-height:1.45}
+  .instagram-section{padding:75px 0 95px;border-top:1px solid var(--line);overflow:hidden}
+  .instagram-section .sk-instagram-feed{width:100%;min-height:220px}
+  .contact{background:#e6eee2;padding:60px;border-radius:28px;margin:25px 0 70px}
+  .contact-top{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:45px}
+  .contact-top h2{margin-bottom:15px}.contact-top>div>p:last-child{max-width:550px;color:var(--muted);line-height:1.6;margin:0}
+  .location{display:grid;grid-template-columns:.75fr 1.25fr;gap:35px;align-items:center;padding-top:38px;border-top:1px solid #cbd9c7}
+  .location-heading h3{font-size:1.55rem;margin:10px 0}.location-heading p:not(.eyebrow){color:var(--muted);margin:0 0 14px}
+  .map-link{display:inline-block;color:#193b2a;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+  .map-frame{min-height:300px;overflow:hidden;border-radius:18px;border:1px solid #d5ddd3;background:#fff}
+  .map-frame iframe{display:block;width:100%;height:300px;border:0}
+  .whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:var(--lime);color:#102116;box-shadow:0 8px 26px #102b1b38;text-decoration:none;font-size:.9rem;transition:transform .2s}
+  .whatsapp-float:hover{transform:translateY(-3px)}.whatsapp-float span{font-size:1.2rem}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0 35px;border-top:1px solid var(--line)}
+  footer>small{color:#748077;font-size:.75rem}footer>a:last-child{font-size:.78rem;color:#47714c;text-decoration:none;font-weight:700}
+  .footer-brand{min-width:0}.footer-brand .brand-mark{font-size:1.2rem;border-width:4px}.footer-brand small{color:#748077}
+  .instagram-section :global(a[href*="sociablekit.com"]),.instagram-section :global(a[href*="SociableKIT"]),.instagram-section :global([class*="branding"]),.instagram-section :global([class*="attribution"]),.instagram-section :global([class*="credit"]){display:none!important}
+  @media(max-width:1050px){main{padding:0 4%}.hero{margin:0 -4%;padding-left:4%;padding-right:4%}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr 1fr}.about-points{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:28px 0 0;grid-template-columns:repeat(3,1fr)}.hero-visual{min-height:360px}}
+  @media(max-width:720px){main{padding:0 19px}.site-header{height:auto;min-height:78px;flex-wrap:wrap;padding:14px 0;gap:12px}.brand{min-width:0}.brand-mark{font-size:1.35rem}.brand small{font-size:.57rem}nav{order:3;width:100%;justify-content:space-between;gap:8px;padding:9px 0 2px}nav a{font-size:.78rem}.header-cta{padding:10px 12px;font-size:.75rem}.hero{grid-template-columns:1fr;margin:0 -19px;padding:65px 23px 38px;border-radius:0 0 25px 25px;gap:32px}.hero-copy{padding:0}.hero h1{font-size:clamp(3.1rem,12vw,4.6rem)}.intro{font-size:1rem}.trust-row{gap:17px 22px;margin-top:30px}.trust-row div{font-size:.68rem}.hero-visual{min-height:250px;border-radius:100px 16px 16px 100px}.services-wrap{padding:70px 0 60px}.section-heading{display:block}.section-heading>p{margin-top:16px}.service-grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:0;padding:24px}.about{grid-template-columns:1fr;gap:25px;padding:60px 0}.about-image{min-height:240px}.about-points{grid-template-columns:1fr;gap:18px;padding-top:24px}.instagram-section{padding:60px 0}.contact{padding:30px 22px;margin:15px 0 50px}.contact-top{display:block;padding-bottom:30px}.contact-top .button{margin-top:22px}.location{grid-template-columns:1fr;gap:22px;padding-top:28px}.map-frame,.map-frame iframe{height:270px;min-height:270px}footer{align-items:flex-start;flex-direction:column;gap:15px}.whatsapp-float{right:15px;bottom:15px;padding:14px}.whatsapp-float b{display:none}}
 </style>
