@@ -1,0 +1,19 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+const faq = [
+{q:'¿Necesito conocimientos previos?',a:'No. El programa está pensado para comenzar desde cero y avanzar a tu ritmo.'},
+{q:'¿Cómo son las clases?',a:'Son personalizadas, individuales y prácticas. Cada sesión dura aproximadamente una hora y media.'},
+{q:'¿Puedo tomar las clases online?',a:'Sí. También se puede coordinar modalidad presencial en Valparaíso, Viña del Mar y alrededores.'}
+];
+---
+<ProductPage
+ title="Clases de computación básica"
+ eyebrow="Aprende desde cero"
+ description="Clases individuales y personalizadas para aprender a usar tu computador con confianza. Un programa práctico, adaptado a tu ritmo y a las tareas que necesitas realizar."
+ intro="Aprende a usar tu PC o notebook, organizar tus archivos, navegar por internet y desenvolverte con seguridad en el mundo digital."
+ includes={['Programa de cuatro clases progresivas.','Fundamentos: escritorio, carpetas, archivos y uso general.','Internet, correo electrónico, videollamadas y trámites online.','Documentos, PDF e instalación de programas.','Conocimiento básico de hardware y funcionamiento del computador.']}
+ benefits={['Acompañamiento individual y explicaciones claras.','Contenidos adaptados a tus necesidades.','Práctica guiada y resolución de dudas.','Mayor autonomía para usar tu computador.']}
+ details="El programa contempla cuatro sesiones de aproximadamente 90 minutos cada una. La modalidad, fechas y horarios se coordinan directamente. El contenido puede ajustarse al nivel y objetivos de cada estudiante."
+ faq={faq}
+ whatsapp="Hola Formaty, quiero información y disponibilidad para las clases de computación básica."
+/>
