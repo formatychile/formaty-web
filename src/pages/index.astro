@@ -52,7 +52,6 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
       <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
     </section>
 
-
     <ReviewsCarousel />
 
     <section class="contact" id="contacto">
@@ -60,8 +59,25 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
       <h2>Cuéntanos qué necesita tu computador.</h2>
       <p>Coordinamos diagnóstico y atención según tu ubicación.</p>
       <a class="button primary" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp</a>
-    </section>
 
+      <div class="location">
+        <div class="location-heading">
+          <p class="eyebrow">Dónde estamos</p>
+          <h3>Encuéntranos en Valparaíso.</h3>
+          <p>Péndola 30, Valparaíso, Chile.</p>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Formaty%20Valpara%C3%ADso&query_place_id=ChIJR4XLbdrhiZYRhw7SQl-pqsU" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+        </div>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=Formaty%2C%20P%C3%A9ndola%2030%2C%20Valpara%C3%ADso%2C%20Chile&output=embed"
+            title="Ubicación de Formaty en Péndola 30, Valparaíso"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
 
     <a class="whatsapp-float" href="https://wa.me/56937133370" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Formaty por WhatsApp">
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -100,9 +116,22 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .instagram-section .sk-instagram-feed { width:100%; min-height:220px; }
   .about { display:grid; grid-template-columns:1fr 1fr; gap:50px; padding:75px 0; border-top:1px solid #dfe4dc; }
   .contact { background:#e7ede5; padding:65px; border-radius:24px; margin:30px 0 70px; }
+  .location { display:grid; grid-template-columns:.8fr 1.2fr; gap:34px; align-items:center; margin-top:55px; padding-top:38px; border-top:1px solid #cbd5cb; }
+  .location-heading h3 { font-size:1.65rem; margin:12px 0 8px; }
+  .location-heading .eyebrow { margin:0; }
+  .location-heading p:not(.eyebrow) { margin:0 0 14px; }
+  .map-link { display:inline-block; color:#193b2a; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .map-frame { min-height:320px; overflow:hidden; border-radius:16px; border:1px solid #d5ddd3; background:#fff; }
+  .map-frame iframe { display:block; width:100%; height:320px; border:0; }
   footer { display:flex; justify-content:space-between; align-items:center; padding:25px 0 35px; border-top:1px solid #dfe4dc; }
   footer small { color:#748077; }
-  @media(max-width:700px) { main{padding:0 20px} .site-header{height:72px} nav{gap:12px} nav a{font-size:.8rem} .hero{padding:75px 0 85px} .service-grid,.about{grid-template-columns:1fr} .about{gap:10px} .contact{padding:32px 24px} footer{gap:16px;align-items:flex-start;flex-direction:column} }
+  @media(max-width:700px) {
+    main{padding:0 20px} .site-header{height:72px} nav{gap:12px} nav a{font-size:.8rem}
+    .hero{padding:75px 0 85px} .service-grid,.about,.location{grid-template-columns:1fr}
+    .about{gap:10px} .contact{padding:32px 24px} .location{gap:22px;margin-top:38px;padding-top:28px}
+    .map-frame,.map-frame iframe{height:280px;min-height:280px}
+    footer{gap:16px;align-items:flex-start;flex-direction:column}
+  }
 
   /* Intento de ocultar la atribución de SociableKIT si está en el DOM accesible. */
   .instagram-section :global(a[href*="sociablekit.com"]),
@@ -114,33 +143,18 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   }
 
   .whatsapp-float {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 9999;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 19px;
-    border-radius: 999px;
-    background: #193b2a;
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(25,59,42,.22);
-    text-decoration: none;
-    font-size: .92rem;
-    font-weight: 700;
+    position: fixed; right: 24px; bottom: 24px; z-index: 9999;
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px;
+    border-radius: 999px; background: #193b2a; color: #fff;
+    box-shadow: 0 8px 24px rgba(25,59,42,.22); text-decoration: none;
+    font-size: .92rem; font-weight: 700;
     transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
   }
-  .whatsapp-float:hover {
-    background: #24563b;
-    transform: translateY(-3px);
-    box-shadow: 0 11px 28px rgba(25,59,42,.28);
-  }
+  .whatsapp-float:hover { background: #24563b; transform: translateY(-3px); box-shadow: 0 11px 28px rgba(25,59,42,.28); }
   .whatsapp-float svg { width: 23px; height: 23px; fill: currentColor; flex: 0 0 auto; }
   @media(max-width:700px) {
     .whatsapp-float { right: 16px; bottom: 16px; padding: 14px; }
     .whatsapp-float span { display: none; }
     .whatsapp-float svg { width: 25px; height: 25px; }
   }
-
 </style>
