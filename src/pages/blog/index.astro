@@ -3,9 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getBlogEntries } from '../../lib/blog';
 import { categories, topics } from '../../data/blog/taxonomy';
 
-const technologyEntries = entries.filter((entry) => entry.data.category === 'tecnologia').slice(0, 3);
-
 const entries = await getBlogEntries();
+const technologyEntries = entries.filter((entry) => entry.data.category === 'tecnologia').slice(0, 3);
 const featured = entries.find((entry) => entry.data.featured) ?? null;
 const recentEntries = entries.filter((entry) => entry.id !== featured?.id).slice(0, 6);
 const dateFormatter = new Intl.DateTimeFormat('es-CL', {
