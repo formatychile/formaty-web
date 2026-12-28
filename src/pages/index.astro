@@ -23,7 +23,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Soporte técnico · Quinta Región <span>y Santiago</span></p>
+        <p class="eyebrow hero-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Atención en <strong>Valparaíso · Viña del Mar · Santiago</strong></span></p>
         <h1>Tu computador,<br><em>en buenas manos.</em></h1>
         <p class="intro">Diagnóstico, mantenimiento y optimización de computadores y notebooks. Atención coordinada a domicilio.</p>
         <div class="actions">
@@ -123,7 +123,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;min-height:570px;width:100vw;left:50%;transform:translateX(-50%);margin:0;padding:60px max(5.5vw,calc((100vw - 1120px)/2)) 58px;background:radial-gradient(ellipse at 16% 110%,#245d31 0,transparent 43%),linear-gradient(115deg,#061c14 0%,#0b2c1f 62%,#102e20 100%);color:#fff;border-radius:0 0 34px 34px}
   .hero-copy{position:relative;z-index:2;max-width:650px;padding:12px 0}
   .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:#478c4b;margin:0 0 17px}
-  .hero .eyebrow{color:#b9dfb4}.hero .eyebrow span{color:var(--lime)}
+  .hero .eyebrow{color:#b9dfb4}.hero-location{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid #75c85a88;border-radius:999px;background:#ffffff0b;color:#d9edcf;font-size:.72rem;letter-spacing:.09em;margin-bottom:20px}.hero-location svg{width:19px;height:19px;flex:0 0 19px;color:var(--lime)}.hero-location strong{color:var(--lime);font-weight:850;letter-spacing:.07em}
   h1{font-size:clamp(3.2rem,6vw,6.1rem);line-height:.99;letter-spacing:-.075em;margin:0 0 25px;font-weight:850}
   h1 em{font-style:normal;color:var(--lime)}
   .intro{max-width:540px;color:#d4dfd7;font-size:1.13rem;line-height:1.65;margin:0}
