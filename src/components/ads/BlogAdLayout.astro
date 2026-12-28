@@ -17,22 +17,22 @@ const layoutStyle = hasSideAds
   : 'grid-template-columns: minmax(0, 900px);';
 ---
 <div class:list={['ad-layout', { 'ad-layout--with-sides': hasSideAds }]} style={layoutStyle}>
-  {#if leftEnabled}
+  {leftEnabled && (
     <aside class="ad-layout__side ad-layout__side--left">
       <AdSlot id="blog-sidebar-left" placement="sidebar-left" format="skyscraper" enabled />
     </aside>
-  {/if}
+  )}
 
   <main class="ad-layout__content">
     <slot />
     <AdSlot id="blog-article-end" placement="article-end" format="responsive" enabled={endEnabled} />
   </main>
 
-  {#if rightEnabled}
+  {rightEnabled && (
     <aside class="ad-layout__side ad-layout__side--right">
       <AdSlot id="blog-sidebar-right" placement="sidebar-right" format="skyscraper" enabled />
     </aside>
-  {/if}
+  )}
 </div>
 
 <style>
