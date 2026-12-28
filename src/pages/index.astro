@@ -55,17 +55,77 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="reviews-section" id="opiniones" aria-labelledby="reviews-title">
       <p class="eyebrow">La experiencia de nuestros clientes</p>
       <h2 id="reviews-title">Confianza que se recomienda.</h2>
-      <div class="reviews-card">
+      <div class="reviews-carousel" aria-roledescription="carrusel" aria-label="Opiniones de clientes de Formaty">
         <div class="reviews-score">
           <strong>5,0</strong>
           <div class="reviews-stars" aria-label="5 de 5 estrellas">★★★★★</div>
           <span>6 reseñas en Google</span>
         </div>
-        <div class="reviews-copy">
-          <p>La confianza de nuestros clientes es nuestro mejor respaldo. Valoramos cada opinión y trabajamos para entregar un servicio transparente, responsable y cercano.</p>
-          <a class="google-reviews-link" href="https://www.google.com/maps/search/?api=1&query=Formaty%20Valpara%C3%ADso&query_place_id=ChIJR4XLbdrhiZYRhw7SQl-pqsU" target="_blank" rel="noopener noreferrer">Leer opiniones en Google ↗</a>
+        <div class="review-viewport">
+          <div class="review-track">
+            <article class="review-slide is-active" aria-hidden="false">
+              <div class="review-stars">★★★★★</div>
+              <blockquote>«100% confiable, transparente»</blockquote>
+              <p>Reseña publicada en Google</p>
+            </article>
+            <article class="review-slide" aria-hidden="true">
+              <div class="review-stars">★★★★★</div>
+              <blockquote>«Reparaciones en vivo y en directo en nuestro propio hogar»</blockquote>
+              <p>Reseña publicada en Google</p>
+            </article>
+            <article class="review-slide" aria-hidden="true">
+              <div class="review-stars">★★★★★</div>
+              <blockquote>«Muy veloz y responsable»</blockquote>
+              <p>Reseña publicada en Google</p>
+            </article>
+            <article class="review-slide" aria-hidden="true">
+              <div class="review-stars">★★★★★</div>
+              <blockquote>«Explicación excelente»</blockquote>
+              <p>Reseña publicada en Google</p>
+            </article>
+            <article class="review-slide" aria-hidden="true">
+              <div class="review-stars">★★★★★</div>
+              <blockquote>«Recomendable al 1000%»</blockquote>
+              <p>Reseña publicada en Google</p>
+            </article>
+          </div>
+          <div class="review-controls">
+            <button class="review-arrow" type="button" data-review-prev aria-label="Reseña anterior">←</button>
+            <div class="review-dots" aria-label="Seleccionar reseña">
+              <button type="button" class="review-dot is-active" data-review-dot="0" aria-label="Mostrar reseña 1" aria-current="true"></button>
+              <button type="button" class="review-dot" data-review-dot="1" aria-label="Mostrar reseña 2"></button>
+              <button type="button" class="review-dot" data-review-dot="2" aria-label="Mostrar reseña 3"></button>
+              <button type="button" class="review-dot" data-review-dot="3" aria-label="Mostrar reseña 4"></button>
+              <button type="button" class="review-dot" data-review-dot="4" aria-label="Mostrar reseña 5"></button>
+            </div>
+            <button class="review-arrow" type="button" data-review-next aria-label="Siguiente reseña">→</button>
+          </div>
+          <a class="google-reviews-link" href="https://www.google.com/maps/search/?api=1&query=Formaty%20Valpara%C3%ADso&query_place_id=ChIJR4XLbdrhiZYRhw7SQl-pqsU" target="_blank" rel="noopener noreferrer">Leer las reseñas en Google ↗</a>
         </div>
       </div>
+      <script>
+        const carousel = document.querySelector('.reviews-carousel');
+        if (carousel) {
+          const slides = [...carousel.querySelectorAll('.review-slide')];
+          const dots = [...carousel.querySelectorAll('.review-dot')];
+          let current = 0;
+          const showReview = (index) => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+              slide.classList.toggle('is-active', i === current);
+              slide.setAttribute('aria-hidden', String(i !== current));
+            });
+            dots.forEach((dot, i) => {
+              dot.classList.toggle('is-active', i === current);
+              if (i === current) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+          };
+          carousel.querySelector('[data-review-prev]').addEventListener('click', () => showReview(current - 1));
+          carousel.querySelector('[data-review-next]').addEventListener('click', () => showReview(current + 1));
+          dots.forEach((dot) => dot.addEventListener('click', () => showReview(Number(dot.dataset.reviewDot))));
+        }
+      </script>
     </section>
 
     <section class="contact" id="contacto">
@@ -157,12 +217,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .reviews-section { padding:75px 0 90px; border-top:1px solid #dfe4dc; }
-  .reviews-card { display:grid; grid-template-columns:220px 1fr; gap:38px; align-items:center; margin-top:30px; padding:32px; background:#fff; border:1px solid #dfe4dc; border-radius:18px; }
+  .reviews-carousel { display:grid; grid-template-columns:190px 1fr; gap:36px; align-items:center; margin-top:30px; padding:32px; background:#fff; border:1px solid #dfe4dc; border-radius:18px; }
   .reviews-score { display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
   .reviews-score strong { font-size:3.4rem; line-height:1; letter-spacing:-.06em; color:#193b2a; }
-  .reviews-stars { color:#d99b28; font-size:1.45rem; letter-spacing:.08em; }
+  .reviews-stars,.review-stars { color:#d99b28; font-size:1.3rem; letter-spacing:.08em; }
   .reviews-score span { color:#748077; font-size:.88rem; }
-  .reviews-copy p { max-width:620px; margin:0 0 16px; color:#526157; line-height:1.7; }
+  .review-viewport { min-width:0; }
+  .review-slide { display:none; min-height:150px; }
+  .review-slide.is-active { display:block; animation:reviewFade .25s ease; }
+  .review-slide blockquote { margin:14px 0 12px; color:#193b2a; font-size:clamp(1.35rem,2.5vw,2rem); font-weight:700; line-height:1.35; letter-spacing:-.03em; }
+  .review-slide p { margin:0; color:#748077; font-size:.85rem; }
+  .review-controls { display:flex; align-items:center; gap:14px; margin:18px 0 12px; }
+  .review-arrow { width:36px; height:36px; border:1px solid #dfe4dc; border-radius:50%; background:#f4f5f0; color:#193b2a; font-size:1.2rem; cursor:pointer; }
+  .review-dots { display:flex; align-items:center; gap:8px; }
+  .review-dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#cbd5cb; cursor:pointer; }
+  .review-dot.is-active { width:20px; border-radius:10px; background:#5b8a68; }
   .google-reviews-link { display:inline-block; color:#193b2a; font-weight:750; text-decoration:underline; text-underline-offset:4px; }
-  @media(max-width:700px) { .reviews-card { grid-template-columns:1fr; gap:20px; padding:25px; } }
+  @keyframes reviewFade { from { opacity:.35; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+  @media(max-width:700px) { .reviews-carousel { grid-template-columns:1fr; gap:20px; padding:25px; } .review-slide { min-height:125px; } }
 </style>
