@@ -1,0 +1,19 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+const faq = [
+{q:'¿Sirve para notebook y MacBook?',a:'Sí. Se evalúa el modelo y su diseño interno para determinar el procedimiento adecuado.'},
+{q:'¿La pasta térmica se cambia siempre?',a:'Se realiza cuando corresponde según el tipo de equipo y el estado de sus materiales térmicos. Se confirma durante la evaluación.'},
+{q:'¿La limpieza garantiza que el equipo no volverá a calentarse?',a:'No. Puede mejorar la disipación térmica, pero las temperaturas también dependen del diseño, estado de ventiladores, sensores y carga de trabajo.'}
+];
+---
+<ProductPage
+ title="Limpieza interna y mantenimiento de computador"
+ eyebrow="Temperatura · Ruido · Refrigeración"
+ description="Mantenimiento físico para PC de escritorio, notebooks y MacBook. Retiramos polvo acumulado y revisamos el sistema de refrigeración para favorecer un funcionamiento más fresco y estable."
+ intro="Si tu computador se calienta, hace mucho ruido o acumula polvo, una mantención preventiva puede ayudar a recuperar una ventilación adecuada."
+ includes={['Limpieza interna de polvo y suciedad accesible.','Limpieza externa del equipo.','Revisión del sistema de ventilación y ventiladores.','Evaluación y cambio de pasta térmica cuando corresponda.','Revisión térmica general posterior al mantenimiento.']}
+ benefits={['Favorecer la disipación del calor.','Reducir obstrucciones en entradas y salidas de aire.','Disminuir ruido asociado a acumulación de polvo, cuando esa sea la causa.','Contribuir al cuidado y vida útil de los componentes.']}
+ details="El procedimiento y los materiales dependen del modelo del equipo. En computadores con tarjeta gráfica dedicada u otros sistemas de refrigeración especiales, el alcance se confirma previamente. La atención a domicilio se coordina según ubicación y disponibilidad."
+ faq={faq}
+ whatsapp="Hola Formaty, quiero cotizar una limpieza interna y mantenimiento para mi computador."
+/>
