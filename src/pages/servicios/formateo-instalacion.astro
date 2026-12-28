@@ -1,0 +1,19 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+const faq = [
+{q:'¿Se pueden respaldar mis archivos?',a:'Sí, se puede coordinar un respaldo previo. Es importante informar qué carpetas y archivos son prioritarios y verificar la disponibilidad de almacenamiento.'},
+{q:'¿Puedo elegir Windows o macOS?',a:'La posibilidad depende del modelo y compatibilidad del equipo. Se revisa antes de confirmar la instalación.'},
+{q:'¿Incluye todos los programas?',a:'Se pueden instalar programas esenciales acordados previamente. Las licencias de software pagado deben ser proporcionadas o adquiridas por el cliente.'}
+];
+---
+<ProductPage
+ title="Formateo e instalación de sistema operativo"
+ eyebrow="Un comienzo limpio para tu computador"
+ description="Reinstalación y configuración del sistema operativo, con respaldo de archivos y preparación del equipo para volver a trabajar o estudiar."
+ intro="Recupera un sistema ordenado y configurado. Revisamos tu equipo, coordinamos el respaldo y dejamos instaladas las herramientas acordadas."
+ includes={['Evaluación previa del equipo y del sistema.','Respaldo de documentos y archivos acordados, cuando sea técnicamente posible.','Formateo e instalación de Windows 10/11 o alternativa compatible.','Instalación de controladores y actualizaciones necesarias.','Instalación de programas esenciales previamente acordados.','Configuración y optimización inicial del sistema.']}
+ benefits={['Sistema operativo reinstalado y configurado.','Menos errores asociados a instalaciones dañadas o saturadas.','Archivos importantes considerados antes del proceso.','Equipo preparado para el uso cotidiano.']}
+ details="Antes de formatear se debe revisar el estado del almacenamiento y acordar qué información se respaldará. Ningún respaldo debe considerarse garantizado sin verificar su integridad. La instalación de sistemas y programas está sujeta a compatibilidad y licencias correspondientes."
+ faq={faq}
+ whatsapp="Hola Formaty, quiero cotizar un formateo e instalación de sistema operativo para mi computador."
+/>
