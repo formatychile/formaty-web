@@ -7,7 +7,6 @@ category: "mantenimiento"
 subcategory: "mantenimiento-preventivo"
 tags:
   - copias-de-seguridad
-  - mantenimiento-preventivo
 topics:
   - mantenimiento-de-notebooks
 contentType: "guide"
