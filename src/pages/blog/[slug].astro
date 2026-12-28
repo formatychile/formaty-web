@@ -1,0 +1,210 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogAdLayout from '../../components/ads/BlogAdLayout.astro';
+import { getBlogEntries, getBlogArticleContext } from '../../lib/blog';
+import { categories, subcategories, contentTypes, topics } from '../../data/blog/taxonomy';
+
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { relatedArticles } = await getBlogArticleContext(entry);
+const category = categories.find((item) => item.id === entry.data.category);
+const subcategory = subcategories.find((item) => item.id === entry.data.subcategory);
+const contentType = contentTypes.find((item) => item.id === entry.data.contentType);
+const articleTopics = entry.data.topics
+  .map((id) => topics.find((item) => item.id === id)?.name)
+  .filter(Boolean);
+const readingTime = entry.data.readingTime
+  ?? Math.max(1, Math.ceil((entry.body?.trim().split(/\\s+/).length ?? 0) / 220));
+const publishedDate = new Intl.DateTimeFormat('es-CL', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(entry.data.pubDate);
+const updatedDate = entry.data.updatedDate
+  ? new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }).format(entry.data.updatedDate)
+  : null;
+const canonical = `https://formaty.cl/blog/${entry.id}/`;
+---
+<BaseLayout
+  title={`${entry.data.title} | Blog Formaty`}
+  description={entry.data.description}
+  canonical={canonical}
+>
+  <div class="blog-page">
+    <header class="blog-header">
+      <a class="brand" href="/">Formaty<span>.</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#servicios">Servicios</a>
+      </nav>
+    </header>
+
+    <div class="blog-breadcrumb">
+      <a href="/">Inicio</a><span>/</span><a href="/blog/">Blog</a><span>/</span>
+      <a href={`/blog/categoria/${entry.data.category}/`}>{category?.name ?? 'Tecnología'}</a>
+    </div>
+
+    <BlogAdLayout leftEnabled={false} rightEnabled={false} endEnabled={false}>
+      <article class="article">
+        <header class="article-header">
+          <div class="eyebrow">
+            {category && <span>{category.name}</span>}
+            {subcategory && <><i>·</i><span>{subcategory.name}</span></>}
+            {contentType && <><i>·</i><span>{contentType.name}</span></>}
+          </div>
+          <h1>{entry.data.title}</h1>
+          <p class="description">{entry.data.description}</p>
+          <div class="article-meta">
+            <span>Por {entry.data.author}</span>
+            <i>·</i>
+            <time datetime={entry.data.pubDate.toISOString()}>{publishedDate}</time>
+            <i>·</i>
+            <span>{readingTime} min de lectura</span>
+          </div>
+          {updatedDate && <p class="updated">Actualizado el {updatedDate}</p>}
+        </header>
+
+        {headings.length > 1 && (
+          <nav class="toc" aria-label="Tabla de contenidos">
+            <p>En este artículo</p>
+            <ul>
+              {headings.filter((heading) => heading.depth >= 2).map((heading) => (
+                <li class:list={{ 'toc-nested': heading.depth >= 3 }}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div class="article-body">
+          <Content />
+        </div>
+
+        {entry.data.tags.length > 0 && (
+          <div class="tag-list" aria-label="Etiquetas">
+            {entry.data.tags.map((tag) => <span>#{tag.replaceAll('-', ' ')}</span>)}
+          </div>
+        )}
+
+        {articleTopics.length > 0 && (
+          <p class="topic-line">Tema: {articleTopics.join(' · ')}</p>
+        )}
+      </article>
+
+      {relatedArticles.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <div class="related-heading">
+            <p class="section-kicker">Sigue aprendiendo</p>
+            <h2 id="related-title">Artículos relacionados</h2>
+          </div>
+          <div class="related-grid">
+            {relatedArticles.map((related) => {
+              const relatedCategory = categories.find((item) => item.id === related.data.category);
+              return (
+                <a class="related-card" href={`/blog/${related.id}/`}>
+                  <span>{relatedCategory?.name ?? 'Formaty'}</span>
+                  <h3>{related.data.title}</h3>
+                  <p>{related.data.description}</p>
+                  <b>Leer artículo <span aria-hidden="true">↗</span></b>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </BlogAdLayout>
+
+    <footer class="blog-footer">
+      <a class="brand" href="/">Formaty<span>.</span></a>
+      <p>Soporte, mantenimiento y conocimiento tecnológico.</p>
+      <a href="/blog/">Volver al blog</a>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-page { min-height: 100vh; color: #17231d; }
+  .blog-header {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1180px; margin: 0 auto; padding: 24px 28px;
+    border-bottom: 1px solid #e2e7df;
+  }
+  .brand { color: #14251d; font-size: 1.35rem; font-weight: 850; letter-spacing: -0.06em; text-decoration: none; }
+  .brand span { color: #75a78a; }
+  .blog-header nav { display: flex; gap: 28px; }
+  .blog-header nav a, .blog-breadcrumb a, .blog-footer a { color: #526258; font-size: .9rem; text-decoration: none; }
+  .blog-header nav a:hover, .blog-breadcrumb a:hover, .blog-footer a:hover { color: #14251d; }
+  .blog-breadcrumb {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    max-width: 900px; margin: 30px auto 24px; padding: 0 24px;
+    color: #9aa69d; font-size: .82rem;
+  }
+  .article { max-width: 760px; margin: 0 auto; padding: 24px 24px 0; }
+  .article-header { padding-bottom: 30px; border-bottom: 1px solid #e1e7df; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; color: #52735f; font-size: .78rem; font-weight: 700; }
+  .eyebrow i, .article-meta i { color: #a6b0a8; font-style: normal; }
+  h1 { max-width: 720px; margin: 18px 0 14px; color: #14251d; font-size: clamp(2.2rem, 5vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; }
+  .description { max-width: 690px; margin: 0; color: #647268; font-size: 1.16rem; line-height: 1.65; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; color: #68766c; font-size: .84rem; }
+  .updated { margin: 10px 0 0; color: #87938a; font-size: .78rem; }
+  .toc { margin: 30px 0; padding: 22px 25px; border: 1px solid #e0e7df; border-radius: 14px; background: #eef2eb; }
+  .toc > p { margin: 0 0 12px; color: #263d30; font-weight: 750; }
+  .toc ul { display: grid; gap: 9px; margin: 0; padding-left: 19px; color: #63806c; }
+  .toc li { padding-left: 2px; }
+  .toc li.toc-nested { margin-left: 16px; font-size: .92rem; }
+  .toc a { color: #45634f; font-size: .91rem; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .article-body { color: #34443a; font-size: 1.04rem; line-height: 1.85; overflow-wrap: anywhere; }
+  .article-body :global(h2) { margin: 2.2em 0 .65em; color: #172b20; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.035em; }
+  .article-body :global(h3) { margin: 1.8em 0 .55em; color: #20372a; font-size: 1.3rem; line-height: 1.3; }
+  .article-body :global(p) { margin: 0 0 1.25em; }
+  .article-body :global(ul), .article-body :global(ol) { margin: 0 0 1.5em; padding-left: 1.5em; }
+  .article-body :global(li) { margin: .4em 0; padding-left: .2em; }
+  .article-body :global(a) { color: #39724d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .article-body :global(blockquote) { margin: 1.7em 0; padding: 8px 0 8px 20px; border-left: 3px solid #8eb39a; color: #607267; }
+  .article-body :global(img) { max-width: 100%; height: auto; border-radius: 12px; }
+  .article-body :global(pre) { overflow-x: auto; padding: 18px; border-radius: 12px; background: #17251d; color: #edf4ee; font-size: .88rem; }
+  .article-body :global(code) { font-size: .9em; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+  .tag-list span { padding: 6px 11px; border-radius: 99px; background: #e8eee7; color: #58715e; font-size: .78rem; }
+  .topic-line { margin-top: 18px; color: #78867c; font-size: .82rem; }
+  .related { max-width: 900px; margin: 72px auto 0; padding: 0 24px; }
+  .section-kicker { margin: 0 0 8px; color: #62836c; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .related h2 { margin: 0; color: #172b20; font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.045em; }
+  .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .related-card { display: flex; flex-direction: column; min-height: 210px; padding: 22px; border: 1px solid #e0e7df; border-radius: 14px; background: #fff; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+  .related-card:hover { transform: translateY(-3px); border-color: #a7c1ad; }
+  .related-card > span { color: #64816c; font-size: .76rem; font-weight: 750; }
+  .related-card h3 { margin: 12px 0 8px; color: #1b3023; font-size: 1.1rem; }
+  .related-card p { margin: 0 0 18px; color: #758178; font-size: .88rem; line-height: 1.55; }
+  .related-card b { margin-top: auto; color: #477153; font-size: .82rem; }
+  .blog-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 80px auto 0; padding: 26px 28px 34px; border-top: 1px solid #e2e7df; }
+  .blog-footer p { margin: 0; color: #87938a; font-size: .82rem; }
+  @media (max-width: 720px) {
+    .blog-header { padding: 19px 20px; }
+    .blog-header nav { gap: 16px; }
+    .blog-header nav a { font-size: .82rem; }
+    .blog-breadcrumb { margin-top: 22px; padding-inline: 20px; }
+    .article { padding-inline: 20px; }
+    .description { font-size: 1.04rem; }
+    .related { margin-top: 55px; padding-inline: 20px; }
+    .related-grid { grid-template-columns: 1fr; }
+    .blog-footer { margin-top: 60px; padding-inline: 20px; }
+  }
+  @media (max-width: 420px) {
+    .blog-header nav { gap: 11px; }
+    .blog-header nav a { font-size: .76rem; }
+    .article-meta { gap: 7px; font-size: .78rem; }
+  }
+</style>
