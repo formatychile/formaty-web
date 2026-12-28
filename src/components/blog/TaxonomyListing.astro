@@ -14,7 +14,7 @@ const { title, description, eyebrow, entries, emptyMessage = 'Todavía no hay pu
 const dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
 const readingTime = (entry: BlogEntry) => entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\s+/).length / 220));
 ---
-<BaseLayout title={`${title} | Blog Formaty`} description={description}>
+<BaseLayout title={`${title} | Blog Formaty`} description={description} canonical={`https://formaty.cl${Astro.url.pathname}`}>
   <div class="taxonomy-page">
     <header class="blog-header">
       <a class="brand" href="/">Formaty<span>.</span></a>
