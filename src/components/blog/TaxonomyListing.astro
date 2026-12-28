@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { BlogEntry } from '../../lib/blog/relationships';
+import { categories } from '../../data/blog/taxonomy';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  entries: BlogEntry[];
+  emptyMessage?: string;
+}
+const { title, description, eyebrow, entries, emptyMessage = 'Todavía no hay publicaciones en esta sección.' } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+const readingTime = (entry: BlogEntry) => entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\\s+/).length / 220));
+---
+<BaseLayout title={`${title} | Blog Formaty`} description={description}>
+  <div class="taxonomy-page">
+    <header class="blog-header">
+      <a class="brand" href="/">Formaty<span>.</span></a>
+      <nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/blog/">Blog</a><a href="/#servicios">Servicios</a></nav>
+    </header>
+    <main>
+      <p class="breadcrumb"><a href="/blog/">Blog</a><span>/</span>{title}</p>
+      <section class="intro">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <span class="count">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
+      </section>
+      {entries.length ? (
+        <section class="article-grid" aria-label="Publicaciones">
+          {entries.map((entry) => (
+            <a class="article-card" href={`/blog/${entry.id}/`}>
+              <div class="meta"><span>{categories.find((item) => item.id === entry.data.category)?.name ?? 'Formaty'}</span><span>{readingTime(entry)} min</span></div>
+              <h2>{entry.data.title}</h2><p>{entry.data.description}</p>
+              <div class="bottom"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><b aria-hidden="true">↗</b></div>
+            </a>
+          ))}
+        </section>
+      ) : (
+        <section class="empty"><span>⌁</span><h2>Contenido en preparación.</h2><p>{emptyMessage}</p><a href="/blog/">Explorar todas las publicaciones ↗</a></section>
+      )}
+    </main>
+    <footer class="blog-footer"><a class="brand" href="/">Formaty<span>.</span></a><p>Soporte, mantenimiento y conocimiento tecnológico.</p><a href="/blog/">Volver al blog</a></footer>
+  </div>
+</BaseLayout>
+<style>
+  .taxonomy-page{min-height:100vh;color:#17231d}.blog-header{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:23px 28px;border-bottom:1px solid #e2e7df}.brand{color:#14251d;font-size:1.4rem;font-weight:850;letter-spacing:-.07em;text-decoration:none}.brand span{color:#75a78a}.blog-header nav{display:flex;gap:26px}.blog-header nav a,.breadcrumb a,.blog-footer>a:last-child{color:#526258;font-size:.88rem;text-decoration:none}.taxonomy-page main{max-width:1124px;margin:auto;padding:0 28px}.breadcrumb{display:flex;gap:10px;margin:30px 0 0;color:#9aa69d;font-size:.8rem}.intro{padding:65px 0 42px}.eyebrow{margin:0 0 13px;color:#588165;font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.intro h1{margin:0;color:#14251d;font-size:clamp(2.6rem,6vw,4.5rem);line-height:1;letter-spacing:-.07em}.intro>p:not(.eyebrow){max-width:680px;color:#647268;font-size:1.05rem;line-height:1.7}.count{color:#8b988e;font-size:.76rem}.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:90px}.article-card{display:flex;flex-direction:column;min-height:245px;padding:22px;border:1px solid #e0e7df;border-radius:13px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s}.article-card:hover{transform:translateY(-3px);border-color:#a8c5ad}.meta,.bottom{display:flex;justify-content:space-between;gap:10px}.meta{color:#6c8b73;font-size:.72rem;font-weight:750}.meta span:last-child{color:#929e94;font-weight:500}.article-card h2{margin:22px 0 9px;color:#1c3023;font-size:1.12rem;line-height:1.25}.article-card>p{margin:0 0 20px;color:#758178;font-size:.86rem;line-height:1.6}.bottom{margin-top:auto;padding-top:15px;border-top:1px solid #edf0eb;color:#8a968c;font-size:.75rem}.bottom b{color:#4c8558}.empty{display:flex;flex-direction:column;align-items:center;padding:55px 24px;margin-bottom:80px;border:1px dashed #cbd9cb;border-radius:16px;background:#eef2eb;text-align:center}.empty>span{color:#78a783;font-size:2rem}.empty h2{margin:14px 0 8px;color:#203729}.empty p{max-width:470px;color:#718076;font-size:.9rem;line-height:1.65}.empty a{margin-top:12px;color:#39794b;font-size:.85rem;font-weight:750;text-decoration:none}.blog-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:26px 28px 34px;border-top:1px solid #e2e7df}.blog-footer p{margin:0;color:#87938a;font-size:.82rem}@media(max-width:800px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.blog-header{padding:19px 20px}.blog-header nav{gap:14px}.blog-header nav a{font-size:.8rem}.taxonomy-page main{padding:0 20px}.intro{padding:48px 0 32px}.article-grid{grid-template-columns:1fr}.article-card{min-height:210px}.blog-footer{padding-inline:20px}}
+</style>
