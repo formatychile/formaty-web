@@ -1,0 +1,12 @@
+---
+import TaxonomyListing from '../../../components/blog/TaxonomyListing.astro';
+import { getBlogEntries } from '../../../lib/blog';
+import { tags } from '../../../data/blog/taxonomy';
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  return tags.map((tag) => ({ params: { tag }, props: { tag, entries: entries.filter((entry) => entry.data.tags.includes(tag)) } }));
+}
+const { tag, entries } = Astro.props;
+const title = tag.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+---
+<TaxonomyListing title={title} description={`Publicaciones de Formaty relacionadas con ${title.toLowerCase()}.`} eyebrow="Etiqueta" entries={entries} emptyMessage="Todavía no hay publicaciones asociadas a esta etiqueta." />
