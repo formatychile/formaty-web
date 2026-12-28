@@ -1,0 +1,11 @@
+---
+import TaxonomyListing from '../../../components/blog/TaxonomyListing.astro';
+import { getBlogEntries } from '../../../lib/blog';
+import { subcategories } from '../../../data/blog/taxonomy';
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  return subcategories.map((item) => ({ params: { subcategory: item.id }, props: { item, entries: entries.filter((entry) => entry.data.subcategory === item.id) } }));
+}
+const { item, entries } = Astro.props;
+---
+<TaxonomyListing title={item.name} description={`Artículos y recursos sobre ${item.name.toLowerCase()}.`} eyebrow="Subcategoría" entries={entries} emptyMessage="Aún no hay artículos publicados en esta subcategoría." />
