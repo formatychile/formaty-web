@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" fill="none">
+<defs>
+ <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8e4d8"/><stop offset="1" stop-color="#d6d0c3"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcecf1"/><stop offset="1" stop-color="#f8fbfa"/></linearGradient>
+ <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e0e2"/><stop offset=".55" stop-color="#9caeb2"/><stop offset="1" stop-color="#eef1ef"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54b832"/><stop offset="1" stop-color="#267e2b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1100" height="760" fill="#f3f3ed"/>
+<circle cx="910" cy="100" r="190" fill="#fff" opacity=".55"/>
+<path d="M0 610 Q310 570 600 608 T1100 580 V760 H0Z" fill="url(#desk)"/>
+<path d="M0 614 Q320 579 600 615 T1100 588" stroke="#c9c4b8" stroke-width="3" opacity=".6"/>
+<!-- plant -->
+<path d="M115 470 Q140 280 225 90" stroke="#557d43" stroke-width="8" stroke-linecap="round"/>
+<g fill="#83ad5c">
+ <ellipse cx="171" cy="185" rx="37" ry="76" transform="rotate(-48 171 185)"/>
+ <ellipse cx="225" cy="118" rx="33" ry="67" transform="rotate(36 225 118)"/>
+ <ellipse cx="123" cy="300" rx="34" ry="66" transform="rotate(-58 123 300)"/>
+ <ellipse cx="213" cy="276" rx="32" ry="65" transform="rotate(42 213 276)"/>
+ <ellipse cx="86" cy="410" rx="28" ry="58" transform="rotate(-55 86 410)"/>
+</g>
+<g fill="#a7c77c" opacity=".8"><ellipse cx="270" cy="210" rx="23" ry="48" transform="rotate(55 270 210)"/><ellipse cx="145" cy="95" rx="22" ry="47" transform="rotate(-35 145 95)"/></g>
+<path d="M73 470h130l-15 125H90Z" fill="#c8c4b7"/><ellipse cx="138" cy="470" rx="65" ry="14" fill="#ded9ce"/>
+<!-- shadows -->
+<ellipse cx="605" cy="660" rx="390" ry="48" fill="#6c6c60" opacity=".23" filter="url(#shadow)"/>
+<!-- laptop screen -->
+<path d="M330 150 Q330 126 355 126 H805 Q829 126 834 152 L918 560 Q922 583 896 588 H400 Q380 588 375 565Z" fill="#20292b"/>
+<path d="M349 151 Q349 143 359 143 H800 Q809 143 811 153 L889 548 H424Z" fill="url(#screen)"/>
+<path d="M424 548 L889 548 Q879 574 861 574 H432Z" fill="#111a1c"/>
+<circle cx="584" cy="135" r="3" fill="#647276"/>
+<!-- soft landscape -->
+<path d="M350 446 Q470 335 563 410 T800 372 L889 548 H424Z" fill="#a9c8ba" opacity=".45"/>
+<path d="M350 480 Q480 365 575 445 T820 412 L889 548 H424Z" fill="#6f9b7a" opacity=".48"/>
+<path d="M424 500 Q540 430 638 484 T860 455 L889 548 H424Z" fill="#417c56" opacity=".62"/>
+<!-- check -->
+<circle cx="615" cy="325" r="78" fill="url(#green)"/>
+<path d="m575 326 28 30 56-67" stroke="white" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="615" y="450" text-anchor="middle" fill="#17372a" font-family="Arial,sans-serif" font-size="34" font-weight="700">PC optimizado</text>
+<rect x="515" y="469" width="200" height="13" rx="7" fill="#d5e5d7"/>
+<rect x="515" y="469" width="200" height="13" rx="7" fill="url(#green)"/>
+<!-- keyboard base -->
+<path d="M375 570 H898 L1050 652 Q1062 663 1040 671 L421 710 Q395 711 382 693 L274 603 Q261 590 280 582Z" fill="url(#case)" stroke="#9aa8a8" stroke-width="3"/>
+<path d="M402 585 L878 585 969 638 449 676 343 602Z" fill="#344247"/>
+<g stroke="#9daeb0" stroke-width="2" opacity=".75">
+ <path d="m375 605 492-12M390 620l503-13M410 636l503-15M432 651l497-17"/>
+ <path d="m420 590 48 75m22-76 44 73m25-75 40 72m27-74 36 70m27-72 31 68m30-70 25 66m34-68 20 64"/>
+</g>
+<path d="M565 680 L810 662 855 673 607 694Z" fill="#bac6c7" stroke="#8e9c9e" stroke-width="2"/>
+<!-- feature cards -->
+<g>
+ <rect x="865" y="170" width="215" height="112" rx="22" fill="#fff" stroke="#dfe6dc" stroke-width="2"/>
+ <circle cx="918" cy="226" r="29" stroke="#318e35" stroke-width="7"/><path d="M918 226l16-18" stroke="#318e35" stroke-width="7" stroke-linecap="round"/><path d="M897 245h42" stroke="#318e35" stroke-width="5" stroke-linecap="round"/>
+ <text x="963" y="218" fill="#17372a" font-family="Arial,sans-serif" font-size="24" font-weight="700">Mayor</text><text x="963" y="247" fill="#17372a" font-family="Arial,sans-serif" font-size="24" font-weight="700">velocidad</text>
+ <rect x="865" y="300" width="215" height="112" rx="22" fill="#fff" stroke="#dfe6dc" stroke-width="2"/>
+ <path d="M918 322 946 333v24q0 25-28 38-28-13-28-38v-24Z" stroke="#318e35" stroke-width="7" stroke-linejoin="round"/><path d="m906 356 9 10 17-21" stroke="#318e35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="963" y="348" fill="#17372a" font-family="Arial,sans-serif" font-size="24" font-weight="700">Limpieza</text><text x="963" y="377" fill="#17372a" font-family="Arial,sans-serif" font-size="24" font-weight="700">de virus</text>
+ <rect x="865" y="430" width="215" height="112" rx="22" fill="#fff" stroke="#dfe6dc" stroke-width="2"/>
+ <g stroke="#318e35" stroke-width="7" fill="none"><rect x="893" y="455" width="21" height="21" rx="3"/><rect x="925" y="455" width="21" height="21" rx="3"/><rect x="893" y="487" width="21" height="21" rx="3"/><rect x="925" y="487" width="21" height="21" rx="3"/></g>
+ <text x="963" y="477" fill="#17372a" font-family="Arial,sans-serif" font-size="22" font-weight="700">Instalación</text><text x="963" y="506" fill="#17372a" font-family="Arial,sans-serif" font-size="22" font-weight="700">de programas</text>
+</g>
+<rect x="830" y="680" width="250" height="54" rx="27" fill="#fff" stroke="#d7e3d2" stroke-width="2"/>
+<circle cx="858" cy="707" r="7" fill="#4cac32"/>
+<text x="878" y="713" fill="#17372a" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1">CUIDAMOS TU TECNOLOGÍA</text>
+</svg>
