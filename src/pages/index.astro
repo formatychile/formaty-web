@@ -11,6 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <nav aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#nosotros">Nosotros</a>
+        <a href="#trabajos">Trabajos</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </header>
@@ -40,6 +41,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="about" id="nosotros">
       <div><p class="eyebrow">Formaty</p><h2>Tecnología clara, servicio cercano.</h2></div>
       <p>Una solución técnica transparente y orientada a extender la vida útil de tus equipos. Estamos reconstruyendo esta sección con el contenido original de Formaty.</p>
+    </section>
+
+    <section class="section instagram-section" id="trabajos">
+      <p class="eyebrow">Formaty en Instagram</p>
+      <h2>Así trabajamos.</h2>
+      <p class="section-intro">Revisa algunos de nuestros trabajos y novedades.</p>
+      <div class="sk-instagram-feed" data-embed-id="25738019"></div>
+      <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
     </section>
 
     <section class="contact" id="contacto">
@@ -75,6 +84,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .service-grid article { background:#fff; padding:30px; border:1px solid #e5e9e2; border-radius:18px; }
   .service-grid article span { color:#6b9c76; font-size:.8rem; font-weight:800; }
   h3 { font-size:1.35rem; margin:22px 0 10px; } .service-grid p,.about p,.contact p { color:#667269; line-height:1.7; }
+  .instagram-section { overflow:hidden; }
+  .instagram-section .sk-instagram-feed { width:100%; min-height:220px; }
   .about { display:grid; grid-template-columns:1fr 1fr; gap:50px; padding:75px 0; border-top:1px solid #dfe4dc; }
   .contact { background:#e7ede5; padding:65px; border-radius:24px; margin:30px 0 70px; }
   footer { display:flex; justify-content:space-between; align-items:center; padding:25px 0 35px; border-top:1px solid #dfe4dc; }
