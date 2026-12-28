@@ -1,0 +1,19 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+const faq = [
+{q:'¿Se puede realizar online?',a:'Sí. La modalidad remota permite revisar y optimizar el sistema cuando el problema puede resolverse por software y existe conexión adecuada.'},
+{q:'¿Cuánto demora?',a:'La ficha original estima entre una y dos horas para la atención remota. El tiempo puede variar según el estado y las características del equipo.'},
+{q:'¿Incluye reparación de hardware?',a:'No necesariamente. Si se detecta una falla física o se requiere un repuesto, se informa y se cotiza por separado antes de intervenir.'}
+];
+---
+<ProductPage
+ title="Diagnóstico y optimización de PC y Notebook"
+ eyebrow="Rendimiento y estabilidad"
+ description="Evaluación del estado del sistema para detectar errores, identificar problemas de rendimiento y aplicar ajustes de software que ayuden a recuperar estabilidad y fluidez."
+ intro="¿Tu computador está lento, presenta errores o no funciona como antes? Revisamos el sistema y te explicamos qué conviene hacer."
+ includes={['Diagnóstico general del sistema operativo.','Detección de errores y problemas de configuración.','Optimización de rendimiento y ajustes de estabilidad.','Revisión y eliminación de programas innecesarios, previa evaluación.','Configuración básica de periféricos, como impresoras.','Orientación sobre seguridad y mantenimiento.']}
+ benefits={['Identificar causas probables antes de gastar en repuestos.','Mejorar la respuesta del sistema cuando el origen es software.','Recibir recomendaciones claras y priorizadas.','Modalidad online o atención presencial coordinada.']}
+ details="La atención remota puede tomar entre una y dos horas como referencia. Si la evaluación indica sobrecalentamiento, daño físico o necesidad de componentes, te explicaremos las alternativas y su cotización antes de realizar trabajos adicionales."
+ faq={faq}
+ whatsapp="Hola Formaty, quiero cotizar un diagnóstico y optimización para mi PC o Notebook."
+/>
