@@ -11,26 +11,33 @@ const {
   rightEnabled = false,
   endEnabled = false,
 } = Astro.props;
+const hasSideAds = leftEnabled || rightEnabled;
+const layoutStyle = hasSideAds
+  ? `grid-template-columns: ${leftEnabled ? '160px' : '0px'} minmax(0, 760px) ${rightEnabled ? '160px' : '0px'};`
+  : 'grid-template-columns: minmax(0, 900px);';
 ---
-<div class="ad-layout">
-  <aside class="ad-layout__side ad-layout__side--left">
-    <AdSlot id="blog-sidebar-left" placement="sidebar-left" format="skyscraper" enabled={leftEnabled} />
-  </aside>
+<div class:list={['ad-layout', { 'ad-layout--with-sides': hasSideAds }]} style={layoutStyle}>
+  {#if leftEnabled}
+    <aside class="ad-layout__side ad-layout__side--left">
+      <AdSlot id="blog-sidebar-left" placement="sidebar-left" format="skyscraper" enabled />
+    </aside>
+  {/if}
 
   <main class="ad-layout__content">
     <slot />
     <AdSlot id="blog-article-end" placement="article-end" format="responsive" enabled={endEnabled} />
   </main>
 
-  <aside class="ad-layout__side ad-layout__side--right">
-    <AdSlot id="blog-sidebar-right" placement="sidebar-right" format="skyscraper" enabled={rightEnabled} />
-  </aside>
+  {#if rightEnabled}
+    <aside class="ad-layout__side ad-layout__side--right">
+      <AdSlot id="blog-sidebar-right" placement="sidebar-right" format="skyscraper" enabled />
+    </aside>
+  {/if}
 </div>
 
 <style>
   .ad-layout {
     display: grid;
-    grid-template-columns: minmax(0, 160px) minmax(0, 760px) minmax(0, 160px);
     justify-content: center;
     align-items: start;
     gap: clamp(16px, 2vw, 32px);
@@ -49,7 +56,7 @@ const {
   }
   .ad-layout__content { min-width: 0; width: 100%; }
   @media (max-width: 1180px) {
-    .ad-layout { grid-template-columns: minmax(0, 760px); }
+    .ad-layout { grid-template-columns: minmax(0, 760px) !important; }
     .ad-layout__side { display: none; }
   }
   @media (max-width: 720px) {
