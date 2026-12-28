@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getBlogEntries } from '../../lib/blog';
 import { categories, topics } from '../../data/blog/taxonomy';
 
+const technologyEntries = entries.filter((entry) => entry.data.category === 'tecnologia').slice(0, 3);
+
 const entries = await getBlogEntries();
 const featured = entries.find((entry) => entry.data.featured) ?? null;
 const recentEntries = entries.filter((entry) => entry.id !== featured?.id).slice(0, 6);
@@ -46,6 +48,25 @@ const readingTime = (entry: (typeof entries)[number]) =>
         </div>
       </section>
 
+
+      <section class="current-section" aria-labelledby="current-title">
+        <div class="current-copy">
+          <p class="eyebrow">Actualidad tecnológica</p>
+          <h2 id="current-title">La tecnología no se detiene.</h2>
+          <p>Novedades, tendencias y análisis para entender qué está cambiando y por qué importa.</p>
+          <a href="/blog/categoria/tecnologia/">Explorar actualidad <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="current-items">
+          {technologyEntries.length > 0 ? technologyEntries.map((entry) => (
+            <a class="current-item" href={`/blog/${entry.id}/`}>
+              <span>{dateFormatter.format(entry.data.pubDate)}</span><strong>{entry.data.title}</strong><i aria-hidden="true">↗</i>
+            </a>
+          )) : (
+            <div class="current-empty"><span>EN PREPARACIÓN</span><p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p></div>
+          )}
+        </div>
+      </section>
+
       {featured && (
         <section class="featured-section" aria-labelledby="featured-title">
           <div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div>
@@ -76,12 +97,12 @@ const readingTime = (entry: (typeof entries)[number]) =>
         </div>
         <div class="category-grid">
           {categories.map((category, index) => (
-            <div class="category-card">
+            <a class="category-card" href={`/blog/categoria/${category.id}/">
               <span class="category-number">0{index + 1}</span>
               <h3>{category.name}</h3>
               <p>{category.description}</p>
               <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -127,10 +148,10 @@ const readingTime = (entry: (typeof entries)[number]) =>
         </div>
         <div class="topic-list">
           {topics.map((topic, index) => (
-            <div class="topic-item">
+            <a class="topic-item" href={`/blog/tema/${topic.id}/">
               <span>0{index + 1}</span>
               <div><h3>{topic.name}</h3><p>{topic.description}</p></div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -183,6 +204,17 @@ const readingTime = (entry: (typeof entries)[number]) =>
   .art-chip span { font-size:4.2rem; font-weight:900; line-height:1; letter-spacing:-.12em; }
   .art-chip i { margin-top:3px; font-size:.5rem; font-style:normal; font-weight:850; letter-spacing:.2em; }
   .art-caption { position:absolute; right:28px; bottom:24px; color:#b7d1ba; font-size:.58rem; font-weight:750; line-height:1.6; letter-spacing:.15em; text-align:right; }
+  .current-section { display:grid; grid-template-columns:.8fr 1.2fr; gap:35px; align-items:stretch; margin:0 0 72px; padding:30px 34px; border:1px solid #dce7d9; border-radius:18px; background:linear-gradient(120deg,#eaf2e7,#f7f8f3); }
+  .current-copy h2 { margin:0; color:#172b20; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.1; letter-spacing:-.05em; }
+  .current-copy > p:not(.eyebrow) { max-width:360px; color:#6d7b70; font-size:.9rem; line-height:1.6; }
+  .current-copy > a { display:inline-flex; gap:12px; color:#287541; font-size:.84rem; font-weight:800; text-decoration:none; }
+  .current-items { display:grid; align-content:center; }
+  .current-item { display:grid; grid-template-columns:100px 1fr 20px; gap:14px; align-items:center; padding:15px 0; border-bottom:1px solid #d5e1d3; color:#263c2d; text-decoration:none; }
+  .current-item:first-child { border-top:1px solid #d5e1d3; }
+  .current-item span,.current-empty > span { color:#7c9280; font-size:.68rem; font-weight:750; }
+  .current-item strong { font-size:.9rem; line-height:1.35; }
+  .current-item i { color:#4b8957; font-style:normal; }
+  .current-empty p { margin:8px 0 0; color:#718076; font-size:.88rem; line-height:1.55; }
   .categories-section { padding:25px 0 90px; }
   .section-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:26px; }
   .section-heading .eyebrow { margin-bottom:10px; }
@@ -190,7 +222,8 @@ const readingTime = (entry: (typeof entries)[number]) =>
   .section-heading > p { max-width:360px; margin:0 0 4px; color:#718076; font-size:.9rem; line-height:1.65; }
   .category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
   .category-card { position:relative; display:flex; flex-direction:column; min-height:190px; padding:22px; border:1px solid #e0e7df; border-radius:13px; background:#fff; text-decoration:none; transition:transform .2s,border-color .2s; }
-  .category-card { cursor:default; }
+  .category-card { cursor:pointer; transition:transform .2s,border-color .2s; }
+  .category-card:hover { transform:translateY(-3px); border-color:#a8c5ad; }
   .category-number { color:#8ba994; font-size:.72rem; font-weight:800; }
   .category-card h3 { margin:17px 0 7px; color:#213629; font-size:1.08rem; }
   .category-card p { max-width:290px; margin:0; color:#7b887e; font-size:.83rem; line-height:1.55; }
@@ -216,6 +249,8 @@ const readingTime = (entry: (typeof entries)[number]) =>
   .topics-copy > p:last-child { max-width:330px; margin:18px 0 0; color:#718076; font-size:.9rem; line-height:1.7; }
   .topic-list { border-top:1px solid #dfe6dd; }
   .topic-item { display:grid; grid-template-columns:42px 1fr; gap:14px; padding:19px 0; border-bottom:1px solid #dfe6dd; }
+  .topic-item { color:inherit; text-decoration:none; transition:padding .2s; }
+  .topic-item:hover { padding-left:8px; }
   .topic-item > span { padding-top:3px; color:#7da387; font-size:.72rem; font-weight:800; }
   .topic-item h3 { margin:0 0 5px; color:#304737; font-size:.98rem; }
   .topic-item p { margin:0; color:#819087; font-size:.82rem; line-height:1.5; }
@@ -226,6 +261,9 @@ const readingTime = (entry: (typeof entries)[number]) =>
     main { padding-inline:22px; }
     .intro { grid-template-columns:1fr; gap:38px; padding:65px 0 55px; }
     .intro-aside { max-width:460px; }
+    .current-section { grid-template-columns:1fr; gap:22px; padding:25px; }
+    .current-item { grid-template-columns:78px 1fr 16px; gap:10px; }
+    .current-item strong { font-size:.84rem; }
     .featured-card { grid-template-columns:1fr; }
     .featured-art { min-height:220px; }
     .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
