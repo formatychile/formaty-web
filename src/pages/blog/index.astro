@@ -4,7 +4,7 @@ import { getBlogEntries } from '../../lib/blog';
 import { categories, topics } from '../../data/blog/taxonomy';
 
 const entries = await getBlogEntries();
-const featured = entries.find((entry) => entry.data.featured) ?? entries[0] ?? null;
+const featured = entries.find((entry) => entry.data.featured) ?? null;
 const recentEntries = entries.filter((entry) => entry.id !== featured?.id).slice(0, 6);
 const dateFormatter = new Intl.DateTimeFormat('es-CL', {
   day: 'numeric',
@@ -76,12 +76,12 @@ const readingTime = (entry: (typeof entries)[number]) =>
         </div>
         <div class="category-grid">
           {categories.map((category, index) => (
-            <a class="category-card" href={`#categoria-${category.id}`}>
+            <div class="category-card">
               <span class="category-number">0{index + 1}</span>
               <h3>{category.name}</h3>
               <p>{category.description}</p>
               <span class="category-arrow" aria-hidden="true">↗</span>
-            </a>
+            </div>
           ))}
         </div>
       </section>
@@ -190,7 +190,7 @@ const readingTime = (entry: (typeof entries)[number]) =>
   .section-heading > p { max-width:360px; margin:0 0 4px; color:#718076; font-size:.9rem; line-height:1.65; }
   .category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
   .category-card { position:relative; display:flex; flex-direction:column; min-height:190px; padding:22px; border:1px solid #e0e7df; border-radius:13px; background:#fff; text-decoration:none; transition:transform .2s,border-color .2s; }
-  .category-card:hover { transform:translateY(-3px); border-color:#a8c5ad; }
+  .category-card { cursor:default; }
   .category-number { color:#8ba994; font-size:.72rem; font-weight:800; }
   .category-card h3 { margin:17px 0 7px; color:#213629; font-size:1.08rem; }
   .category-card p { max-width:290px; margin:0; color:#7b887e; font-size:.83rem; line-height:1.55; }
