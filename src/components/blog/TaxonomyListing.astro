@@ -12,7 +12,7 @@ interface Props {
 }
 const { title, description, eyebrow, entries, emptyMessage = 'Todavía no hay publicaciones en esta sección.' } = Astro.props;
 const dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
-const readingTime = (entry: BlogEntry) => entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\\s+/).length / 220));
+const readingTime = (entry: BlogEntry) => entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\s+/).length / 220));
 ---
 <BaseLayout title={`${title} | Blog Formaty`} description={description}>
   <div class="taxonomy-page">
