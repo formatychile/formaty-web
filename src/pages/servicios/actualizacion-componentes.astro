@@ -1,5 +1,6 @@
 ---
 import ProductPage from '../../layouts/ProductPage.astro';
+const image = '/images/servicios/actualizacion-componentes.webp';
 const faq = [
 {q:'¿Tengo que comprar yo los componentes?',a:'No necesariamente. Formaty puede buscar alternativas, comparar opciones y coordinar la compra e instalación contigo. Los componentes se cotizan por separado.'},
 {q:'¿Cualquier SSD o memoria RAM sirve?',a:'No. Hay que verificar formato, interfaz, capacidad admitida y compatibilidad con el modelo de equipo.'},
@@ -7,6 +8,8 @@ const faq = [
 ];
 ---
 <ProductPage
+ image={image}
+ imageAlt="Actualización de componentes para PC y Notebook"
  title="Actualización de componentes para PC y Notebook"
  eyebrow="Más velocidad · Más capacidad"
  description="Evaluamos las posibilidades de actualización de tu computador y buscamos componentes compatibles para mejorar rendimiento, almacenamiento o capacidad de trabajo."
