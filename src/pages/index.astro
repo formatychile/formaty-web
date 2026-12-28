@@ -207,7 +207,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .hero-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:right center}
   .services-wrap{padding:100px 0 85px}
   .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:35px}
-  h2{font-size:clamp(1.75rem,2.8vw,2.4rem);line-height:1.12;letter-spacing:-.045em;margin:0;color:var(--ink)}
+  h2{font-size:clamp(1.75rem,2.8vw,2.4rem);line-height:1.12;letter-spacing:-.045em;margin:0;color:var(--ink);padding-left:clamp(8px,1vw,14px);max-width:100%;box-sizing:border-box}
   .section-heading>p{max-width:330px;color:var(--muted);line-height:1.65;margin:0 0 5px}
   .service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
   .service-card{position:relative;grid-column:span 2;min-height:285px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:28px 27px 25px;background:linear-gradient(145deg,#fff 0%,#fbfcf9 100%);border:1px solid #dce4d8;border-radius:22px;box-shadow:0 5px 18px #173a1b08;text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
