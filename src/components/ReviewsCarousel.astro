@@ -12,7 +12,7 @@ const visibleReviews = reviews.filter((review) => review.text);
         {visibleReviews.map((review, index) => (
           <article class:list={['review-slide', { 'is-active': index === 0 }]} aria-hidden={index !== 0 ? 'true' : 'false'}>
             <div class="review-author">
-              {review.profileImage && <img src={review.profileImage} alt="" width="44" height="44" loading="lazy" />}
+              {review.profileImage ? <img src={review.profileImage} alt="" width="44" height="44" loading="lazy" /> : <span class="review-avatar-initial" aria-hidden="true">{review.author?.trim().charAt(0).toLocaleUpperCase('es-CL') || '?'}</span>}
               <div>{review.author && <strong>{review.author}</strong>}{review.authorMeta && <small>{review.authorMeta}</small>}{review.date && <small>{review.date}</small>}</div>
             </div>
             <div class="review-stars" aria-label={`${review.rating} de 5 estrellas`}>{'★'.repeat(review.rating)}</div>
@@ -61,7 +61,8 @@ const visibleReviews = reviews.filter((review) => review.text);
   .review-slide { display:none; min-height:165px; }
   .review-slide.is-active { display:block; animation:reviewFade .25s ease; }
   .review-author { display:flex; align-items:center; gap:12px; min-height:44px; margin-bottom:12px; color:#193b2a; }
-  .review-author img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+  .review-author img,.review-avatar-initial { width:44px; height:44px; flex:0 0 44px; border-radius:50%; object-fit:cover; }
+  .review-avatar-initial { display:grid; place-items:center; background:#193b2a; color:#fff; font-size:1.1rem; font-weight:750; }
   .review-author strong,.review-author small { display:block; }
   .review-author small { margin-top:3px; color:#748077; font-size:.8rem; }
   .review-slide blockquote { margin:12px 0; color:#193b2a; font-size:clamp(1.35rem,2.5vw,2rem); font-weight:700; line-height:1.35; letter-spacing:-.03em; }
