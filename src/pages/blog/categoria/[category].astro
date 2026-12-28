@@ -1,0 +1,11 @@
+---
+import TaxonomyListing from '../../../components/blog/TaxonomyListing.astro';
+import { getBlogEntries } from '../../../lib/blog';
+import { categories } from '../../../data/blog/taxonomy';
+export async function getStaticPaths() {
+  const entries = await getBlogEntries();
+  return categories.map((item) => ({ params: { category: item.id }, props: { item, entries: entries.filter((entry) => entry.data.category === item.id) } }));
+}
+const { item, entries } = Astro.props;
+---
+<TaxonomyListing title={item.name} description={item.description} eyebrow="Categoría" entries={entries} emptyMessage="Aún no publicamos artículos en esta categoría. Estamos preparando nuevos contenidos." />
