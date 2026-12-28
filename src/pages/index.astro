@@ -186,6 +186,21 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
   .service-card-link span{display:grid;place-items:center;width:31px;height:31px;border:1px solid #cfe1c9;border-radius:50%;font-size:1rem;transition:background .2s,color .2s,transform .2s}
   .service-card:hover .service-card-link span{background:#247a31;color:#fff;transform:translate(2px,-2px)}
   .service-card:focus-visible{outline:3px solid #62d735;outline-offset:4px}
+
+  /* Cromatismo sutil: cada servicio tiene una identidad propia */
+  .service-card:nth-child(1){--card-tint:#edf4e9;--card-accent:#4d7c43;--card-border:#d7e5d0;background:linear-gradient(145deg,#fff 0%,#f3f7ef 100%);border-color:var(--card-border)}
+  .service-card:nth-child(2){--card-tint:#e8f2f5;--card-accent:#39788a;--card-border:#d2e3e8;background:linear-gradient(145deg,#fff 0%,#f0f6f7 100%);border-color:var(--card-border)}
+  .service-card:nth-child(3){--card-tint:#f8efe2;--card-accent:#ad7434;--card-border:#eadcc8;background:linear-gradient(145deg,#fff 0%,#fbf5ec 100%);border-color:var(--card-border)}
+  .service-card:nth-child(4){--card-tint:#f0ebf7;--card-accent:#7960a0;--card-border:#e0d7ed;background:linear-gradient(145deg,#fff 0%,#f6f2fa 100%);border-color:var(--card-border)}
+  .service-card:nth-child(5){--card-tint:#f8ece8;--card-accent:#b66c55;--card-border:#ecd9d1;background:linear-gradient(145deg,#fff 0%,#fbf3f0 100%);border-color:var(--card-border)}
+  .service-card::after{background:var(--card-tint)}
+  .service-card .service-icon{background:var(--card-tint);color:var(--card-accent)}
+  .service-card .service-number{color:var(--card-accent);opacity:.72}
+  .service-card .service-card-link{color:var(--card-accent)}
+  .service-card .service-card-link span{border-color:var(--card-border)}
+  .service-card:hover{border-color:var(--card-accent)}
+  .service-card:hover .service-card-link span{background:var(--card-accent);border-color:var(--card-accent)}
+
   .text-link{font-size:.79rem;color:#247a31;font-weight:800;text-decoration:none}
   .about{display:grid;grid-template-columns:.95fr 1fr 1fr;gap:38px;align-items:center;padding:75px 0 105px;border-top:1px solid var(--line)}
   .about-image{min-height:300px;border-radius:24px;background:url('https://cdn.shopify.com/s/files/1/0682/7104/6846/files/3laptop-hard-drive-replacement-service-product-image-1-b2c.webp?v=1731709438') center/cover;box-shadow:0 15px 35px #132c1a18}
