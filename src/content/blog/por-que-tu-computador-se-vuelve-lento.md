@@ -3,6 +3,7 @@ title: "¿Por qué tu computador se vuelve lento con los años?"
 description: "Descubre cómo interactúan el hardware, el software, la temperatura y la obsolescencia, y cuándo conviene reparar, actualizar o reemplazar un computador."
 pubDate: 2026-12-28
 author: "Benjamín Prado Ahumada"
+coverImage: "/images/blog/rendimiento-computador.svg"
 category: "tecnologia"
 subcategory: "analisis-divulgacion"
 tags:
