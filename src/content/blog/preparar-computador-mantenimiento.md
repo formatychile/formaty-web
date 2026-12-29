@@ -1,6 +1,7 @@
 ---
 title: "Cómo preparar un computador para mantenimiento"
 description: "Recomendaciones básicas para respaldar información y preparar un equipo antes de una revisión técnica."
+coverImage: "/images/blog/rendimiento-computador.svg"
 pubDate: 2026-12-28
 author: "Formaty"
 category: "mantenimiento"
