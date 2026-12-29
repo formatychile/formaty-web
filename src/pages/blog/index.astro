@@ -14,8 +14,10 @@ const dateFormatter = new Intl.DateTimeFormat('es-CL', {
 });
 const readingTime = (entry: (typeof entries)[number]) =>
   entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\s+/).length / 220));
-const getCategoryName = (categoryId: string) =>
-  categories.find((category) => category.id === categoryId)?.name ?? 'Formaty';
+const getCategoryName = (categoryId: string) => {
+  const category = categories.find((item) => item.id === categoryId);
+  return category ? category.name : 'Formaty';
+};
 ---
 <BaseLayout
   title="Blog Formaty | Tecnología, computación y mantenimiento"
@@ -58,17 +60,24 @@ const getCategoryName = (categoryId: string) =>
           <a href="/blog/categoria/tecnologia/">Explorar actualidad <span aria-hidden="true">↗</span></a>
         </div>
         <div class="current-items">
-          {technologyEntries.length > 0 ? technologyEntries.map((entry) => (
-            <a class="current-item" href={`/blog/${entry.id}/`}>
-              <span>{dateFormatter.format(entry.data.pubDate)}</span><strong>{entry.data.title}</strong><i aria-hidden="true">↗</i>
-            </a>
-          )) : (
-            <div class="current-empty"><span>EN PREPARACIÓN</span><p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p></div>
-          )}
+          {#if technologyEntries.length > 0}
+            {#each technologyEntries as entry}
+              <a class="current-item" href={`/blog/${entry.id}/`}>
+                <span>{dateFormatter.format(entry.data.pubDate)}</span>
+                <strong>{entry.data.title}</strong>
+                <i aria-hidden="true">↗</i>
+              </a>
+            {/each}
+          {:else}
+            <div class="current-empty">
+              <span>EN PREPARACIÓN</span>
+              <p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p>
+            </div>
+          {/if}
         </div>
       </section>
 
-      {featured ? (
+      {#if featured}
         <section class="featured-section" aria-labelledby="featured-title">
           <div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div>
           <a class="featured-card" href={`/blog/${featured.id}/`}>
@@ -89,7 +98,7 @@ const getCategoryName = (categoryId: string) =>
             </div>
           </a>
         </section>
-      ) : null}
+      {/if}
 
       <section class="categories-section" aria-labelledby="categories-title">
         <div class="section-heading">
@@ -97,14 +106,14 @@ const getCategoryName = (categoryId: string) =>
           <p>Organizamos el contenido por áreas para que encuentres más rápido lo que necesitas.</p>
         </div>
         <div class="category-grid">
-          {categories.map((category, index) => (
-            <a class="category-card" href={`/blog/categoria/${category.id}/">
+          {#each categories as category, index}
+            <a class="category-card" href={`/blog/categoria/${category.id}/`}>
               <span class="category-number">0{index + 1}</span>
               <h3>{category.name}</h3>
               <p>{category.description}</p>
               <span class="category-arrow" aria-hidden="true">↗</span>
             </a>
-          ))}
+          {/each}
         </div>
       </section>
 
@@ -114,16 +123,16 @@ const getCategoryName = (categoryId: string) =>
           <span class="article-count">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
         </div>
 
-        {entries.length === 0 ? (
+        {#if entries.length === 0}
           <div class="empty-state">
             <span class="empty-icon">⌁</span>
             <h3>Estamos preparando el contenido.</h3>
             <p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p>
             <a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a>
           </div>
-        ) : (
+        {:else}
           <div class="article-grid">
-            {recentEntries.map((entry) => (
+            {#each recentEntries as entry}
               <a class="article-card" href={`/blog/${entry.id}/`}>
                 <div class="article-card-top">
                   <span>{getCategoryName(entry.data.category)}</span>
@@ -136,9 +145,9 @@ const getCategoryName = (categoryId: string) =>
                   <b aria-hidden="true">↗</b>
                 </div>
               </a>
-            ))}
+            {/each}
           </div>
-        )}
+        {/if}
       </section>
 
       <section class="topics-section" aria-labelledby="topics-title">
@@ -148,12 +157,12 @@ const getCategoryName = (categoryId: string) =>
           <p>Algunos conocimientos se construyen paso a paso. Estos ejes reúnen contenidos que se complementan entre sí.</p>
         </div>
         <div class="topic-list">
-          {topics.map((topic, index) => (
-            <a class="topic-item" href={`/blog/tema/${topic.id}/">
+          {#each topics as topic, index}
+            <a class="topic-item" href={`/blog/tema/${topic.id}/`}>
               <span>0{index + 1}</span>
               <div><h3>{topic.name}</h3><p>{topic.description}</p></div>
             </a>
-          ))}
+          {/each}
         </div>
       </section>
     </main>
