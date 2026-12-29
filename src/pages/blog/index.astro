@@ -82,8 +82,7 @@ const getCategoryName = (categoryId: string) => {
           <span class="article-count" id="results-count" aria-live="polite">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
         </div>
 
-        {entries.length === 0 ? <div class="empty-state"><span class="empty-icon">⌁</span><h3>Estamos preparando el contenido.</h3><p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p><a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a></div> : <>
-          <form class="blog-filters" id="blog-filters" role="search" onsubmit="return false">
+        <form class="blog-filters" id="blog-filters" role="search" onsubmit="return false">
             <label class="search-field">
               <span>Buscar en artículos</span>
               <input id="blog-search" type="search" placeholder="Ej. mejorar rendimiento, SSD, Windows..." autocomplete="off" />
@@ -101,7 +100,6 @@ const getCategoryName = (categoryId: string) => {
             {entries.map((entry) => <a class="article-card searchable-card" href={`/blog/${entry.id}/`} data-category={entry.data.category} data-type={entry.data.contentType} data-topics={entry.data.topics.join(' ')} data-tags={entry.data.tags.join(' ')} data-date={entry.data.pubDate.valueOf()} data-title={entry.data.title} data-description={entry.data.description} data-search={`${entry.data.title} ${entry.data.description} ${entry.body} ${entry.data.tags.join(' ')} ${entry.data.topics.join(' ')}`}><div class="article-card-top"><span>{getCategoryName(entry.data.category)}</span><span>{readingTime(entry)} min · {contentTypes.find((item) => item.id === entry.data.contentType)?.name}</span></div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="article-card-bottom"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><b aria-hidden="true">↗</b></div></a>)}
           </div>
           <div class="no-results" id="no-results" hidden><strong>No encontramos artículos con esos criterios.</strong><p>Prueba con otros términos o elimina alguno de los filtros.</p><button type="button" id="reset-empty">Mostrar todos los artículos</button></div>
-        </>}
       </section>
 
       <section class="topics-section" aria-labelledby="topics-title">
