@@ -13,7 +13,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string().min(5).max(100),
     description: z.string().min(20).max(220),
-    coverImage: z.string().optional(),
+    coverImage: z.string().min(1),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     author: z.string().default('Formaty'),
