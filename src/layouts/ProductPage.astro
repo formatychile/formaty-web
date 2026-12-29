@@ -1,6 +1,26 @@
 ---
 const { title, description, eyebrow, intro, benefits, includes, details, faq, whatsapp, image, imageAlt } = Astro.props;
 const canonical = `https://formaty.cl/servicios/${Astro.url.pathname.split('/').filter(Boolean).pop()}/`;
+const serviceStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description,
+  url: canonical,
+  image: 'https://formaty.cl/formaty-hero-banner.webp',
+  provider: {
+    '@type': 'Organization',
+    name: 'Formaty',
+    url: 'https://formaty.cl/',
+    logo: 'https://formaty.cl/formaty-logo.png',
+    telephone: '+56937133370',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Valparaíso' },
+    { '@type': 'City', name: 'Viña del Mar' },
+    { '@type': 'City', name: 'Santiago' },
+  ],
+};
 const message = encodeURIComponent(whatsapp || `Hola Formaty, quisiera cotizar: ${title}`);
 const wa = `https://wa.me/56937133370?text=${message}`;
 ---
@@ -23,6 +43,7 @@ const wa = `https://wa.me/56937133370?text=${message}`;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content="https://formaty.cl/formaty-hero-banner.webp" />
   <title>{title} | Formaty</title>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceStructuredData).replace(/</g, '\\u003c')} />
 </head>
 <body>
   <main>
