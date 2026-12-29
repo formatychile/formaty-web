@@ -289,4 +289,10 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
     .hero-visual{width:100%;max-width:100%;height:auto;aspect-ratio:16/10}
   }
 
+
+  @media(max-width:720px){
+    .hero .actions{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;width:100%;min-width:0}
+    .hero .actions .button{display:flex;box-sizing:border-box;flex:0 0 auto;width:100%;max-width:100%;min-width:0;white-space:normal}
+  }
+
 </style>
