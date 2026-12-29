@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getBlogEntries } from '../../lib/blog';
-import { categories, topics } from '../../data/blog/taxonomy';
+import { categories, topics, tags, contentTypes } from '../../data/blog/taxonomy';
 
 const entries = await getBlogEntries();
 const technologyEntries = entries.filter((entry) => entry.data.category === 'tecnologia').slice(0, 3);
@@ -78,11 +78,30 @@ const getCategoryName = (categoryId: string) => {
 
       <section class="articles-section" id="articulos" aria-labelledby="articles-title">
         <div class="section-heading">
-          <div><p class="eyebrow">Biblioteca Formaty</p><h2 id="articles-title">Últimas publicaciones.</h2></div>
-          <span class="article-count">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
+          <div><p class="eyebrow">Biblioteca Formaty</p><h2 id="articles-title">Encuentra lo que necesitas.</h2></div>
+          <span class="article-count" id="results-count" aria-live="polite">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
         </div>
 
-        {entries.length === 0 ? <div class="empty-state"><span class="empty-icon">⌁</span><h3>Estamos preparando el contenido.</h3><p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p><a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a></div> : <div class="article-grid">{recentEntries.map((entry) => <a class="article-card" href={`/blog/${entry.id}/`}><div class="article-card-top"><span>{getCategoryName(entry.data.category)}</span><span>{readingTime(entry)} min</span></div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="article-card-bottom"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><b aria-hidden="true">↗</b></div></a>)}</div>}
+        {entries.length === 0 ? <div class="empty-state"><span class="empty-icon">⌁</span><h3>Estamos preparando el contenido.</h3><p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p><a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a></div> : <>
+          <form class="blog-filters" id="blog-filters" role="search" onsubmit="return false">
+            <label class="search-field">
+              <span>Buscar en artículos</span>
+              <input id="blog-search" type="search" placeholder="Ej. mejorar rendimiento, SSD, Windows..." autocomplete="off" />
+            </label>
+            <div class="filter-grid">
+              <label><span>Categoría</span><select id="filter-category"><option value="">Todas las categorías</option>{categories.map((item) => <option value={item.id}>{item.name}</option>)}</select></label>
+              <label><span>Formato</span><select id="filter-type"><option value="">Todos los formatos</option>{contentTypes.map((item) => <option value={item.id}>{item.name}</option>)}</select></label>
+              <label><span>Tema</span><select id="filter-topic"><option value="">Todos los temas</option>{topics.map((item) => <option value={item.id}>{item.name}</option>)}</select></label>
+              <label><span>Etiqueta</span><select id="filter-tag"><option value="">Todas las etiquetas</option>{tags.map((tag) => <option value={tag}>{tag.replaceAll('-', ' ')}</option>)}</select></label>
+              <label><span>Ordenar por</span><select id="filter-sort"><option value="relevance">Mayor relevancia</option><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option></select></label>
+            </div>
+            <div class="filter-actions"><button type="button" id="clear-filters">Limpiar filtros</button><span id="filter-feedback">Puedes combinar búsqueda y filtros.</span></div>
+          </form>
+          <div class="article-grid searchable-articles" id="article-results">
+            {entries.map((entry) => <a class="article-card searchable-card" href={`/blog/${entry.id}/`} data-category={entry.data.category} data-type={entry.data.contentType} data-topics={entry.data.topics.join(' ')} data-tags={entry.data.tags.join(' ')} data-date={entry.data.pubDate.valueOf()} data-title={entry.data.title} data-description={entry.data.description} data-search={`${entry.data.title} ${entry.data.description} ${entry.body} ${entry.data.tags.join(' ')} ${entry.data.topics.join(' ')}`}><div class="article-card-top"><span>{getCategoryName(entry.data.category)}</span><span>{readingTime(entry)} min · {contentTypes.find((item) => item.id === entry.data.contentType)?.name}</span></div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="article-card-bottom"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><b aria-hidden="true">↗</b></div></a>)}
+          </div>
+          <div class="no-results" id="no-results" hidden><strong>No encontramos artículos con esos criterios.</strong><p>Prueba con otros términos o elimina alguno de los filtros.</p><button type="button" id="reset-empty">Mostrar todos los artículos</button></div>
+        </>}
       </section>
 
       <section class="topics-section" aria-labelledby="topics-title">
@@ -103,6 +122,68 @@ const getCategoryName = (categoryId: string) => {
       <a href="/">Volver a Formaty ↗</a>
     </footer>
   </div>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#blog-search');
+  const categorySelect = document.querySelector<HTMLSelectElement>('#filter-category');
+  const typeSelect = document.querySelector<HTMLSelectElement>('#filter-type');
+  const topicSelect = document.querySelector<HTMLSelectElement>('#filter-topic');
+  const tagSelect = document.querySelector<HTMLSelectElement>('#filter-tag');
+  const sortSelect = document.querySelector<HTMLSelectElement>('#filter-sort');
+  const results = document.querySelector<HTMLElement>('#article-results');
+  const count = document.querySelector<HTMLElement>('#results-count');
+  const feedback = document.querySelector<HTMLElement>('#filter-feedback');
+  const noResults = document.querySelector<HTMLElement>('#no-results');
+  const cards = results ? Array.from(results.querySelectorAll<HTMLElement>('.searchable-card')) : [];
+
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('es');
+  const filterArticles = () => {
+    const terms = normalize(searchInput?.value ?? '').trim().split(/\\s+/).filter(Boolean);
+    const category = categorySelect?.value ?? '';
+    const type = typeSelect?.value ?? '';
+    const topic = topicSelect?.value ?? '';
+    const tag = tagSelect?.value ?? '';
+    const sort = sortSelect?.value ?? 'relevance';
+    const matched = cards.map((card) => {
+      const title = normalize(card.dataset.title ?? '');
+      const description = normalize(card.dataset.description ?? '');
+      const content = normalize(card.dataset.search ?? '');
+      const haystack = terms.every((term) => content.includes(term));
+      const valid = haystack && (!category || card.dataset.category === category) && (!type || card.dataset.type === type) && (!topic || (card.dataset.topics ?? '').split(' ').includes(topic)) && (!tag || (card.dataset.tags ?? '').split(' ').includes(tag));
+      let score = 0;
+      for (const term of terms) {
+        if (title.includes(term)) score += 10;
+        else if (description.includes(term)) score += 5;
+        else if (content.includes(term)) score += 1;
+      }
+      return { card, valid, score, date: Number(card.dataset.date ?? 0) };
+    });
+    matched.sort((a, b) => sort === 'oldest' ? a.date - b.date : sort === 'newest' ? b.date - a.date : b.score - a.score || b.date - a.date);
+    matched.forEach(({ card, valid }) => {
+      card.hidden = !valid;
+      if (valid && results) results.append(card);
+    });
+    const visible = matched.filter((item) => item.valid).length;
+    if (count) count.textContent = `${visible} de ${cards.length} artículos`;
+    if (feedback) feedback.textContent = visible === cards.length ? 'Puedes combinar búsqueda y filtros.' : `Se muestran ${visible} resultados.`;
+    if (noResults) noResults.hidden = visible !== 0;
+    if (results) results.hidden = visible === 0;
+  };
+
+  [searchInput, categorySelect, typeSelect, topicSelect, tagSelect, sortSelect].forEach((control) => {
+    control?.addEventListener('input', filterArticles);
+    control?.addEventListener('change', filterArticles);
+  });
+  const resetFilters = () => {
+    if (searchInput) searchInput.value = '';
+    [categorySelect, typeSelect, topicSelect, tagSelect].forEach((select) => { if (select) select.value = ''; });
+    if (sortSelect) sortSelect.value = 'relevance';
+    filterArticles();
+  };
+  document.querySelector('#clear-filters')?.addEventListener('click', resetFilters);
+  document.querySelector('#reset-empty')?.addEventListener('click', resetFilters);
+</script>
+
 </BaseLayout>
 
 <style>
@@ -170,6 +251,20 @@ const getCategoryName = (categoryId: string) => {
   .category-arrow { position:absolute; right:20px; top:18px; color:#6b9b75; font-size:1rem; }
   .articles-section { padding:10px 0 90px; }
   .article-count { padding-bottom:8px; }
+  .blog-filters { margin:0 0 24px; padding:22px; border:1px solid #dfe7dd; border-radius:15px; background:#f8faf6; }
+  .blog-filters label { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .blog-filters label > span { color:#52665a; font-size:.75rem; font-weight:750; }
+  .blog-filters input,.blog-filters select { width:100%; min-height:44px; padding:10px 12px; border:1px solid #d7e1d5; border-radius:8px; outline:none; background:#fff; color:#203729; font:inherit; font-size:.86rem; }
+  .blog-filters input:focus,.blog-filters select:focus { border-color:#659a70; box-shadow:0 0 0 3px #659a7020; }
+  .filter-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:15px; }
+  .filter-actions { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-top:15px; }
+  .filter-actions button,.no-results button { padding:8px 13px; border:1px solid #b9cdbb; border-radius:7px; background:transparent; color:#347447; font:inherit; font-size:.8rem; font-weight:750; cursor:pointer; }
+  #filter-feedback { color:#859187; font-size:.78rem; }
+  .no-results { padding:42px 20px; border:1px dashed #cbd9cb; border-radius:14px; text-align:center; }
+  .no-results strong { color:#263c2d; }
+  .no-results p { color:#718076; font-size:.88rem; }
+  .no-results button { margin-top:8px; }
+  .searchable-card[hidden] { display:none; }
   .article-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
   .article-card { display:flex; flex-direction:column; min-height:245px; padding:22px; border:1px solid #e0e7df; border-radius:13px; background:#fff; text-decoration:none; transition:transform .2s,border-color .2s; }
   .article-card:hover { transform:translateY(-3px); border-color:#a8c5ad; }
@@ -224,6 +319,8 @@ const getCategoryName = (categoryId: string) => {
     .section-heading { display:block; }
     .section-heading > p { margin-top:13px; }
     .category-grid,.article-grid { grid-template-columns:1fr; }
+    .filter-grid { grid-template-columns:1fr 1fr; }
+    .filter-actions { align-items:flex-start; flex-direction:column; }
     .category-card { min-height:160px; }
     .article-card { min-height:210px; }
     .topics-section { padding:45px 0 65px; }
