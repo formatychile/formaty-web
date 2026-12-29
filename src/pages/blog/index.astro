@@ -14,6 +14,8 @@ const dateFormatter = new Intl.DateTimeFormat('es-CL', {
 });
 const readingTime = (entry: (typeof entries)[number]) =>
   entry.data.readingTime ?? Math.max(1, Math.ceil(entry.body.trim().split(/\s+/).length / 220));
+const getCategoryName = (categoryId: string) =>
+  categories.find((category) => category.id === categoryId)?.name ?? 'Formaty';
 ---
 <BaseLayout
   title="Blog Formaty | Tecnología, computación y mantenimiento"
@@ -71,7 +73,7 @@ const readingTime = (entry: (typeof entries)[number]) =>
           <div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div>
           <a class="featured-card" href={`/blog/${featured.id}/`}>
             <div class="featured-content">
-              <span class="category-label">{categories.find((item) => item.id === featured.data.category)?.name ?? 'Formaty'}</span>
+              <span class="category-label">{getCategoryName(featured.data.category)}</span>
               <h2 id="featured-title">{featured.data.title}</h2>
               <p>{featured.data.description}</p>
               <div class="card-meta">
@@ -124,7 +126,7 @@ const readingTime = (entry: (typeof entries)[number]) =>
             {recentEntries.map((entry) => (
               <a class="article-card" href={`/blog/${entry.id}/`}>
                 <div class="article-card-top">
-                  <span>{categories.find((item) => item.id === entry.data.category)?.name ?? 'Formaty'}</span>
+                  <span>{getCategoryName(entry.data.category)}</span>
                   <span>{readingTime(entry)} min</span>
                 </div>
                 <h3>{entry.data.title}</h3>
