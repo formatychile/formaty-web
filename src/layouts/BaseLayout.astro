@@ -3,8 +3,14 @@ const {
   title = 'Formaty | Soporte y mantenimiento de computadores',
   description = 'Diagnóstico, formateo, limpieza y actualización de computadores en Viña del Mar, Valparaíso y Santiago.',
   canonical = 'https://formaty.cl/',
-  noindex = false
+  noindex = false,
+  socialImage = 'https://formaty.cl/formaty-hero-banner.webp',
+  socialImageAlt = 'Formaty | Soporte técnico y mantenimiento de computadores',
+  structuredData = null
 } = Astro.props;
+const structuredDataJson = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
+  : null;
 ---
 <!doctype html>
 <html lang="es-CL">
@@ -20,12 +26,14 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://formaty.cl/formaty-hero-banner.webp" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://formaty.cl/formaty-hero-banner.webp" />
+    <meta name="twitter:image" content={socialImage} />
     <title>{title}</title>
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
   </head>
   <body>
     <slot />
