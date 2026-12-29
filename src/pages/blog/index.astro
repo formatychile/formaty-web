@@ -56,19 +56,17 @@ const readingTime = (entry: (typeof entries)[number]) =>
           <a href="/blog/categoria/tecnologia/">Explorar actualidad <span aria-hidden="true">↗</span></a>
         </div>
         <div class="current-items">
-          {#if technologyEntries.length > 0}
-            {technologyEntries.map((entry) => (
-              <a class="current-item" href={`/blog/${entry.id}/`}>
-                <span>{dateFormatter.format(entry.data.pubDate)}</span><strong>{entry.data.title}</strong><i aria-hidden="true">↗</i>
-              </a>
-            ))}
-          {:else}
+          {technologyEntries.length > 0 ? technologyEntries.map((entry) => (
+            <a class="current-item" href={`/blog/${entry.id}/`}>
+              <span>{dateFormatter.format(entry.data.pubDate)}</span><strong>{entry.data.title}</strong><i aria-hidden="true">↗</i>
+            </a>
+          )) : (
             <div class="current-empty"><span>EN PREPARACIÓN</span><p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p></div>
-          {/if}
+          )}
         </div>
       </section>
 
-      {#if featured}
+      {featured && (
         <section class="featured-section" aria-labelledby="featured-title">
           <div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div>
           <a class="featured-card" href={`/blog/${featured.id}/`}>
@@ -89,7 +87,7 @@ const readingTime = (entry: (typeof entries)[number]) =>
             </div>
           </a>
         </section>
-      {/if}
+      )}
 
       <section class="categories-section" aria-labelledby="categories-title">
         <div class="section-heading">
@@ -114,14 +112,14 @@ const readingTime = (entry: (typeof entries)[number]) =>
           <span class="article-count">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
         </div>
 
-        {#if entries.length === 0}
+        {entries.length === 0 ? (
           <div class="empty-state">
             <span class="empty-icon">⌁</span>
             <h3>Estamos preparando el contenido.</h3>
             <p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p>
             <a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a>
           </div>
-        {:else}
+        ) : (
           <div class="article-grid">
             {recentEntries.map((entry) => (
               <a class="article-card" href={`/blog/${entry.id}/`}>
@@ -138,7 +136,7 @@ const readingTime = (entry: (typeof entries)[number]) =>
               </a>
             ))}
           </div>
-        {/if}
+        )}
       </section>
 
       <section class="topics-section" aria-labelledby="topics-title">
