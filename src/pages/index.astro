@@ -1,10 +1,30 @@
 ---
+const organizationStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Formaty',
+  url: 'https://formaty.cl/',
+  logo: 'https://formaty.cl/formaty-logo.png',
+  telephone: '+56937133370',
+  areaServed: [
+    { '@type': 'City', name: 'Valparaíso' },
+    { '@type': 'City', name: 'Viña del Mar' },
+    { '@type': 'City', name: 'Santiago' },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+56937133370',
+    contactType: 'customer service',
+    availableLanguage: ['Spanish'],
+  },
+};
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 ---
 <BaseLayout
   title="Formaty | Soporte técnico y mantenimiento de computadores"
   description="Soporte técnico, diagnóstico, formateo, limpieza y actualización de computadores en Valparaíso, Viña del Mar y Santiago."
+  structuredData={organizationStructuredData}
 >
   <main>
     <header class="site-header">
