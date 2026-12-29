@@ -3,7 +3,7 @@ title: "¿Por qué tu computador se vuelve lento con los años?"
 description: "Descubre cómo interactúan el hardware, el software, la temperatura y la obsolescencia, y cuándo conviene reparar, actualizar o reemplazar un computador."
 pubDate: 2026-12-28
 author: "Benjamín Prado Ahumada"
-coverImage: "/images/blog/rendimiento-computador.svg"
+coverImage: "/images/blog/obsolescencia-tecnologica.webp"
 category: "tecnologia"
 subcategory: "analisis-divulgacion"
 tags:
@@ -76,7 +76,7 @@ En consecuencia, parte de las mejoras de hardware termina siendo absorbida por n
 
 La sensación de obsolescencia surge precisamente en esa diferencia: el equipo continúa funcionando, pero cada vez tiene menos margen para responder a las exigencias actuales.
 
-## 2. El hardware no envejece todo de la misma manera
+## 2. El hardware no envejece de la misma manera
 
 Hablar de envejecimiento del hardware como si todos sus componentes se deterioraran uniformemente es un error.
 
