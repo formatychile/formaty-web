@@ -1,6 +1,6 @@
 ---
 const { title, description, eyebrow, intro, benefits, includes, details, faq, whatsapp, image, imageAlt } = Astro.props;
-const canonical = `https://formaty.cl/servicios/${Astro.url.pathname.split('/').filter(Boolean).pop()}`;
+const canonical = `https://formaty.cl/servicios/${Astro.url.pathname.split('/').filter(Boolean).pop()}/`;
 const message = encodeURIComponent(whatsapp || `Hola Formaty, quisiera cotizar: ${title}`);
 const wa = `https://wa.me/56937133370?text=${message}`;
 ---
