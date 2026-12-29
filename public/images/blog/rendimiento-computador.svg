@@ -1,21 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-<title id="title">Por qué tu computador se vuelve lento</title><desc id="desc">Ilustración de un computador con indicadores de rendimiento, memoria RAM y almacenamiento SSD.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101f18"/><stop offset="1" stop-color="#294b35"/></linearGradient><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#20352a"/><stop offset="1" stop-color="#101b15"/></linearGradient><linearGradient id="green" x2="1"><stop stop-color="#a5d5a8"/><stop offset="1" stop-color="#4d9b60"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#bg)"/><circle cx="1300" cy="120" r="280" fill="#83b78b" opacity=".08"/><circle cx="200" cy="800" r="360" fill="#83b78b" opacity=".06"/>
-<path d="M0 730 Q400 660 800 740 T1600 700 V900 H0Z" fill="#0b1510" opacity=".45"/>
-<rect x="285" y="120" width="1030" height="570" rx="34" fill="#0a100d" stroke="#91b79a" stroke-opacity=".55" stroke-width="8"/>
-<rect x="315" y="150" width="970" height="510" rx="18" fill="url(#screen)"/>
-<path d="M235 700 H1365 L1460 785 Q1470 800 1440 805 H160 Q130 800 145 785Z" fill="#9aa99c"/><path d="M235 700 H1365 L1320 745 H280Z" fill="#d5ded5"/>
-<rect x="650" y="710" width="300" height="18" rx="9" fill="#77877b"/>
-<text x="390" y="235" fill="#dce9dd" font-family="Arial,sans-serif" font-size="35" font-weight="700">RENDIMIENTO DEL EQUIPO</text>
-<rect x="390" y="280" width="360" height="270" rx="20" fill="#301e1d" stroke="#c66e60" stroke-opacity=".8" stroke-width="2"/>
-<text x="430" y="335" fill="#f2b2a8" font-family="Arial,sans-serif" font-size="26" font-weight="700">RECURSOS SATURADOS</text>
-<text x="430" y="405" fill="#fff" font-family="Arial,sans-serif" font-size="24">CPU</text><rect x="430" y="425" width="270" height="16" rx="8" fill="#6b3834"/><rect x="430" y="425" width="270" height="16" rx="8" fill="#df786b"/>
-<text x="430" y="475" fill="#fff" font-family="Arial,sans-serif" font-size="24">Memoria</text><rect x="430" y="495" width="270" height="16" rx="8" fill="#6b3834"/><rect x="430" y="495" width="248" height="16" rx="8" fill="#df786b"/>
-<rect x="820" y="280" width="420" height="270" rx="20" fill="#172b20" stroke="#72ad7c" stroke-opacity=".8" stroke-width="2"/>
-<text x="860" y="335" fill="#a9d8ae" font-family="Arial,sans-serif" font-size="26" font-weight="700">EQUIPO OPTIMIZADO</text>
-<text x="860" y="405" fill="#fff" font-family="Arial,sans-serif" font-size="24">CPU</text><rect x="860" y="425" width="330" height="16" rx="8" fill="#294a32"/><rect x="860" y="425" width="85" height="16" rx="8" fill="url(#green)"/>
-<text x="860" y="475" fill="#fff" font-family="Arial,sans-serif" font-size="24">Memoria</text><rect x="860" y="495" width="330" height="16" rx="8" fill="#294a32"/><rect x="860" y="495" width="130" height="16" rx="8" fill="url(#green)"/>
-<g transform="translate(250 790)"><rect width="300" height="58" rx="12" fill="#183222" stroke="#76ad7e"/><text x="150" y="38" text-anchor="middle" fill="#d9eadb" font-family="Arial,sans-serif" font-size="24" font-weight="700">RAM · SSD · CPU</text></g>
-<g transform="translate(1110 790)"><rect width="250" height="58" rx="12" fill="#183222" stroke="#76ad7e"/><text x="125" y="38" text-anchor="middle" fill="#d9eadb" font-family="Arial,sans-serif" font-size="24" font-weight="700">FORMATY.CL</text></g>
+<title id="title">Obsolescencia tecnológica y rendimiento del computador</title>
+<desc id="desc">Notebook oscuro con el Administrador de tareas mostrando CPU, memoria, disco y GPU saturados, junto a un aviso de fin de soporte.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c1218"/><stop offset="1" stop-color="#1b2b37"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#111c27"/><stop offset="1" stop-color="#080d13"/></linearGradient>
+ <linearGradient id="blue" x2="1"><stop stop-color="#12345b"/><stop offset="1" stop-color="#0d2746"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#87929d"/><stop offset="1" stop-color="#343e49"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1380" cy="120" r="300" fill="#55738b" opacity=".08"/>
+<ellipse cx="790" cy="790" rx="690" ry="45" fill="#000" opacity=".4"/>
+<!-- notebook display -->
+<rect x="135" y="90" width="1330" height="650" rx="34" fill="#080c10" stroke="#687887" stroke-width="9"/>
+<rect x="160" y="115" width="1280" height="600" rx="17" fill="url(#screen)"/>
+<!-- task manager -->
+<rect x="205" y="160" width="800" height="500" rx="12" fill="#111923" stroke="#344452" stroke-width="2"/>
+<rect x="205" y="160" width="800" height="62" rx="12" fill="#1a2633"/>
+<text x="245" y="200" fill="#e5edf4" font-family="Arial,sans-serif" font-size="29" font-weight="600">Administrador de tareas</text>
+<text x="245" y="270" fill="#e5edf4" font-family="Arial,sans-serif" font-size="27" font-weight="700">Rendimiento</text>
+<g font-family="Arial,sans-serif" fill="#d5e0e9" font-size="22">
+ <text x="250" y="340">CPU</text><text x="250" y="438">Memoria</text><text x="250" y="536">Disco (C:)</text><text x="250" y="625">GPU</text>
+ <text x="455" y="340" fill="#f18b80">100%</text><text x="455" y="438" fill="#d9a1ee">92%</text><text x="455" y="536" fill="#f18b80">100%</text><text x="455" y="625" fill="#f18b80">100%</text>
+</g>
+<g fill="none" stroke-width="4">
+ <path d="M250 365 L290 352 320 358 355 325 390 340 425 305 465 315 505 284 545 296 585 270 625 285 665 252 705 265 745 239 785 250 825 225 865 240 930 210" stroke="#f05c52"/>
+ <path d="M250 463 L290 450 320 454 355 430 390 438 425 410 465 420 505 395 545 405 585 380 625 390 665 370 705 382 745 350 785 360 825 338 865 350 930 330" stroke="#b778df"/>
+ <path d="M250 560 L290 550 320 556 355 526 390 536 425 510 465 520 505 488 545 500 585 475 625 487 665 460 705 475 745 445 785 458 825 430 865 445 930 420" stroke="#f05c52"/>
+ <path d="M250 648 L290 638 320 644 355 615 390 625 425 598 465 608 505 580 545 592 585 565 625 578 665 550 705 562 745 535 785 547 825 520 865 532 930 505" stroke="#f05c52"/>
+</g>
+<g fill="none" stroke="#41505e" stroke-width="1"><path d="M245 300H950M245 390H950M245 490H950M245 585H950"/></g>
+<!-- end of support notice -->
+<rect x="1050" y="160" width="340" height="500" rx="12" fill="url(#blue)" stroke="#45617b" stroke-width="2"/>
+<path d="M1190 260h60v60h-60zM1260 260h60v60h-60zM1190 330h60v60h-60zM1260 330h60v60h-60z" fill="#dce8f2"/>
+<text x="1085" y="455" fill="#f1f5f8" font-family="Arial,sans-serif" font-size="35" font-weight="700">Fin de soporte</text>
+<text x="1085" y="505" fill="#d6e1eb" font-family="Arial,sans-serif" font-size="23">Sin actualizaciones</text>
+<text x="1085" y="540" fill="#d6e1eb" font-family="Arial,sans-serif" font-size="23">de seguridad</text>
+<path d="M1085 575H1355" stroke="#7891a7" stroke-width="2" opacity=".7"/>
+<text x="1085" y="620" fill="#f1f5f8" font-family="Arial,sans-serif" font-size="22">14 octubre 2025</text>
+<!-- laptop base -->
+<path d="M95 740H1505L1420 810H180Z" fill="url(#metal)" stroke="#9ba6b0" stroke-width="3"/>
+<path d="M640 750H960L920 780H680Z" fill="#303b46"/>
+<text x="800" y="860" text-anchor="middle" fill="#b8c7d4" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">FORMATY · TECNOLOGÍA Y SOPORTE</text>
 </svg>
