@@ -33,11 +33,34 @@ const updatedDate = entry.data.updatedDate
   ? new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }).format(entry.data.updatedDate)
   : null;
 const canonical = `https://formaty.cl/blog/${entry.id}/`;
+const articleImage = entry.data.coverImage
+  ? new URL(entry.data.coverImage, 'https://formaty.cl').toString()
+  : 'https://formaty.cl/formaty-hero-banner.webp';
+const articleStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: [articleImage],
+  datePublished: entry.data.pubDate.toISOString(),
+  dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
+  author: { '@type': 'Person', name: entry.data.author },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Formaty',
+    logo: { '@type': 'ImageObject', url: 'https://formaty.cl/formaty-logo.png' },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  inLanguage: 'es-CL',
+};
 ---
 <BaseLayout
   title={`${entry.data.title} | Blog Formaty`}
   description={entry.data.description}
   canonical={canonical}
+  socialImage={articleImage}
+  socialImageAlt={entry.data.title}
+  structuredData={articleStructuredData}
 >
   <div class="blog-page">
     <header class="blog-header">
