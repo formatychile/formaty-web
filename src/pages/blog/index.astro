@@ -7,6 +7,7 @@ const entries = await getBlogEntries();
 const technologyEntries = entries.filter((entry) => entry.data.category === 'tecnologia').slice(0, 3);
 const featured = entries.find((entry) => entry.data.featured) ?? null;
 const recentEntries = entries.filter((entry) => entry.id !== featured?.id).slice(0, 6);
+const featuredEntries = featured ? [featured] : [];
 const dateFormatter = new Intl.DateTimeFormat('es-CL', {
   day: 'numeric',
   month: 'long',
@@ -60,60 +61,18 @@ const getCategoryName = (categoryId: string) => {
           <a href="/blog/categoria/tecnologia/">Explorar actualidad <span aria-hidden="true">↗</span></a>
         </div>
         <div class="current-items">
-          {#if technologyEntries.length > 0}
-            {#each technologyEntries as entry}
-              <a class="current-item" href={`/blog/${entry.id}/`}>
-                <span>{dateFormatter.format(entry.data.pubDate)}</span>
-                <strong>{entry.data.title}</strong>
-                <i aria-hidden="true">↗</i>
-              </a>
-            {/each}
-          {:else}
-            <div class="current-empty">
-              <span>EN PREPARACIÓN</span>
-              <p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p>
-            </div>
-          {/if}
+          {technologyEntries.length > 0 ? technologyEntries.map((entry) => <a class="current-item" href={`/blog/${entry.id}/`}><span>{dateFormatter.format(entry.data.pubDate)}</span><strong>{entry.data.title}</strong><i aria-hidden="true">↗</i></a>) : <div class="current-empty"><span>EN PREPARACIÓN</span><p>Pronto encontrarás aquí actualidad tecnológica seleccionada y explicada por Formaty.</p></div>}
         </div>
       </section>
 
-      {#if featured}
-        <section class="featured-section" aria-labelledby="featured-title">
-          <div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div>
-          <a class="featured-card" href={`/blog/${featured.id}/`}>
-            <div class="featured-content">
-              <span class="category-label">{getCategoryName(featured.data.category)}</span>
-              <h2 id="featured-title">{featured.data.title}</h2>
-              <p>{featured.data.description}</p>
-              <div class="card-meta">
-                <time datetime={featured.data.pubDate.toISOString()}>{dateFormatter.format(featured.data.pubDate)}</time>
-                <span>·</span><span>{readingTime(featured)} min de lectura</span>
-              </div>
-              <b class="read-link">Leer artículo <span aria-hidden="true">↗</span></b>
-            </div>
-            <div class="featured-art" aria-hidden="true">
-              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-              <div class="art-chip"><span>F</span><i>FORMATY</i></div>
-              <div class="art-caption">CONOCIMIENTO<br />EN MOVIMIENTO</div>
-            </div>
-          </a>
-        </section>
-      {/if}
-
+      {featuredEntries.map((entry) => <section class="featured-section" aria-labelledby="featured-title"><div class="section-top"><p class="eyebrow">Para empezar</p><span>LECTURA DESTACADA</span></div><a class="featured-card" href={`/blog/${entry.id}/`}><div class="featured-content"><span class="category-label">{getCategoryName(entry.data.category)}</span><h2 id="featured-title">{entry.data.title}</h2><p>{entry.data.description}</p><div class="card-meta"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><span>·</span><span>{readingTime(entry)} min de lectura</span></div><b class="read-link">Leer artículo <span aria-hidden="true">↗</span></b></div><div class="featured-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-chip"><span>F</span><i>FORMATY</i></div><div class="art-caption">CONOCIMIENTO<br />EN MOVIMIENTO</div></div></a></section>)}
       <section class="categories-section" aria-labelledby="categories-title">
         <div class="section-heading">
           <div><p class="eyebrow">Explora por área</p><h2 id="categories-title">Un lugar para cada duda.</h2></div>
           <p>Organizamos el contenido por áreas para que encuentres más rápido lo que necesitas.</p>
         </div>
         <div class="category-grid">
-          {#each categories as category, index}
-            <a class="category-card" href={`/blog/categoria/${category.id}/`}>
-              <span class="category-number">0{index + 1}</span>
-              <h3>{category.name}</h3>
-              <p>{category.description}</p>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </a>
-          {/each}
+          {categories.map((category, index) => <a class="category-card" href={`/blog/categoria/${category.id}/`}><span class="category-number">0{index + 1}</span><h3>{category.name}</h3><p>{category.description}</p><span class="category-arrow" aria-hidden="true">↗</span></a>)}
         </div>
       </section>
 
@@ -123,31 +82,7 @@ const getCategoryName = (categoryId: string) => {
           <span class="article-count">{entries.length} {entries.length === 1 ? 'artículo publicado' : 'artículos publicados'}</span>
         </div>
 
-        {#if entries.length === 0}
-          <div class="empty-state">
-            <span class="empty-icon">⌁</span>
-            <h3>Estamos preparando el contenido.</h3>
-            <p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p>
-            <a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a>
-          </div>
-        {:else}
-          <div class="article-grid">
-            {#each recentEntries as entry}
-              <a class="article-card" href={`/blog/${entry.id}/`}>
-                <div class="article-card-top">
-                  <span>{getCategoryName(entry.data.category)}</span>
-                  <span>{readingTime(entry)} min</span>
-                </div>
-                <h3>{entry.data.title}</h3>
-                <p>{entry.data.description}</p>
-                <div class="article-card-bottom">
-                  <time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time>
-                  <b aria-hidden="true">↗</b>
-                </div>
-              </a>
-            {/each}
-          </div>
-        {/if}
+        {entries.length === 0 ? <div class="empty-state"><span class="empty-icon">⌁</span><h3>Estamos preparando el contenido.</h3><p>Pronto encontrarás aquí guías, soluciones y explicaciones para sacar más provecho de tu tecnología.</p><a href="/">Conoce los servicios de Formaty <span aria-hidden="true">↗</span></a></div> : <div class="article-grid">{recentEntries.map((entry) => <a class="article-card" href={`/blog/${entry.id}/`}><div class="article-card-top"><span>{getCategoryName(entry.data.category)}</span><span>{readingTime(entry)} min</span></div><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="article-card-bottom"><time datetime={entry.data.pubDate.toISOString()}>{dateFormatter.format(entry.data.pubDate)}</time><b aria-hidden="true">↗</b></div></a>)}</div>}
       </section>
 
       <section class="topics-section" aria-labelledby="topics-title">
@@ -157,12 +92,7 @@ const getCategoryName = (categoryId: string) => {
           <p>Algunos conocimientos se construyen paso a paso. Estos ejes reúnen contenidos que se complementan entre sí.</p>
         </div>
         <div class="topic-list">
-          {#each topics as topic, index}
-            <a class="topic-item" href={`/blog/tema/${topic.id}/`}>
-              <span>0{index + 1}</span>
-              <div><h3>{topic.name}</h3><p>{topic.description}</p></div>
-            </a>
-          {/each}
+          {topics.map((topic, index) => <a class="topic-item" href={`/blog/tema/${topic.id}/`}><span>0{index + 1}</span><div><h3>{topic.name}</h3><p>{topic.description}</p></div></a>)}
         </div>
       </section>
     </main>
