@@ -90,10 +90,10 @@ try {
 
   const redirects = await readRequired(path.join(DIST, '_redirects'));
   const redirectRules = new Set(
-    redirects.split(/\\r?\\n/)
+    redirects.split(/\r?\n/)
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith('#'))
-      .map((line) => line.split(/\\s+/).join(' ')),
+      .map((line) => line.split(/\s+/).join(' ')),
   );
   const requiredRedirects = [
     '/pages/agenda-tu-servicio /#contacto 301',
