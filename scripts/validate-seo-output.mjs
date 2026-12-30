@@ -199,7 +199,7 @@ try {
   }
 
   if (missingReferences.length) {
-    throw new Error(\`Se encontraron \${missingReferences.length} referencias locales rotas:\n\${missingReferences.slice(0, 30).join('\n')}\`);
+    throw new Error(`Se encontraron ${missingReferences.length} referencias locales rotas:\n${missingReferences.slice(0, 30).join('\n')}`);
   }
 
   console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects, ${checkedLocalReferences} local references across ${htmlFiles.length} HTML pages verified.`);
