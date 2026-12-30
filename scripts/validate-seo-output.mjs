@@ -88,7 +88,28 @@ try {
     seen.add(pageUrl);
   }
 
-  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions and robots.txt verified.`);
+  const redirects = await readRequired(path.join(DIST, '_redirects'));
+  const redirectRules = new Set(
+    redirects.split(/\\r?\\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => line.split(/\\s+/).join(' ')),
+  );
+  const requiredRedirects = [
+    '/pages/agenda-tu-servicio /#contacto 301',
+    '/pages/agenda-tu-servicio/ /#contacto 301',
+    '/pages/trabajos-anteriores /#trabajos 301',
+    '/pages/trabajos-anteriores/ /#trabajos 301',
+    '/pages/quienes-somos /#nosotros 301',
+    '/pages/quienes-somos/ /#nosotros 301',
+  ];
+  for (const rule of requiredRedirects) {
+    if (!redirectRules.has(rule)) {
+      throw new Error(`Falta una redirección 301 requerida: ${rule}`);
+    }
+  }
+
+  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects verified.`);
 } catch (error) {
   fail(error instanceof Error ? error.message : String(error));
 }
