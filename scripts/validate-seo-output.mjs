@@ -96,12 +96,12 @@ try {
       .map((line) => line.split(/\s+/).join(' ')),
   );
   const requiredRedirects = [
-    '/pages/agenda-tu-servicio /#contacto 301',
-    '/pages/agenda-tu-servicio/ /#contacto 301',
-    '/pages/trabajos-anteriores /#trabajos 301',
-    '/pages/trabajos-anteriores/ /#trabajos 301',
+    '/pages/agenda /#contacto 301',
+    '/pages/agenda/ /#contacto 301',
     '/pages/quienes-somos /#nosotros 301',
     '/pages/quienes-somos/ /#nosotros 301',
+    '/collections/todos-los-servicios-en-un-solo-lugar /#servicios 301',
+    '/collections/todos-los-servicios-en-un-solo-lugar/ /#servicios 301',
   ];
   for (const rule of requiredRedirects) {
     if (!redirectRules.has(rule)) {
