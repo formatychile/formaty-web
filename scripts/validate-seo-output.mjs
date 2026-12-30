@@ -127,13 +127,13 @@ try {
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
     pageIds.set(file, new Set(
-      [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((match) => match[1]),
+      [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1]),
     ));
   }
 
   function htmlCandidates(urlPath) {
     const decoded = decodeURIComponent(urlPath);
-    const clean = decoded.replace(/^\\/+/, '');
+    const clean = decoded.replace(/^\/+/, '');
     const candidates = [];
     if (!clean) candidates.push(path.join(DIST, 'index.html'));
     else {
@@ -159,7 +159,7 @@ try {
     const sourceUrl = new URL(sourceUrlPath, SITE);
 
     const html = await readFile(file, 'utf8');
-    const references = [...html.matchAll(/\\b(?:href|src)\\s*=\\s*(["'])(.*?)\\1/gi)];
+    const references = [...html.matchAll(/\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi)];
     for (const reference of references) {
       const rawValue = reference[2].trim();
       if (!rawValue || rawValue.startsWith('//') || /^(?:[a-z][a-z0-9+.-]*:)/i.test(rawValue)) continue;
@@ -199,10 +199,10 @@ try {
   }
 
   if (missingReferences.length) {
-    throw new Error(`Se encontraron ${missingReferences.length} referencias locales rotas:\\n${missingReferences.slice(0, 30).join('\\n')}`);
+    throw new Error(\`Se encontraron \${missingReferences.length} referencias locales rotas:\n\${missingReferences.slice(0, 30).join('\n')}\`);
   }
 
-  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects and ${checkedLocalReferences} local references across ${htmlFiles.length} HTML pages verified.`);
+  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects, ${checkedLocalReferences} local references across ${htmlFiles.length} HTML pages verified.`);
 } catch (error) {
   fail(error instanceof Error ? error.message : String(error));
 }
