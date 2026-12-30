@@ -109,7 +109,100 @@ try {
     }
   }
 
-  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects verified.`);
+  // Revisa enlaces y recursos locales de todas las páginas HTML generadas.
+  const { readdir } = await import('node:fs/promises');
+  async function listHtml(directory) {
+    const items = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const item of items) {
+      const fullPath = path.join(directory, item.name);
+      if (item.isDirectory()) files.push(...await listHtml(fullPath));
+      else if (item.isFile() && item.name.endsWith('.html')) files.push(fullPath);
+    }
+    return files;
+  }
+
+  const htmlFiles = await listHtml(DIST);
+  const pageIds = new Map();
+  for (const file of htmlFiles) {
+    const html = await readFile(file, 'utf8');
+    pageIds.set(file, new Set(
+      [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map((match) => match[1]),
+    ));
+  }
+
+  function htmlCandidates(urlPath) {
+    const decoded = decodeURIComponent(urlPath);
+    const clean = decoded.replace(/^\\/+/, '');
+    const candidates = [];
+    if (!clean) candidates.push(path.join(DIST, 'index.html'));
+    else {
+      candidates.push(path.resolve(DIST, clean));
+      if (decoded.endsWith('/')) candidates.push(path.resolve(DIST, clean, 'index.html'));
+      else if (!path.extname(clean)) {
+        candidates.push(path.resolve(DIST, clean, 'index.html'));
+        candidates.push(path.resolve(DIST, clean + '.html'));
+      }
+    }
+    return candidates.filter((candidate) => candidate === DIST || candidate.startsWith(DIST + path.sep));
+  }
+
+  let checkedLocalReferences = 0;
+  const missingReferences = [];
+  for (const file of htmlFiles) {
+    const relativeFile = path.relative(DIST, file).split(path.sep).join('/');
+    const sourceUrlPath = relativeFile === 'index.html'
+      ? '/'
+      : relativeFile.endsWith('/index.html')
+        ? '/' + relativeFile.slice(0, -'index.html'.length)
+        : '/' + relativeFile;
+    const sourceUrl = new URL(sourceUrlPath, SITE);
+
+    const html = await readFile(file, 'utf8');
+    const references = [...html.matchAll(/\\b(?:href|src)\\s*=\\s*(["'])(.*?)\\1/gi)];
+    for (const reference of references) {
+      const rawValue = reference[2].trim();
+      if (!rawValue || rawValue.startsWith('//') || /^(?:[a-z][a-z0-9+.-]*:)/i.test(rawValue)) continue;
+
+      let target;
+      try {
+        target = new URL(rawValue, sourceUrl);
+      } catch {
+        missingReferences.push(`${relativeFile}: referencia inválida "${rawValue}"`);
+        continue;
+      }
+      if (target.origin !== SITE) continue;
+
+      checkedLocalReferences++;
+      const candidates = htmlCandidates(target.pathname);
+      let targetFile = null;
+      for (const candidate of candidates) {
+        try {
+          await access(candidate);
+          targetFile = candidate;
+          break;
+        } catch {}
+      }
+
+      if (!targetFile) {
+        missingReferences.push(`${relativeFile}: destino inexistente "${rawValue}"`);
+        continue;
+      }
+
+      if (target.hash && targetFile.endsWith('.html')) {
+        const fragment = decodeURIComponent(target.hash.slice(1));
+        if (fragment && !pageIds.get(targetFile)?.has(fragment)) {
+          missingReferences.push(`${relativeFile}: ancla #${fragment} no encontrada en ${path.relative(DIST, targetFile)}`);
+        }
+      }
+    }
+  }
+
+  if (missingReferences.length) {
+    throw new Error(`Se encontraron ${missingReferences.length} referencias locales rotas:\\n${missingReferences.slice(0, 30).join('\\n')}`);
+  }
+
+  console.log(`SEO validation passed: ${sitemapUrls.length} sitemap(s), ${allPageUrls.length} unique page URL(s), taxonomy exclusions, robots.txt and ${requiredRedirects.length} redirects and ${checkedLocalReferences} local references across ${htmlFiles.length} HTML pages verified.`);
 } catch (error) {
   fail(error instanceof Error ? error.message : String(error));
 }
