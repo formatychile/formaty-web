@@ -132,12 +132,16 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
       <div class="location">
         <div class="location-heading">
           <p class="eyebrow">Dónde estamos</p>
-          <h3>Estamos en Valparaíso.</h3>
-          <p>Péndola 30, Valparaíso, Chile.</p>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Formaty%20Valpara%C3%ADso&query_place_id=ChIJR4XLbdrhiZYRhw7SQl-pqsU" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+          <h3>Cobertura de atención.</h3>
+          <p>Servicio a domicilio en Valparaíso, Viña del Mar y Santiago, previa coordinación.</p>
+          <p class="coverage-note">Coordinamos cada visita según la ubicación, disponibilidad y tipo de servicio que necesites.</p>
         </div>
-        <div class="map-frame">
-          <iframe src="https://www.google.com/maps?q=Formaty%2C%20P%C3%A9ndola%2030%2C%20Valpara%C3%ADso%2C%20Chile&output=embed" title="Ubicación de Formaty en Péndola 30, Valparaíso" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="coverage-panel" aria-label="Zonas de atención de Formaty">
+          <span class="coverage-panel-label">ZONAS DE ATENCIÓN</span>
+          <strong>Valparaíso</strong>
+          <strong>Viña del Mar</strong>
+          <strong>Santiago</strong>
+          <span class="coverage-panel-caption">Atención a domicilio con coordinación previa.</span>
         </div>
       </div>
     </section>
@@ -146,7 +150,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 
     <footer>
       <a class="brand footer-brand" href="/"><img class="brand-logo" src="/formaty-logo.png" alt="Formaty" /><small>Tecnología, servicios y formateos de PC</small></a>
-      <div class="footer-provider"><strong>Formaty · Benjamín Prado Ahumada</strong><span>RUT 18.412.138-7 · Péndola 30, Valparaíso, Chile</span></div>
+      <div class="footer-provider"><strong>Formaty · Servicio técnico</strong><span>Atención a domicilio en Valparaíso, Viña del Mar y Santiago.</span></div>
       <div class="footer-legal"><a href="/policies/privacy-policy">Privacidad</a><a href="/policies/terms-of-service">Términos del servicio</a><a href="/policies/refund-policy">Cambios y reembolsos</a></div>
       <small>© {new Date().getFullYear()} Formaty. Todos los derechos reservados.</small>
       <a href="#inicio" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Volver arriba ↑</a>
