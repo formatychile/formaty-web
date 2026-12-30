@@ -1,0 +1,51 @@
+# Inventario de migración SEO: Shopify → Astro
+
+Última revisión: 30 de diciembre de 2026  
+Repositorio: `formatychile/formaty-web`  
+Dominio canónico previsto: `https://formaty.cl`
+
+## URLs antiguas confirmadas
+
+Estas rutas fueron identificadas en el inventario de la migración. Se incluyen variantes con y sin barra final porque pueden aparecer en enlaces históricos.
+
+| URL antigua de Shopify | Destino en Astro | Estado |
+|---|---|---|
+| `/pages/quienes-somos` | `/#nosotros` | Redirección 301 preparada |
+| `/pages/agenda` | `/#contacto` | Redirección 301 preparada; revisar si se debe recuperar el flujo de agenda |
+| `/collections/todos-los-servicios-en-un-solo-lugar` | `/#servicios` | Redirección 301 preparada |
+
+Las mismas reglas están definidas para las variantes terminadas en `/`.
+
+## Antecedentes que requieren revisión antes de publicar
+
+- La antigua agenda utilizaba el enlace de Calendly `https://calendly.com/formaty/formateo`. Confirmar que siga vigente y decidir si la URL antigua de agenda debe llevar directamente a Calendly o a la sección de contacto del nuevo sitio.
+- La colección de servicios se encontraba en Shopify bajo el identificador `todos-los-servicios-en-un-solo-lugar`; el nuevo sitio presenta los servicios en la sección `/#servicios` y en páginas individuales.
+- No se agregan rutas como `/pages/trabajos-anteriores` ni `/pages/agenda-tu-servicio` porque no están confirmadas en el inventario disponible.
+
+## Rutas actuales de Astro observadas en el repositorio
+
+- `/` — página principal.
+- `/servicios/formateo-instalacion/`
+- `/servicios/limpieza-mantenimiento/`
+- `/servicios/diagnostico-optimizacion/`
+- `/servicios/actualizacion-componentes/`
+- `/servicios/clases-computacion-basica/`
+- `/blog/` y artículos publicados bajo `/blog/{slug}/`.
+- `/policies/privacy-policy`
+- `/policies/terms-of-service`
+- `/policies/refund-policy`
+
+## Criterios para completar el inventario
+
+1. No inventar rutas antiguas por analogía con los nombres de las secciones nuevas.
+2. Recuperar las URLs históricas desde el sitemap de Shopify, exportación de contenido, Search Console o analítica antes de añadir más redirecciones.
+3. Para cada URL, elegir una página equivalente con contenido e intención similares. Evitar redirigir masivamente a la portada.
+4. Mantener las redirecciones 301 durante al menos un año después de la migración y revisar enlaces externos que sigan apuntando a Shopify.
+5. No retirar Shopify ni cambiar DNS hasta verificar el despliegue, las redirecciones y la indexación del nuevo sitio.
+
+## Automatización
+
+El archivo `public/_redirects` contiene las reglas de Cloudflare Pages.  
+El script `scripts/validate-seo-output.mjs` comprueba que las seis reglas confirmadas estén presentes en la salida de compilación.
+
+La validación del repositorio no demuestra que las redirecciones estén activas en producción: eso requiere un despliegue y una prueba HTTP posterior.
