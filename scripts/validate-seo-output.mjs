@@ -1,6 +1,5 @@
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const DIST = path.resolve('dist');
 const SITE = 'https://formaty.cl';
