@@ -4,7 +4,7 @@ import { getBlogEntries } from '../../../lib/blog';
 import { tags } from '../../../data/blog/taxonomy';
 export async function getStaticPaths() {
   const entries = await getBlogEntries();
-  return tags.flatMap((tag) => { const matchingEntries = entries.filter((entry) => entry.data.tags.includes(tag)); return matchingEntries.length ? [{ params: { tag }, props: { tag, entries: matchingEntries } }] : []; });
+  return tags.map((tag) => { const matchingEntries = entries.filter((entry) => entry.data.tags.includes(tag)); return { params: { tag }, props: { tag, entries: matchingEntries } }; });
 }
 const { tag, entries } = Astro.props;
 const title = tag.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
