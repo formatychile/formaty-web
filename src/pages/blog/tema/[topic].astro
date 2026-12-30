@@ -4,7 +4,7 @@ import { getBlogEntries } from '../../../lib/blog';
 import { topics } from '../../../data/blog/taxonomy';
 export async function getStaticPaths() {
   const entries = await getBlogEntries();
-  return topics.flatMap((item) => { const matchingEntries = entries.filter((entry) => entry.data.topics.includes(item.id)); return matchingEntries.length ? [{ params: { topic: item.id }, props: { item, entries: matchingEntries } }] : []; });
+  return topics.map((item) => { const matchingEntries = entries.filter((entry) => entry.data.topics.includes(item.id)); return { params: { topic: item.id }, props: { item, entries: matchingEntries } }; });
 }
 const { item, entries } = Astro.props;
 ---
