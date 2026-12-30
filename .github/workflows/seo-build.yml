@@ -47,10 +47,13 @@ jobs:
                 severity: item.severity,
                 direct: item.isDirect,
                 range: item.range,
+                via: item.via,
+                nodes: item.nodes,
                 fixAvailable: item.fixAvailable
               }));
             }
           '
+          npm ls astro @astrojs/sitemap css-select css-what domutils svgo zod sharp --all || true
 
       - name: Build and validate SEO output
         run: npm run build
