@@ -118,6 +118,20 @@ La validación automatizada comprueba el contenido generado, pero no sustituye l
 
 El inventario se está ampliando con informes de Search Console compartidos por el usuario. Todavía no se dispone del sitemap histórico completo ni de un inventario exhaustivo de URLs de Shopify. Las decisiones de conservación y retirada se tomarán a partir de la evidencia disponible, sin reconstruir la tienda antigua por completo.
 
+## Auditoría directa de Shopify (31 de diciembre de 2026)
+
+Consulta de solo lectura a la tienda conectada Formaty (`formaty.cl`). No se modificó ni eliminó contenido.
+
+- Plan de Shopify reportado: Pause and Build. Moneda CLP; país Chile; zona horaria America/Santiago.
+- Catálogo: 5 productos, todos con estado ACTIVE y totalInventory 0. En conjunto contienen 40 variantes. Esto describe el estado administrativo consultado; no confirma disponibilidad de venta ni actividad comercial.
+- Los cuatro productos históricos identificados en Search Console siguen presentes en Shopify. También existe un producto adicional: «Diagnóstico y optimización PC y Notebook completa - Online o domicilio», con tres variantes y handle `💻✅-diagnostico-y-optimizacion-pc-y-notebook-completa`. Su URL y equivalencia en Astro requieren evaluación antes de decidir conservarla o retirarla.
+- Páginas Shopify publicadas: «¿Quiénes somos?» (`/pages/quienes-somos`) y «Agenda tu servicio» (`/pages/agenda`).
+- Colecciones: una, «Todos los servicios en un solo lugar» (`/collections/todos-los-servicios-en-un-solo-lugar`).
+- Temas: 14 registrados; uno tiene rol `MAIN`. El tema principal aparece con el nombre «Copia de Copia de Formaty — Rediseño 2026 — UXU…». Hay varios temas de respaldo y rediseño no publicados. No se ha borrado, editado ni publicado ningún tema.
+- La tienda conectada conserva el dominio principal `https://formaty.cl` y el dominio Shopify `nbhexf-wy.myshopify.com`.
+
+Este inventario directo confirma que los cuatro productos históricos siguen activos en Shopify y revela un quinto producto que no figuraba en los informes SEO compartidos. Antes de retirar Shopify, se debe decidir si el producto adicional tiene equivalente útil en Astro y revisar el contenido de páginas y políticas. No se harán eliminaciones masivas por defecto.
+
 ## Revisión legal futura: protección de datos
 
 La política de privacidad actualmente referencia la Ley N.º 19.628. La Ley N.º 21.855, publicada el 23 de noviembre de 2026, modificó la entrada en vigencia de la Ley N.º 21.719 al **15 de octubre de 2027**. Programar una revisión de la política de privacidad y de los procesos de tratamiento de datos antes de esa fecha; no reemplazar la referencia normativa antes de que corresponda. Fuente oficial: Biblioteca del Congreso Nacional, Ley N.º 21.855: https://www.bcn.cl/leychile/navegar?idNorma=1230520.
