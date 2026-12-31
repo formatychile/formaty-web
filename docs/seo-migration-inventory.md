@@ -58,7 +58,8 @@ Las rutas de páginas y colección tienen reglas para las variantes con barra fi
 | `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 incorporada; CI pendiente |
 | `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 incorporada; CI pendiente |
 | `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 incorporada; CI pendiente |
-| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada; CI pendiente |\n| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada; CI pendiente |
+| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada; CI pendiente |
+| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada; CI pendiente |
 
 El inventario histórico de Search Console confirma cinco URLs únicas de producto/servicio; las variantes de producto no se deben tratar como páginas independientes. El quinto producto se verificó directamente en Shopify: ofrece diagnóstico y optimización remota y también menciona mantenimiento físico.
 
