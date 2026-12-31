@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Página no encontrada | Formaty';
+const description = 'La dirección que buscas no está disponible. Vuelve al inicio o revisa los servicios de Formaty.';
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical="https://formaty.cl/404.html"
+  noindex={true}
+>
+  <main class="not-found">
+    <a class="brand" href="/" aria-label="Formaty, inicio">Formaty<span>.</span></a>
+    <div class="content">
+      <p class="eyebrow">Error 404 · Página no encontrada</p>
+      <h1>Por aquí no hay nada.<br /><em>Volvamos al camino.</em></h1>
+      <p class="description">Puede que la dirección haya cambiado o que el contenido ya no esté disponible. Puedes volver al inicio o explorar nuestros servicios.</p>
+      <div class="actions">
+        <a class="primary" href="/">Volver al inicio ↗</a>
+        <a class="secondary" href="/#servicios">Ver servicios</a>
+        <a class="secondary" href="/blog/">Ir al blog</a>
+      </div>
+    </div>
+    <footer>
+      <span>Formaty · Soporte técnico</span>
+      <a href="https://wa.me/56937133370">¿Necesitas ayuda? Escríbenos ↗</a>
+    </footer>
+  </main>
+</BaseLayout>
+<style>
+  .not-found{min-height:100svh;display:flex;flex-direction:column;max-width:1120px;margin:0 auto;padding:34px 28px 24px;color:#17231d}
+  .brand{width:max-content;color:#17231d;font-size:1.55rem;font-weight:850;letter-spacing:-.07em;text-decoration:none}
+  .brand span{color:#4c9a52}
+  .content{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;padding:90px 0 110px}
+  .eyebrow{margin:0 0 22px;color:#4a9250;font-size:.73rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  h1{margin:0;font-size:clamp(2.8rem,7vw,5.8rem);line-height:.98;letter-spacing:-.075em}
+  h1 em{color:#53875c;font-style:normal}
+  .description{max-width:570px;margin:26px 0 0;color:#68766c;font-size:1.05rem;line-height:1.75}
+  .actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:34px}
+  .actions a,footer a{font-size:.9rem;font-weight:750;text-decoration:none}
+  .primary{padding:14px 20px;border-radius:999px;background:#183c29;color:#fff}
+  .secondary{color:#356b40}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid #dce4dc;color:#839087;font-size:.8rem}
+  footer a{color:#356b40}
+  @media(max-width:600px){.not-found{padding:24px 20px 20px}.content{padding:75px 0 85px}.actions{align-items:flex-start;flex-direction:column;gap:18px}}
+</style>
