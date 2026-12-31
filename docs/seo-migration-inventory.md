@@ -65,3 +65,14 @@ La política de privacidad actualmente referencia la Ley N.º 19.628. La Ley N.�
 - Las opiniones del carrusel ya no muestran puntuación agregada ni fechas relativas estáticas. Se conservan las citas individuales y sus enlaces al perfil de Formaty en Google Maps; antes de publicar conviene comprobar que cada cita siga correspondiendo a una reseña vigente.
 
 La validación automatizada comprueba el contenido generado, pero no sustituye la prueba HTTP de producción, la revisión editorial ni la comprobación manual de la información comercial.
+
+## Auditoría de dependencias externas (31 de diciembre de 2026)
+
+- Se reemplazó la imagen de la sección «Sobre Formaty» que apuntaba al CDN de Shopify por el recurso local `/images/servicios/actualizacion-componentes.webp`.
+- El validador de compilación ahora recorre HTML y CSS generados y falla si detecta referencias a `cdn.shopify.com`.
+- Se conserva el widget de Instagram de SociableKIT como integración externa independiente. Su funcionamiento depende de ese proveedor y debe probarse en el sitio publicado; no se ha sustituido ni eliminado.
+- La ejecución CI posterior al cambio terminó correctamente: instalación `npm ci`, auditoría de dependencias, barrera de vulnerabilidades y compilación/validación SEO.
+
+## Límite actual del inventario histórico
+
+El repositorio documenta tres URLs antiguas confirmadas de Shopify y sus variantes con barra final. No contiene un sitemap histórico completo, exportación de Shopify ni exportación de Search Console que permita ampliar ese inventario con seguridad. No se añadirán redirecciones por suposición. Para completar esa fase hace falta una fuente histórica de URLs; hasta entonces se mantienen las seis reglas confirmadas.
