@@ -152,6 +152,17 @@ La validación automatizada comprueba el contenido generado, pero no sustituye l
 
 El inventario se está ampliando con informes de Search Console compartidos por el usuario. Todavía no se dispone del sitemap histórico completo ni de un inventario exhaustivo de URLs de Shopify. Las decisiones de conservación y retirada se tomarán a partir de la evidencia disponible, sin reconstruir la tienda antigua por completo.
 
+## Auditoría legal y datos del proveedor (31 de diciembre de 2026)
+
+Se revisaron las páginas legales Astro y el marco chileno aplicable al comercio electrónico:
+- La página de términos identifica el nombre comercial Formaty, el WhatsApp y los servicios, pero todavía no muestra la identificación legal completa del proveedor.
+- El correo de contacto confirmado en Shopify es `formatychile@gmail.com`; el teléfono publicado es `+56 9 3713 3370`.
+- El artículo 7 del Decreto 6/2021 exige, para vendedores que ofrecen directamente en plataformas propias, identificación (nombre/razón social o nombre de fantasía), RUT/RUN, domicilio legal, correo/teléfono u otro contacto, medio de contacto y, si es persona jurídica, representante legal. Faltan confirmar el nombre o razón social, RUT y domicilio legal que corresponde publicar. No inventar ni inferir esos datos.
+- El sitio tiene política de privacidad, términos y política de cancelaciones/reembolsos. No tiene aún rutas propias para `/policies/shipping-policy` ni `/policies/contact-information`, identificadas en enlaces históricos de Shopify. Antes de crear sus equivalentes se debe definir el alcance real de la prestación (no asumir despacho de productos si el sitio migra a servicios técnicos).
+- La política de privacidad cita correctamente la Ley 19.628 como marco vigente al 31-12-2026. La Ley 21.719, modificada por Ley 21.855, entra en vigor el 15-10-2027; planificar revisión de la política y procesos de datos antes de esa fecha.
+
+**Bloqueo previo a asociar el dominio principal:** confirmar los datos legales del proveedor y resolver las dos rutas legales faltantes. No asociar `formaty.cl` ni cambiar DNS hasta cerrar estos puntos y completar la validación funcional.
+
 ## Estado de Cloudflare Pages (31 de diciembre de 2026)
 
 Comprobación de solo lectura del proyecto `formaty-web`:
