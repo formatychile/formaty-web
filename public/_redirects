@@ -14,6 +14,10 @@
 /products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301
 /products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301
 
+# Otras rutas de navegación y blog
+/collections/all /#servicios 301
+/blogs/servicios /blog/ 301
+
 # Variantes inglesas de páginas y servicios: consolidación en el contenido español equivalente
 /en / 301
 /en/ / 301
