@@ -54,3 +54,14 @@ La validación del repositorio no demuestra que las redirecciones estén activas
 ## Revisión legal futura: protección de datos
 
 La política de privacidad actualmente referencia la Ley N.º 19.628. La Ley N.º 21.855, publicada el 23 de noviembre de 2026, modificó la entrada en vigencia de la Ley N.º 21.719 al **15 de octubre de 2027**. Programar una revisión de la política de privacidad y de los procesos de tratamiento de datos antes de esa fecha; no reemplazar la referencia normativa antes de que corresponda. Fuente oficial: Biblioteca del Congreso Nacional, Ley N.º 21.855: https://www.bcn.cl/leychile/navegar?idNorma=1230520.
+
+## Estado técnico de validación (31 de diciembre de 2026)
+
+- Se incorporó una página personalizada `/404.html`, marcada `noindex,follow` y excluida del sitemap.
+- El validador de compilación comprueba que cada página generada tenga un único canonical del mismo origen y correspondiente a su ruta; también exige `noindex,follow` en la página 404 y en las páginas de taxonomía.
+- Se comprueban enlaces y recursos locales, destinos HTML y anclas. La última ejecución verificó 890 referencias locales en 94 páginas HTML.
+- Se incorporó `package-lock.json` (lockfile v3) y CI instala dependencias con `npm ci` para mantener versiones reproducibles.
+- La auditoría de dependencias registró cero vulnerabilidades y la barrera de CI bloquea alertas críticas o altas.
+- Las opiniones del carrusel ya no muestran puntuación agregada ni fechas relativas estáticas. Se conservan las citas individuales y sus enlaces al perfil de Formaty en Google Maps; antes de publicar conviene comprobar que cada cita siga correspondiendo a una reseña vigente.
+
+La validación automatizada comprueba el contenido generado, pero no sustituye la prueba HTTP de producción, la revisión editorial ni la comprobación manual de la información comercial.
