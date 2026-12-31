@@ -55,5 +55,20 @@ jobs:
           '
           npm ls astro @astrojs/sitemap css-select css-what domutils svgo zod sharp --all || true
 
+      - name: Block critical and high dependency vulnerabilities
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const audit = JSON.parse(readFileSync("npm-audit.json", "utf8"));
+            const counts = audit.metadata?.vulnerabilities ?? {};
+            const high = counts.high ?? 0;
+            const critical = counts.critical ?? 0;
+            if (high > 0 || critical > 0) {
+              console.error(`Security gate failed: ${critical} critical and ${high} high vulnerabilities.`);
+              process.exit(1);
+            }
+            console.log("Security gate passed: no critical or high dependency vulnerabilities.");
+          '
+
       - name: Build and validate SEO output
         run: npm run build
