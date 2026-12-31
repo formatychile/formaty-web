@@ -123,6 +123,27 @@ try {
   }
 
   const htmlFiles = await listHtml(DIST);
+  async function listWebAssets(directory) {
+    const items = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const item of items) {
+      const fullPath = path.join(directory, item.name);
+      if (item.isDirectory()) files.push(...await listWebAssets(fullPath));
+      else if (item.isFile() && /\\.(?:html|css)$/i.test(item.name)) files.push(fullPath);
+    }
+    return files;
+  }
+  const webAssets = await listWebAssets(DIST);
+  const shopifyCdnReferences = [];
+  for (const file of webAssets) {
+    const content = await readFile(file, 'utf8');
+    if (/cdn\\.shopify\\.com/i.test(content)) {
+      shopifyCdnReferences.push(path.relative(DIST, file).split(path.sep).join('/'));
+    }
+  }
+  if (shopifyCdnReferences.length) {
+    throw new Error(`Se encontraron dependencias del CDN de Shopify en la salida: ${shopifyCdnReferences.join(', ')}`);
+  }
   const pageIds = new Map();
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
