@@ -76,10 +76,10 @@ El inventario histórico de Search Console confirma cinco URLs únicas de produc
 
 | URL antigua | Destino / decisión | Estado |
 |---|---|---|
-| `/policies/contact-information` | Revisar equivalencia con la sección de contacto | Pendiente |
+| `/policies/contact-information` | `/#contacto` | 301 preparada: la antigua ficha contenía datos de contacto desactualizados; se consolida en el contacto vigente del sitio nuevo |
 | `/policies/privacy-policy` | `/policies/privacy-policy` | Ruta equivalente existente; comprobar contenido y canonical |
 | `/policies/refund-policy` | `/policies/refund-policy` | Ruta equivalente existente; comprobar contenido y canonical |
-| `/policies/shipping-policy` | Revisar si corresponde una página de cobertura y atención a domicilio | Pendiente |
+| `/policies/shipping-policy` | `/policies/terms-of-service` | 301 preparada: el contenido antiguo trataba traslados y entregas; se incorporó una sección actualizada sobre traslado de equipos y entrega de componentes en los términos del servicio |
 
 No se deben crear políticas nuevas automáticamente ni redirigir políticas distintas entre sí. Revisar el contenido antiguo antes de decidir si se conserva, adapta o retira.
 
@@ -119,9 +119,9 @@ Estos datos sirven para priorizar la revisión, pero no prueban por sí solos qu
 
 ## Redirecciones actualmente definidas
 
-El archivo `public/_redirects` contiene 24 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console. La página obsoleta de Soundcore Motion+ se deja sin regla de redirección para que responda con el 404 real de Cloudflare Pages. Se excluyen deliberadamente el carrito y las políticas que requieren revisión.
+El archivo `public/_redirects` contiene 28 reglas para páginas, colecciones, blog, cinco productos de servicio, equivalentes ingleses y las dos políticas históricas de contacto y envío. La página obsoleta de Soundcore Motion+ se deja sin regla de redirección para que responda con el 404 real de Cloudflare Pages. Se excluyen deliberadamente el carrito y las políticas que requieren revisión.
 
-El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación.
+El script `scripts/validate-seo-output.mjs` exige la presencia de las 28 reglas de migración en la salida de compilación.
 
 ## Antecedentes que requieren revisión antes de publicar
 
@@ -158,7 +158,7 @@ Se revisaron las páginas legales Astro y el marco chileno aplicable al comercio
 - La identificación del proveedor ya fue confirmada por el titular e incorporada en las páginas de términos, privacidad y cancelaciones/reembolsos. Los campos identificatorios no se duplican en este inventario.
 - El correo de contacto es `formatychile@gmail.com`; el teléfono publicado es `+56 9 3713 3370`.
 - El artículo 7 del Decreto 6/2021 exige información de identificación y contacto del proveedor en plataformas propias, incluidos nombre/razón social o nombre de fantasía, RUT/RUN, domicilio legal y medios de contacto; si se trata de una persona jurídica, también su representante legal. La información fue incorporada en las tres páginas legales, pero su adecuación jurídica y la conveniencia de publicar un domicilio residencial deben revisarse antes del cambio de dominio.
-- El sitio mantiene páginas de privacidad, términos y cancelaciones/reembolsos. Siguen pendientes las rutas equivalentes a `/policies/shipping-policy` y `/policies/contact-information`; no se agregaron enlaces muertos al footer. La política de despacho debe describir fielmente que el modelo actual es coordinación de servicios técnicos y visitas a domicilio, sin dar por hecho que se despachan productos.
+- El sitio mantiene páginas de privacidad, términos y cancelaciones/reembolsos. Se resolvieron las dos rutas históricas: `/policies/contact-information` redirige al contacto vigente y `/policies/shipping-policy` a los términos del servicio, donde se añadió una sección sobre traslado de equipos y entrega de componentes. No se añadió una política de despacho de productos que no refleje la operación actual.
 - La política de privacidad cita la Ley 19.628 como marco vigente al 31-12-2026. La Ley 21.719, modificada por Ley 21.855, entra en vigor el 15-10-2027; planificar revisión de la política y procesos de datos antes de esa fecha.
 - Las tres páginas legales fueron compiladas por CI y publicadas en el despliegue Pages `https://f78ffd11.formaty-web.pages.dev`. El estado del despliegue figura como `success`. La verificación HTTP externa del preview no pudo completarse desde la herramienta de navegación, por lo que no se declara comprobación manual de contenido servido.
 
@@ -194,3 +194,17 @@ Este inventario directo confirma que los cuatro productos históricos siguen act
 ## Revisión legal futura: protección de datos
 
 La política de privacidad actualmente referencia la Ley N.º 19.628. La Ley N.º 21.855, publicada el 23 de noviembre de 2026, modificó la entrada en vigencia de la Ley N.º 21.719 al **15 de octubre de 2027**. Programar una revisión de la política de privacidad y de los procesos de tratamiento de datos antes de esa fecha; no reemplazar la referencia normativa antes de que corresponda. Fuente oficial: Biblioteca del Congreso Nacional, Ley N.º 21.855: https://www.bcn.cl/leychile/navegar?idNorma=1230520.
+
+
+## Auditoría DNS previa a la migración (31 de diciembre de 2026)
+
+Consulta de solo lectura a Cloudflare:
+- La zona `formaty.cl` ya está activa en Cloudflare (zona completa); no se requiere cambiar nameservers.
+- Nameservers activos: `elinore.ns.cloudflare.com` y `louis.ns.cloudflare.com`.
+- El registro A del dominio raíz apunta actualmente a Shopify (`23.227.38.65`), sin proxy de Cloudflare.
+- El CNAME de `www` apunta actualmente a `78fe3d-18.myshopify.com`, sin proxy.
+- El correo está configurado con Zoho: tres registros MX (`mx.zoho.com`, `mx2.zoho.com`, `mx3.zoho.com`), SPF `include:zohomail.com` y DKIM `zmail._domainkey`.
+- Se conserva un TXT de verificación de Google Search Console y un CNAME de verificación Zoho.
+- El proyecto Pages `formaty-web` todavía no tiene dominios personalizados asociados. No se han modificado registros DNS ni se ha asociado `formaty.cl` al proyecto.
+
+**Condición de corte:** al asociar el dominio y cambiar los registros web, conservar íntegros los MX, SPF, DKIM, verificación de Google y verificación Zoho. Solo deben cambiar los registros web del apex y `www`; no modificar nameservers ni registros de correo.
