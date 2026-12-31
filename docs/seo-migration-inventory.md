@@ -28,6 +28,15 @@ Páginas con mayor rendimiento histórico:
 
 La URL HTTP de la portada también registra 5 clics y 621 impresiones; se debe consolidar en HTTPS. Hay variantes inglesas con impresiones y sin clics relevantes, que se redirigen al equivalente español cuando el contenido coincide.
 
+### Intención de búsqueda de la página de limpieza
+
+Consulta de Search Console filtrada por la antigua URL de limpieza, del 1 de septiembre de 2025 al 28 de diciembre de 2026:
+- Totales de la URL: 132 clics y 6.710 impresiones.
+- Google mostró 91 consultas visibles. Esas filas solo cubren el 10,61 % de los clics y el 34,75 % de las impresiones de la URL; la mayoría de las consultas y clics no se pueden atribuir a una frase concreta porque Search Console los oculta por privacidad/volumen.
+- Entre las consultas visibles con más impresiones aparecen «pasta termica para notebook» (354), «pasta termica notebook» (344), «cambio de pasta termica notebook» (315), «cambio pasta termica notebook» (259) y «limpieza y cambio de pasta termica pc» (97).
+
+Como respuesta a esa intención, se optimizó `src/pages/servicios/limpieza-mantenimiento.astro`: el título/H1 ahora menciona limpieza de PC y Notebook y cambio de pasta térmica; la descripción aclara que el cambio se realiza cuando corresponde; se añadieron preguntas sobre cuándo cambiarla y cómo se cotiza. No se inventó un precio: se explica que depende del modelo, desmontaje, materiales y alcance, y que se informa antes de intervenir.
+
 ### Decisiones de depuración
 - Se confirma la redirección de los cinco productos de servicios activos hacia sus páginas Astro equivalentes.
 - La ficha `/products/💻✅-diagnostico-y-optimizacion-pc-y-notebook-completa` ofrece diagnóstico y optimización remota, además de mantenimiento físico complementario. Se asigna a `/servicios/diagnostico-optimizacion/`.
