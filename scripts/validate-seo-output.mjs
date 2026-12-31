@@ -102,6 +102,8 @@ try {
     '/pages/quienes-somos/ /#nosotros 301',
     '/collections/todos-los-servicios-en-un-solo-lugar /#servicios 301',
     '/collections/todos-los-servicios-en-un-solo-lugar/ /#servicios 301',
+    '/collections/all /#servicios 301',
+    '/blogs/servicios /blog/ 301',
     '/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio /servicios/formateo-instalacion/ 301',
     '/products/actualizacion-de-componentes-para-computadoras-y-notebooks /servicios/actualizacion-componentes/ 301',
     '/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301',
