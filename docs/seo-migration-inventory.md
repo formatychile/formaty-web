@@ -22,7 +22,7 @@ Páginas con mayor rendimiento histórico:
 - Limpieza interna y cambio de pasta térmica: 132 clics, 6.710 impresiones, posición media 9,85.
 - Portada HTTPS: 67 clics, 1.836 impresiones, posición media 8,33.
 - Actualización de componentes: 40 clics, 1.389 impresiones, posición media 8,26.
-- Página antigua del parlante Soundcore Motion+: 18 clics, 570 impresiones, posición media 11,13.
+- Página antigua del parlante Soundcore Motion+: 18 clics, 570 impresiones, posición media 11,13. Se decidió retirarla definitivamente porque el producto ya no se ofrece.
 - Diagnóstico y formateo premium: 15 clics, 1.125 impresiones, posición media 12,97.
 - Colección general `/collections/all`: 9 clics, 474 impresiones.
 
@@ -40,7 +40,7 @@ Como respuesta a esa intención, se optimizó `src/pages/servicios/limpieza-mant
 ### Decisiones de depuración
 - Se confirma la redirección de los cinco productos de servicios activos hacia sus páginas Astro equivalentes.
 - La ficha `/products/💻✅-diagnostico-y-optimizacion-pc-y-notebook-completa` ofrece diagnóstico y optimización remota, además de mantenimiento físico complementario. Se asigna a `/servicios/diagnostico-optimizacion/`.
-- La página Soundcore era una ficha comercial de un parlante Anker Soundcore Motion+, no un servicio técnico. Ya no aparece entre las páginas Shopify publicadas y no existe un equivalente en el catálogo Astro. **No redirigirla a la portada ni a un servicio**: dejarla fuera de las reglas, para que responda 404 al retirar Shopify, salvo que se decida recuperar ese producto/contenido.
+- La página Soundcore era una ficha comercial de un parlante Anker Soundcore Motion+, no un servicio técnico. Ya no aparece entre las páginas Shopify publicadas, no existe un producto coincidente en el catálogo Shopify actual ni un equivalente en Astro. El titular confirmó que el producto está obsoleto y no volverá a ofrecerse. **Retirar definitivamente la URL con respuesta 410 Gone**, sin redirigirla a la portada ni a un servicio. Se cubren también las variantes con barra final y la ruta inglesa.
 - `/cart` y `/en/cart` no tienen equivalencia funcional en el sitio de servicios; no redirigirlas.
 - `/blogs/servicios` se consolida en `/blog/`; `/collections/all` en `/#servicios`.
 - Las variantes inglesas de los cinco productos se consolidan en sus páginas de servicio en español. `/en` y `/en/` se consolidan en la portada.
@@ -119,9 +119,9 @@ Estos datos sirven para priorizar la revisión, pero no prueban por sí solos qu
 
 ## Redirecciones actualmente definidas
 
-El archivo `public/_redirects` contiene 24 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console. Se excluyen deliberadamente las fichas comerciales sin equivalente (Soundcore), el carrito y las políticas que requieren revisión.
+El archivo `public/_redirects` contiene 28 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console, además de cuatro respuestas 410 para retirar la página obsoleta de Soundcore Motion+. Se excluyen deliberadamente el carrito y las políticas que requieren revisión.
 
-El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación. La ejecución de GitHub Actions del commit `c2227c0` terminó correctamente: 94 páginas HTML, 11 URLs en el sitemap, 890 referencias locales y las 24 reglas verificadas.
+El script `scripts/validate-seo-output.mjs` exige la presencia de las 28 reglas de migración en la salida de compilación, incluidas las cuatro respuestas 410.
 
 ## Antecedentes que requieren revisión antes de publicar
 
