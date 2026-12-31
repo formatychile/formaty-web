@@ -1,7 +1,28 @@
-# Redirecciones permanentes desde URLs confirmadas de Shopify
+# Redirecciones permanentes desde URLs históricas de Shopify confirmadas en Search Console
+# Páginas principales
 /pages/agenda /#contacto 301
 /pages/agenda/ /#contacto 301
 /pages/quienes-somos /#nosotros 301
 /pages/quienes-somos/ /#nosotros 301
 /collections/todos-los-servicios-en-un-solo-lugar /#servicios 301
 /collections/todos-los-servicios-en-un-solo-lugar/ /#servicios 301
+
+# Productos de servicios: equivalencia directa con las páginas Astro
+/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio /servicios/formateo-instalacion/ 301
+/products/actualizacion-de-componentes-para-computadoras-y-notebooks /servicios/actualizacion-componentes/ 301
+/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301
+/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301
+/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301
+
+# Variantes inglesas de páginas y servicios: consolidación en el contenido español equivalente
+/en / 301
+/en/ / 301
+/en/collections/all /#servicios 301
+/en/collections/todos-los-servicios-en-un-solo-lugar /#servicios 301
+/en/pages/quienes-somos /#nosotros 301
+/en/blogs/servicios /blog/ 301
+/en/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio /servicios/formateo-instalacion/ 301
+/en/products/actualizacion-de-componentes-para-computadoras-y-notebooks /servicios/actualizacion-componentes/ 301
+/en/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301
+/en/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301
+/en/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301
