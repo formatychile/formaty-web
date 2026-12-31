@@ -102,6 +102,22 @@ try {
     '/pages/quienes-somos/ /#nosotros 301',
     '/collections/todos-los-servicios-en-un-solo-lugar /#servicios 301',
     '/collections/todos-los-servicios-en-un-solo-lugar/ /#servicios 301',
+    '/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio /servicios/formateo-instalacion/ 301',
+    '/products/actualizacion-de-componentes-para-computadoras-y-notebooks /servicios/actualizacion-componentes/ 301',
+    '/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301',
+    '/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301',
+    '/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301',
+    '/en / 301',
+    '/en/ / 301',
+    '/en/collections/all /#servicios 301',
+    '/en/collections/todos-los-servicios-en-un-solo-lugar /#servicios 301',
+    '/en/pages/quienes-somos /#nosotros 301',
+    '/en/blogs/servicios /blog/ 301',
+    '/en/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio /servicios/formateo-instalacion/ 301',
+    '/en/products/actualizacion-de-componentes-para-computadoras-y-notebooks /servicios/actualizacion-componentes/ 301',
+    '/en/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301',
+    '/en/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301',
+    '/en/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301',
   ];
   for (const rule of requiredRedirects) {
     if (!redirectRules.has(rule)) {
