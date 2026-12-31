@@ -40,7 +40,7 @@ Como respuesta a esa intención, se optimizó `src/pages/servicios/limpieza-mant
 ### Decisiones de depuración
 - Se confirma la redirección de los cinco productos de servicios activos hacia sus páginas Astro equivalentes.
 - La ficha `/products/💻✅-diagnostico-y-optimizacion-pc-y-notebook-completa` ofrece diagnóstico y optimización remota, además de mantenimiento físico complementario. Se asigna a `/servicios/diagnostico-optimizacion/`.
-- La página Soundcore era una ficha comercial de un parlante Anker Soundcore Motion+, no un servicio técnico. Ya no aparece entre las páginas Shopify publicadas, no existe un producto coincidente en el catálogo Shopify actual ni un equivalente en Astro. El titular confirmó que el producto está obsoleto y no volverá a ofrecerse. **Retirar definitivamente la URL con respuesta 410 Gone**, sin redirigirla a la portada ni a un servicio. Se cubren también las variantes con barra final y la ruta inglesa.
+- La página Soundcore era una ficha comercial de un parlante Anker Soundcore Motion+, no un servicio técnico. Ya no aparece entre las páginas Shopify publicadas, no existe un producto coincidente en el catálogo Shopify actual ni un equivalente en Astro. El titular confirmó que el producto está obsoleto y no volverá a ofrecerse. **Retirar definitivamente la URL sin redirección**, sin redirigirla a la portada ni a un servicio. Cloudflare Pages no admite el código 410 en `_redirects`; al no existir la ruta, se servirá la página 404 personalizada. Se cubren conceptualmente las variantes con barra final y la ruta inglesa mediante el 404 general.
 - `/cart` y `/en/cart` no tienen equivalencia funcional en el sitio de servicios; no redirigirlas.
 - `/blogs/servicios` se consolida en `/blog/`; `/collections/all` en `/#servicios`.
 - Las variantes inglesas de los cinco productos se consolidan en sus páginas de servicio en español. `/en` y `/en/` se consolidan en la portada.
@@ -119,9 +119,9 @@ Estos datos sirven para priorizar la revisión, pero no prueban por sí solos qu
 
 ## Redirecciones actualmente definidas
 
-El archivo `public/_redirects` contiene 28 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console, además de cuatro respuestas 410 para retirar la página obsoleta de Soundcore Motion+. Se excluyen deliberadamente el carrito y las políticas que requieren revisión.
+El archivo `public/_redirects` contiene 24 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console. La página obsoleta de Soundcore Motion+ se deja sin regla de redirección para que responda con el 404 real de Cloudflare Pages. Se excluyen deliberadamente el carrito y las políticas que requieren revisión.
 
-El script `scripts/validate-seo-output.mjs` exige la presencia de las 28 reglas de migración en la salida de compilación, incluidas las cuatro respuestas 410.
+El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación.
 
 ## Antecedentes que requieren revisión antes de publicar
 
