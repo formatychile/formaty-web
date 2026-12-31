@@ -15,10 +15,10 @@
 /products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301
 
 # Contenido comercial retirado: el producto ya no se ofrece; responder 410 Gone
-/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion 410
-/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ 410
-/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion 410
-/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ 410
+/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion / 410
+/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ / 410
+/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion / 410
+/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ / 410
 
 # Otras rutas de navegación y blog
 /collections/all /#servicios 301
