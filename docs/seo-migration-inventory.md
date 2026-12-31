@@ -14,6 +14,30 @@ La migración no busca reproducir íntegramente la antigua tienda Shopify. Se re
 - Mantener las políticas legales/comerciales que sigan siendo necesarias, adaptadas a la operación actual; retirar las que ya no correspondan solo después de revisar su contenido.
 - No retirar Shopify ni cambiar DNS hasta verificar el despliegue, las redirecciones y la indexación del nuevo sitio.
 
+## Auditoría histórica de Search Console (1 de septiembre de 2025 al 28 de diciembre de 2026)
+
+Consulta directa a la propiedad de dominio `sc-domain:formaty.cl`. Search Console devolvió las 33 URLs de página del período, sin paginación pendiente: 293 clics y 12.644 impresiones en total. La fecha de datos consolidados más reciente fue el 29 de diciembre de 2026.
+
+Páginas con mayor rendimiento histórico:
+- Limpieza interna y cambio de pasta térmica: 132 clics, 6.710 impresiones, posición media 9,85.
+- Portada HTTPS: 67 clics, 1.836 impresiones, posición media 8,33.
+- Actualización de componentes: 40 clics, 1.389 impresiones, posición media 8,26.
+- Página antigua del parlante Soundcore Motion+: 18 clics, 570 impresiones, posición media 11,13.
+- Diagnóstico y formateo premium: 15 clics, 1.125 impresiones, posición media 12,97.
+- Colección general `/collections/all`: 9 clics, 474 impresiones.
+
+La URL HTTP de la portada también registra 5 clics y 621 impresiones; se debe consolidar en HTTPS. Hay variantes inglesas con impresiones y sin clics relevantes, que se redirigen al equivalente español cuando el contenido coincide.
+
+### Decisiones de depuración
+- Se confirma la redirección de los cinco productos de servicios activos hacia sus páginas Astro equivalentes.
+- La ficha `/products/💻✅-diagnostico-y-optimizacion-pc-y-notebook-completa` ofrece diagnóstico y optimización remota, además de mantenimiento físico complementario. Se asigna a `/servicios/diagnostico-optimizacion/`.
+- La página Soundcore era una ficha comercial de un parlante Anker Soundcore Motion+, no un servicio técnico. Ya no aparece entre las páginas Shopify publicadas y no existe un equivalente en el catálogo Astro. **No redirigirla a la portada ni a un servicio**: dejarla fuera de las reglas, para que responda 404 al retirar Shopify, salvo que se decida recuperar ese producto/contenido.
+- `/cart` y `/en/cart` no tienen equivalencia funcional en el sitio de servicios; no redirigirlas.
+- `/blogs/servicios` se consolida en `/blog/`; `/collections/all` en `/#servicios`.
+- Las variantes inglesas de los cinco productos se consolidan en sus páginas de servicio en español. `/en` y `/en/` se consolidan en la portada.
+
+Search Console no muestra ningún sitemap enviado para esta propiedad. No se ha enviado uno todavía: el sitemap de Astro se debe registrar después de publicar y comprobar el nuevo sitio en el dominio canónico.
+
 ## URLs antiguas confirmadas
 
 ### Páginas y colección
@@ -34,9 +58,9 @@ Las tres primeras rutas también tienen reglas para sus variantes terminadas en 
 | `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 propuesta; pendiente de incorporar y validar |
 | `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 propuesta; pendiente de incorporar y validar |
 | `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 propuesta; pendiente de incorporar y validar |
-| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 propuesta; pendiente de incorporar y validar |
+| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada; CI pendiente |\n| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada; CI pendiente |
 
-Los informes compartidos muestran 37 elementos de fichas de comerciantes asociados a estas cuatro URLs únicas. Las variantes de producto no se deben tratar como páginas independientes.
+El inventario histórico de Search Console confirma cinco URLs únicas de producto/servicio; las variantes de producto no se deben tratar como páginas independientes. El quinto producto se verificó directamente en Shopify: ofrece diagnóstico y optimización remota y también menciona mantenimiento físico.
 
 ### Políticas Shopify detectadas en enlaces internos
 
@@ -85,9 +109,9 @@ Estos datos sirven para priorizar la revisión, pero no prueban por sí solos qu
 
 ## Redirecciones actualmente definidas
 
-El archivo `public/_redirects` contiene seis reglas para las tres URLs antiguas confirmadas de páginas y colección, con y sin barra final. Las cuatro redirecciones de productos propuestas en este inventario todavía no se han incorporado.
+El archivo `public/_redirects` contiene 24 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console. Se excluyen deliberadamente las fichas comerciales sin equivalente (Soundcore), el carrito y las políticas que requieren revisión.
 
-El script `scripts/validate-seo-output.mjs` comprueba que las seis reglas actuales estén presentes en la salida de compilación. Debe actualizarse cuando se aprueben nuevas reglas.
+El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación.
 
 ## Antecedentes que requieren revisión antes de publicar
 
