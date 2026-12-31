@@ -186,6 +186,29 @@ try {
     return candidates.filter((candidate) => candidate === DIST || candidate.startsWith(DIST + path.sep));
   }
 
+  // Verifica que cada destino de redirección exista y que sus fragmentos apunten a IDs reales.
+  for (const rule of requiredRedirects) {
+    const [, destination] = rule.split(/\\s+/);
+    const targetUrl = new URL(destination, SITE);
+    let targetFile = null;
+    for (const candidate of htmlCandidates(targetUrl.pathname)) {
+      try {
+        await access(candidate);
+        targetFile = candidate;
+        break;
+      } catch {}
+    }
+    if (!targetFile) {
+      throw new Error(`El destino de redirección no existe: ${destination}`);
+    }
+    if (targetUrl.hash) {
+      const fragment = decodeURIComponent(targetUrl.hash.slice(1));
+      if (fragment && !pageIds.get(targetFile)?.has(fragment)) {
+        throw new Error(`El destino de redirección apunta a un ancla inexistente: ${destination}`);
+      }
+    }
+  }
+
   const canonicalErrors = [];
   for (const file of htmlFiles) {
     const relativeFile = path.relative(DIST, file).split(path.sep).join('/');
