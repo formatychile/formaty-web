@@ -143,6 +143,18 @@ La validación automatizada comprueba el contenido generado, pero no sustituye l
 
 El inventario se está ampliando con informes de Search Console compartidos por el usuario. Todavía no se dispone del sitemap histórico completo ni de un inventario exhaustivo de URLs de Shopify. Las decisiones de conservación y retirada se tomarán a partir de la evidencia disponible, sin reconstruir la tienda antigua por completo.
 
+## Estado de Cloudflare Pages (31 de diciembre de 2026)
+
+Comprobación de solo lectura del proyecto `formaty-web`:
+- Repositorio conectado: `formatychile/formaty-web`, rama de producción `main`.
+- Comando de compilación: `npm run build`; directorio de salida: `dist`.
+- Último despliegue de producción de Pages: exitoso, desde el commit `898c3e14`.
+- URL del despliegue: `https://84deb542.formaty-web.pages.dev`; alias del proyecto: `https://formaty-web.pages.dev`.
+- Dominios personalizados asociados al proyecto: ninguno. `formaty.cl` todavía no está asociado a Pages.
+- No se modificaron dominios, registros DNS ni la configuración de Shopify. La URL `pages.dev` permite revisar el nuevo sitio sin cambiar el dominio principal.
+
+La asociación del dominio personalizado y cualquier cambio DNS quedan pendientes de autorización explícita y de completar las pruebas del sitio.
+
 ## Auditoría directa de Shopify (31 de diciembre de 2026)
 
 Consulta de solo lectura a la tienda conectada Formaty (`formaty.cl`). No se modificó ni eliminó contenido.
