@@ -155,21 +155,23 @@ El inventario se está ampliando con informes de Search Console compartidos por 
 ## Auditoría legal y datos del proveedor (31 de diciembre de 2026)
 
 Se revisaron las páginas legales Astro y el marco chileno aplicable al comercio electrónico:
-- La página de términos identifica el nombre comercial Formaty, el WhatsApp y los servicios, pero todavía no muestra la identificación legal completa del proveedor.
-- El correo de contacto confirmado en Shopify es `formatychile@gmail.com`; el teléfono publicado es `+56 9 3713 3370`.
-- El artículo 7 del Decreto 6/2021 exige, para vendedores que ofrecen directamente en plataformas propias, identificación (nombre/razón social o nombre de fantasía), RUT/RUN, domicilio legal, correo/teléfono u otro contacto, medio de contacto y, si es persona jurídica, representante legal. Faltan confirmar el nombre o razón social, RUT y domicilio legal que corresponde publicar. No inventar ni inferir esos datos.
-- El sitio tiene política de privacidad, términos y política de cancelaciones/reembolsos. No tiene aún rutas propias para `/policies/shipping-policy` ni `/policies/contact-information`, identificadas en enlaces históricos de Shopify. Antes de crear sus equivalentes se debe definir el alcance real de la prestación (no asumir despacho de productos si el sitio migra a servicios técnicos).
-- La política de privacidad cita correctamente la Ley 19.628 como marco vigente al 31-12-2026. La Ley 21.719, modificada por Ley 21.855, entra en vigor el 15-10-2027; planificar revisión de la política y procesos de datos antes de esa fecha.
+- La identificación del proveedor ya fue confirmada por el titular e incorporada en las páginas de términos, privacidad y cancelaciones/reembolsos. Los campos identificatorios no se duplican en este inventario.
+- El correo de contacto es `formatychile@gmail.com`; el teléfono publicado es `+56 9 3713 3370`.
+- El artículo 7 del Decreto 6/2021 exige información de identificación y contacto del proveedor en plataformas propias, incluidos nombre/razón social o nombre de fantasía, RUT/RUN, domicilio legal y medios de contacto; si se trata de una persona jurídica, también su representante legal. La información fue incorporada en las tres páginas legales, pero su adecuación jurídica y la conveniencia de publicar un domicilio residencial deben revisarse antes del cambio de dominio.
+- El sitio mantiene páginas de privacidad, términos y cancelaciones/reembolsos. Siguen pendientes las rutas equivalentes a `/policies/shipping-policy` y `/policies/contact-information`; no se agregaron enlaces muertos al footer. La política de despacho debe describir fielmente que el modelo actual es coordinación de servicios técnicos y visitas a domicilio, sin dar por hecho que se despachan productos.
+- La política de privacidad cita la Ley 19.628 como marco vigente al 31-12-2026. La Ley 21.719, modificada por Ley 21.855, entra en vigor el 15-10-2027; planificar revisión de la política y procesos de datos antes de esa fecha.
+- Las tres páginas legales fueron compiladas por CI y publicadas en el despliegue Pages `https://f78ffd11.formaty-web.pages.dev`. El estado del despliegue figura como `success`. La verificación HTTP externa del preview no pudo completarse desde la herramienta de navegación, por lo que no se declara comprobación manual de contenido servido.
 
-**Bloqueo previo a asociar el dominio principal:** confirmar los datos legales del proveedor y resolver las dos rutas legales faltantes. No asociar `formaty.cl` ni cambiar DNS hasta cerrar estos puntos y completar la validación funcional.
+**Bloqueo previo a asociar el dominio principal:** resolver las dos rutas legales faltantes, revisar el texto legal y la exposición del domicilio, y completar pruebas funcionales/HTTP. No asociar `formaty.cl` ni cambiar DNS hasta cerrar estos puntos.
 
 ## Estado de Cloudflare Pages (31 de diciembre de 2026)
 
 Comprobación de solo lectura del proyecto `formaty-web`:
 - Repositorio conectado: `formatychile/formaty-web`, rama de producción `main`.
 - Comando de compilación: `npm run build`; directorio de salida: `dist`.
-- Último despliegue de producción de Pages: exitoso, desde el commit `898c3e14`.
-- URL del despliegue: `https://84deb542.formaty-web.pages.dev`; alias del proyecto: `https://formaty-web.pages.dev`.
+- Último despliegue de producción de Pages al 31-12-2026: exitoso, desde el commit `91e5a61b` (identificación del proveedor en la política de reembolsos).
+- URL del despliegue: `https://f78ffd11.formaty-web.pages.dev`; alias del proyecto: `https://formaty-web.pages.dev`.
+- El despliegue completó las etapas `queued`, `initialize`, `clone_repo`, `build` y `deploy`, todas con estado `success`.
 - Dominios personalizados asociados al proyecto: ninguno. `formaty.cl` todavía no está asociado a Pages.
 - No se modificaron dominios, registros DNS ni la configuración de Shopify. La URL `pages.dev` permite revisar el nuevo sitio sin cambiar el dominio principal.
 
