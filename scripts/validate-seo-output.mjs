@@ -188,7 +188,7 @@ try {
 
   // Verifica que cada destino de redirección exista y que sus fragmentos apunten a IDs reales.
   for (const rule of requiredRedirects) {
-    const [, destination] = rule.split(/\\s+/);
+    const [, destination] = rule.split(/\s+/);
     const targetUrl = new URL(destination, SITE);
     let targetFile = null;
     for (const candidate of htmlCandidates(targetUrl.pathname)) {
