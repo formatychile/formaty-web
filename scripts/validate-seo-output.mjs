@@ -129,7 +129,7 @@ try {
     for (const item of items) {
       const fullPath = path.join(directory, item.name);
       if (item.isDirectory()) files.push(...await listWebAssets(fullPath));
-      else if (item.isFile() && /\\.(?:html|css)$/i.test(item.name)) files.push(fullPath);
+      else if (item.isFile() && /\.(?:html|css)$/i.test(item.name)) files.push(fullPath);
     }
     return files;
   }
@@ -137,7 +137,7 @@ try {
   const shopifyCdnReferences = [];
   for (const file of webAssets) {
     const content = await readFile(file, 'utf8');
-    if (/cdn\\.shopify\\.com/i.test(content)) {
+    if (/cdn\.shopify\.com/i.test(content)) {
       shopifyCdnReferences.push(path.relative(DIST, file).split(path.sep).join('/'));
     }
   }
