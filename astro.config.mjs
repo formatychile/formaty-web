@@ -9,7 +9,7 @@ export default defineConfig({
       // Las taxonomías se mantienen como navegación interna, pero no se indexan
       // mientras cada archivo tenga muy pocos artículos y contenido repetitivo.
       filter: (page) =>
-        !/https:\/\/formaty\.cl\/blog\/(categoria|etiqueta|subcategoria|tema)\//.test(page),
+        !/https:\/\/formaty\.cl\/(?:blog\/(categoria|etiqueta|subcategoria|tema)\/|404\.html$)/.test(page),
     }),
   ],
 });
