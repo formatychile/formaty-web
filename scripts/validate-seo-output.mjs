@@ -147,6 +147,41 @@ try {
     return candidates.filter((candidate) => candidate === DIST || candidate.startsWith(DIST + path.sep));
   }
 
+  const canonicalErrors = [];
+  for (const file of htmlFiles) {
+    const relativeFile = path.relative(DIST, file).split(path.sep).join('/');
+    const sourceUrlPath = relativeFile === 'index.html'
+      ? '/'
+      : relativeFile.endsWith('/index.html')
+        ? '/' + relativeFile.slice(0, -'index.html'.length)
+        : '/' + relativeFile;
+    const html = await readFile(file, 'utf8');
+    const canonicalTags = [...html.matchAll(/<link\\b[^>]*>/gi)]
+      .map((match) => match[0])
+      .filter((tag) => (tag.match(/\\brel=[\"']([^\"']+)[\"']/i)?.[1] ?? '').toLowerCase().split(/\\s+/).includes('canonical'));
+    if (canonicalTags.length !== 1) {
+      canonicalErrors.push(`${relativeFile}: se esperaba un único canonical y se encontraron ${canonicalTags.length}`);
+      continue;
+    }
+    const canonicalHref = canonicalTags[0].match(/\\bhref=[\"']([^\"']+)[\"']/i)?.[1];
+    try {
+      const canonicalUrl = new URL(canonicalHref ?? '', SITE);
+      const normalizePath = (value) => value.length > 1 ? value.replace(/\\/+$/, '') : '/';
+      if (!canonicalHref || canonicalUrl.origin !== SITE || canonicalUrl.search || canonicalUrl.hash || normalizePath(canonicalUrl.pathname) !== normalizePath(sourceUrlPath)) {
+        canonicalErrors.push(`${relativeFile}: canonical inválido o no coincide con su ruta (${canonicalHref ?? 'ausente'})`);
+      }
+    } catch {
+      canonicalErrors.push(`${relativeFile}: canonical inválido (${canonicalHref ?? 'ausente'})`);
+    }
+    const requiresNoindex = sourceUrlPath === '/404.html' || /^\\/blog\\/(categoria|etiqueta|subcategoria|tema)\\//.test(sourceUrlPath);
+    if (requiresNoindex && !/<meta\\b[^>]*name=[\"']robots[\"'][^>]*content=[\"']noindex,follow[\"']/i.test(html)) {
+      canonicalErrors.push(`${relativeFile}: falta meta robots noindex,follow`);
+    }
+  }
+  if (canonicalErrors.length) {
+    throw new Error(`Problemas de canonical/noindex (${canonicalErrors.length}):\\n${canonicalErrors.slice(0, 30).join('\\n')}`);
+  }
+
   let checkedLocalReferences = 0;
   const missingReferences = [];
   for (const file of htmlFiles) {
