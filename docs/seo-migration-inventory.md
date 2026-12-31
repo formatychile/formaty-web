@@ -47,7 +47,7 @@ Search Console no muestra ningún sitemap enviado para esta propiedad. No se ha 
 | `/pages/quienes-somos` | `/#nosotros` | Redirección 301 preparada |
 | `/pages/agenda` | `/#contacto` | Redirección 301 preparada; revisar si se debe recuperar el flujo de agenda |
 | `/collections/todos-los-servicios-en-un-solo-lugar` | `/#servicios` | Redirección 301 preparada |
-| `/en` y `/en/` | `/` | 301 incorporada; CI pendiente |
+| `/en` y `/en/` | `/` | 301 incorporada y validada en CI |
 
 Las rutas de páginas y colección tienen reglas para las variantes con barra final cuando fueron confirmadas. También se añadieron `/collections/all` y `/blogs/servicios`.
 
@@ -55,11 +55,11 @@ Las rutas de páginas y colección tienen reglas para las variantes con barra fi
 
 | URL antigua | Destino Astro propuesto | Estado |
 |---|---|---|
-| `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 incorporada; CI pendiente |
-| `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 incorporada; CI pendiente |
-| `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 incorporada; CI pendiente |
-| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada; CI pendiente |
-| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada; CI pendiente |
+| `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 incorporada y validada en CI |
+| `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 incorporada y validada en CI |
+| `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 incorporada y validada en CI |
+| `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada y validada en CI |
+| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada y validada en CI |
 
 El inventario histórico de Search Console confirma cinco URLs únicas de producto/servicio; las variantes de producto no se deben tratar como páginas independientes. El quinto producto se verificó directamente en Shopify: ofrece diagnóstico y optimización remota y también menciona mantenimiento físico.
 
@@ -112,7 +112,7 @@ Estos datos sirven para priorizar la revisión, pero no prueban por sí solos qu
 
 El archivo `public/_redirects` contiene 24 reglas para páginas, colecciones, blog, cinco productos de servicio y equivalentes ingleses identificados en Search Console. Se excluyen deliberadamente las fichas comerciales sin equivalente (Soundcore), el carrito y las políticas que requieren revisión.
 
-El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación.
+El script `scripts/validate-seo-output.mjs` exige la presencia de las 24 reglas de migración en la salida de compilación. La ejecución de GitHub Actions del commit `c2227c0` terminó correctamente: 94 páginas HTML, 11 URLs en el sitemap, 890 referencias locales y las 24 reglas verificadas.
 
 ## Antecedentes que requieren revisión antes de publicar
 
