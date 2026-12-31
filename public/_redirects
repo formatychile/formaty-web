@@ -16,6 +16,12 @@
 
 # Contenido comercial retirado: el producto ya no se ofrece; responder 410 Gone
 
+# Políticas históricas de Shopify: contacto y envío
+/policies/contact-information /#contacto 301
+/policies/contact-information/ /#contacto 301
+/policies/shipping-policy /policies/terms-of-service 301
+/policies/shipping-policy/ /policies/terms-of-service 301
+
 # Otras rutas de navegación y blog
 /collections/all /#servicios 301
 /blogs/servicios /blog/ 301
