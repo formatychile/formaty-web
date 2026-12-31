@@ -39,6 +39,10 @@ jobs:
           node --input-type=module -e '
             import { readFileSync } from "node:fs";
             const audit = JSON.parse(readFileSync("npm-audit.json", "utf8"));
+            if (!audit.auditReportVersion || !audit.metadata?.vulnerabilities) {
+              console.error("npm audit did not return a complete vulnerability report.");
+              process.exit(1);
+            }
             console.log("Dependency audit summary:");
             console.log(JSON.stringify(audit.metadata?.vulnerabilities ?? {}, null, 2));
             for (const [name, item] of Object.entries(audit.vulnerabilities ?? {})) {
