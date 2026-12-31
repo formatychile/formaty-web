@@ -47,17 +47,17 @@ Search Console no muestra ningún sitemap enviado para esta propiedad. No se ha 
 | `/pages/quienes-somos` | `/#nosotros` | Redirección 301 preparada |
 | `/pages/agenda` | `/#contacto` | Redirección 301 preparada; revisar si se debe recuperar el flujo de agenda |
 | `/collections/todos-los-servicios-en-un-solo-lugar` | `/#servicios` | Redirección 301 preparada |
-| `/en` | No recrear por defecto; evaluar retirada si no se decide mantener contenido inglés | Pendiente de decisión |
+| `/en` y `/en/` | `/` | 301 incorporada; CI pendiente |
 
-Las tres primeras rutas también tienen reglas para sus variantes terminadas en `/`.
+Las rutas de páginas y colección tienen reglas para las variantes con barra final cuando fueron confirmadas. También se añadieron `/collections/all` y `/blogs/servicios`.
 
 ### Productos Shopify identificados en Search Console
 
 | URL antigua | Destino Astro propuesto | Estado |
 |---|---|---|
-| `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 propuesta; pendiente de incorporar y validar |
-| `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 propuesta; pendiente de incorporar y validar |
-| `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 propuesta; pendiente de incorporar y validar |
+| `/products/diagnostico-formateo-premium-instalacion-programas-a-domicilio` | `/servicios/formateo-instalacion/` | 301 incorporada; CI pendiente |
+| `/products/actualizacion-de-componentes-para-computadoras-y-notebooks` | `/servicios/actualizacion-componentes/` | 301 incorporada; CI pendiente |
+| `/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc` | `/servicios/limpieza-mantenimiento/` | 301 incorporada; CI pendiente |
 | `/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl` | `/servicios/clases-computacion-basica/` | 301 incorporada; CI pendiente |\n| `/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa` | `/servicios/diagnostico-optimizacion/` | 301 incorporada; CI pendiente |
 
 El inventario histórico de Search Console confirma cinco URLs únicas de producto/servicio; las variantes de producto no se deben tratar como páginas independientes. El quinto producto se verificó directamente en Shopify: ofrece diagnóstico y optimización remota y también menciona mantenimiento físico.
