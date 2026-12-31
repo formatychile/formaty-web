@@ -120,10 +120,10 @@ try {
     '/en/products/limpieza-interna-cambio-de-pasta-termica-notebook-y-pc /servicios/limpieza-mantenimiento/ 301',
     '/en/products/clase-de-computacion-basica-aprende-desde-cero-con-formaty-cl /servicios/clases-computacion-basica/ 301',
     '/en/products/%F0%9F%92%BB%E2%9C%85-diagnostico-y-optimizacion-pc-y-notebook-completa /servicios/diagnostico-optimizacion/ 301',
-    '/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion / 410',
-    '/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ / 410',
-    '/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion / 410',
-    '/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ / 410',
+    '/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion /404.html 410',
+    '/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ /404.html 410',
+    '/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion /404.html 410',
+    '/en/pages/lleva-tu-parlante-bluetooth-5-0-soundcore-motion/ /404.html 410',
   ];
   for (const rule of requiredRedirects) {
     if (!redirectRules.has(rule)) {
